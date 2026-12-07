@@ -1,0 +1,130 @@
+# ROADMAP — production plan for "Signal 1984"
+
+> **For the coding agent:** at the start of every session, read the *Status* section, pick the first milestone that is not closed and work only within its scope. When a task is done, tick it `[x]` and add an entry to the *Session log*. Story canon: `docs/GAME_DESIGN_DOCUMENT.md`. Process: `docs/AGENT_WORKFLOW.md`; run sessions with `/milestone`, close them with `/session-end`.
+
+## Status
+
+| Milestone | State |
+|---|---|
+| M0 — Foundations (structure, `project.godot`, EventBus, GameState, DayManager, RadioTuner, TapePlayer) | ✅ done |
+| M0.5 — Story documentation (GDD, ROADMAP, `day_01.tres`, `day_02.tres`) | ✅ done |
+| M0.6 — English-first switch + agent harness (agents, skills, hooks, validate.sh, GUT tests) | ✅ done |
+| **M1 — Greybox + VR player + radio + tape recorder** | ⏳ **next** |
+| M2 — Dialogic + 3D terminal + audio filters | ☐ |
+| M3 — Full Day 1 loop | ☐ |
+| M4 — Days 2–7 + 4 endings | ☐ |
+| M5 — Art, lighting, ambience, 72 FPS optimization | ☐ |
+
+Rule shared by all milestones: **each one ends with a build running on Quest 2** (or at least in the editor with the XR Simulator when no headset is available) and an FPS check.
+
+---
+
+## M1 — Grey room + VR player + radio dial + tape player
+**Goal:** the player stands in a 1:1 grey room, grabs objects, turns the radio dial and hears the static change, inserts a tape and plays it.
+
+**Manual setup required (SETUP.md §2):** `godot-xr-tools`, `godot-openxr-vendors` and `gut` installed and enabled; a Godot binary on PATH or in `GODOT` so agents can run `tools/validate.sh` in full.
+
+Tasks:
+- [ ] `scenes/prefabs/player.tscn` — player built from xr-tools (hands, pickup, direct movement + snap turn, PlayerBody). No custom code.
+- [ ] `scenes/main/main.tscn` — `StartXR` (72 Hz), player, room greybox in CSG → once the dimensions are approved, convert to `MeshInstance3D` + `StaticBody3D` (no CSG in the build).
+  - Room layout per GDD §2.1: console, tape recorder, teletype (dummy), radar (dummy), fuse box (dummy), bunk, window, door to the gangway.
+- [ ] `scenes/prefabs/radio_r108.tscn` — `XRToolsInteractableHinge` + `RadioTuner` + `default_tuner.tres`; dial pointer (simple mesh rotation/offset driven by the `frequency_changed` signal).
+- [ ] `src/interactables/frequency_dial_display.gd` — component that moves the dial pointer (≤50 lines).
+- [ ] `scenes/prefabs/tape_deck.tscn` — `XRToolsSnapZone` + 2× `XRToolsInteractableAreaButton` + `TapePlayer`.
+- [ ] `scenes/prefabs/tape_reel.tscn` — pickable cassette/reel with `tape_data` metadata.
+- [ ] `src/resources/tapes/n01.tres` — `TapeData` with placeholder audio (`assets/audio/placeholder/`).
+- [ ] Placeholder audio: looping static, tuning tick, 30 s test recording.
+
+**Acceptance criteria:**
+- [ ] Stable 72 FPS on Quest 2 (Meta OVR Metrics / `Performance.TIME_FPS` in the log).
+- [ ] Turning the dial changes the frequency across 88–108 MHz, the static fades at 96.2 MHz (target from `day_01.tres`), `frequency_locked` appears in the log.
+- [ ] Tape inserted into the snap zone → Play plays it through the `Tape` bus with band-pass; Stop stops it; removing it = eject.
+- [ ] No new script > 200 lines; zero code copied from xr-tools.
+
+**Out of scope:** Dialogic, UI, saving, final art.
+
+---
+
+## M2 — Dialogic 2 + 3D terminal + radio filters
+**Goal:** radio transmissions and reports are Dialogic timelines, displayed as text on a 3D terminal/teletype screen, with the voice filtered as if coming from a speaker.
+
+**Manual setup required:** Dialogic 2 installed and enabled (SETUP.md §2.3), variables from `CLAUDE.md` created in Dialogic.
+
+Tasks:
+- [ ] `scenes/prefabs/terminal_screen.tscn` — `Viewport2Din3D` (xr-tools) with a subviewport containing the Dialogic layout (style: green phosphor, monospace). Choices are selected with the `function_pointer` on the right hand.
+- [ ] `src/ui/terminal_style.gd` — adapt the Dialogic layout for 3D (font size, contrast, no expensive animations).
+- [ ] Variable sync `DialogueBridge` ↔ `GameState.flags` (list in `CLAUDE.md`): GameState → Dialogic after loading and on `day_started`; Dialogic → GameState on `timeline_ended` + `save_game()`.
+- [ ] Dialogic voices routed to the `Radio` bus (band-pass) or `Line` bus (service line, separate filter) — buses created by `AudioBusUtil`.
+- [ ] `src/interactables/ptt_microphone.gd` — service line transmit button → `GameEvents` (report request). Does not call Dialogic directly.
+- [ ] Test timeline `day01_radio` (3 lines from Brekke, placeholder text).
+
+**Acceptance criteria:**
+- [ ] Tuning to 96.2 MHz starts `day01_radio`, the text appears on the terminal, and it ends with `transmission:day01_radio`.
+- [ ] A dialogue choice changes a variable in Dialogic and is written to `user://savegame.save`.
+- [ ] No FPS drops with an active Viewport2Din3D (update mode: `When Visible`/`Once` after a text change).
+
+---
+
+## M3 — Full Day 1 loop
+**Goal:** Day 1 playable from waking up to sleeping and saving, according to GDD §4 and §6 (Day 1).
+
+Tasks:
+- [ ] Extend `DayManager` with the loop phases (intro → maintenance → tape → radio → report → night) and report gating (available only after phases 2–4). If the file exceeds 200 lines — split out `day_phase_gate.gd`.
+- [ ] `src/interactables/fuse_box.gd` + prefab — 3 slots (snap zones) for fuses with ratings; full set → `interaction_completed(&"fuses_replaced")` + console power (`power_restored` signal in GameEvents).
+- [ ] `src/interactables/teletype.gd` + prefab — "prints" the day's printout (`teletype_message_id`); the printout is pickable (`Label3D` on a quad).
+- [ ] `src/interactables/bunk.gd` — lying down in the bunk (zone + button hold) → night → `advance_to_next_day()`.
+- [ ] Night event at 03:00: wall clock, the radio switches itself on (`night_timeline_id`).
+- [ ] Day 1 hidden clues: `clue:n01` (silence at the end of the tape), `clue:logbook` (choice in the report).
+- [ ] Day 1 timelines: `day01_intro`, `day01_radio`, `day01_report`, `day01_night` (full text per the GDD).
+- [ ] Title/continue screen as a board in the room (Viewport2Din3D): New Game / Continue.
+
+**Acceptance criteria:**
+- [ ] Day 1 completed in 20–40 min with no blocking bugs.
+- [ ] Quitting mid-day and coming back → state preserved (completed interactions, variables).
+- [ ] After the night, Day 2 starts (even if empty).
+
+---
+
+## M4 — Days 2–7 + the 4-ending system
+**Goal:** the whole story playable, all data assets and dialogue in place.
+
+Tasks:
+- [ ] `src/resources/days/day_03.tres` … `day_07.tres` per GDD §8.
+- [ ] `src/resources/tapes/n01…n06.tres`, `m07.tres`.
+- [ ] Tape mechanics: 4.75 cm/s speed (pitch_scale 0.5) and reverse playback (a separate, reversed `AudioStream` in `TapeData`) — needed for the clues.
+- [ ] Devices for days 2–7 (each as a small component + prefab): oscilloscope (2 dials + pulse counter), radar (azimuth slider, tube), teletype with punched tape reader, generator + lighthouse clutch, hydrophone channel switch, transmitter desk (key-locked grille, power fuses, feeder), Morse key, door to the gangway.
+- [ ] Optional: a `RadioChannel` resource (extra frequencies for a day, e.g. the Echo cutting into the conversation with Brekke on Day 4) — only if the GDD requires it.
+- [ ] `src/core/ending_resolver.gd` — pure functions: which endings are unlocked based on `GameState.flags` (conditions from GDD §7). Forces *Call of the Deep* at `signal_attunement >= 10`.
+- [ ] Timelines for all days + `ending_cog`, `ending_deep`, `ending_sabotage`, `ending_breakthrough`.
+- [ ] Per-day room changes (weather outside the window, notes on the board, the lifeboat) — via `DayConfig`, not code.
+
+**Acceptance criteria:**
+- [ ] Each of the 4 endings reachable in testing (debug variable setup + playing through Day 7).
+- [ ] The variable balance table (GDD §5.1) matches the timelines.
+
+---
+
+## M5 — Presentation and Quest 2 optimization
+**Goal:** the game looks and sounds like a finished product, stable 72 FPS.
+
+Tasks:
+- [ ] Low-poly models (`assets/models/`): budget ≤ 100k triangles for the whole room, shared materials, texture atlas ≤ 2048² ASTC.
+- [ ] Lighting: baked `LightmapGI`, all lights `Static`, no dynamic shadows; only lamp/indicator emission is dynamic, via materials.
+- [ ] Ambience: wind, waves, creaking structure, valve hum, rain (day 5) — `AudioStreamPlayer3D` with a limited number of simultaneous voices.
+- [ ] Final voice-actor recordings to replace the placeholders, filter mastering.
+- [ ] Profiling: OVR Metrics Tool, `Performance` monitor, draw calls < 100, occlusion culling, LOD where needed.
+- [ ] Foveation; if FPS < 72, consider lowering `render_target_size_multiplier`.
+- [ ] Release build (production keystore), full playthrough test on the device.
+
+**Acceptance criteria:**
+- [ ] 72 FPS for 95% of a full playthrough on Quest 2, no hitches when loading a day.
+- [ ] APK size < 1 GB.
+
+---
+
+## Session log
+| Date | Milestone | What was done |
+|---|---|---|
+| 2026-12-07 | M0 | Project structure, `project.godot` (Mobile, OpenXR, MSAA 2x), `export_presets.cfg`, EventBus, GameState, DayManager, DialogueBridge, RadioTuner, TapePlayer, DayConfig/TapeData/TunerConfig resources |
+| 2026-12-07 | M0.5 | GDD, ROADMAP, project memory rules, story variables, `day_01.tres`, `day_02.tres`; `.tres` instances moved from `data/` to `src/resources/<kind>/` |
+| 2026-12-07 | M0.6 | All story/docs/data translated to English (English-first release). Agent harness: 8 specialist agents, 6 skills, 4 hooks (session context, protected paths, git identity, post-edit checks), `tools/validate.sh` + `check_project.py` (canon/variables/settings/English/line limits), first GUT tests; validate: static ✓, godot skipped (no binary), GUT skipped (not installed) |

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="DayConfig" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/resources/day_config.gd" id="1_cfg"]
+
+[resource]
+script = ExtResource("1_cfg")
+day_index = 2
+title = "Day 2 - Static"
+intro_timeline_id = "day02_intro"
+radio_timeline_id = "day02_radio"
+report_timeline_id = "day02_report"
+night_timeline_id = "day02_night"
+target_frequency_mhz = 101.7
+frequency_tolerance_mhz = 0.25
+tape_id = &"n02"
+maintenance_task_id = &"oscilloscope_calibrated"
+teletype_message_id = "teletype_day02"
+required_interactions = Array[StringName]([&"oscilloscope_calibrated", &"tape:n02", &"radio_tuned", &"transmission:day02_radio", &"transmission:day02_report"])
+auto_advance = false

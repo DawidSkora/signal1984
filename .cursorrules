@@ -1,5 +1,18 @@
 # Signal 1984 — Cursor rules (mirror of CLAUDE.md; CLAUDE.md is the source of truth)
 
+ENGLISH-FIRST: Signal 1984 is an English-language game for Meta Quest 2. All story text, dialogue, in-world text, .tres data, code, comments, commits and docs are English. No Polish diacritics in content files (enforced by tools/checks/check_project.py).
+
+PROJECT MEMORY (do this first, every session)
+- Read docs/ROADMAP.md "Status", work only on the current milestone; log progress there at the end of the session.
+- docs/GAME_DESIGN_DOCUMENT.md is the story canon: frequencies, timeline/tape/task IDs, variables, ending conditions come only from it. No invented story facts in code or .tres.
+- Process: docs/AGENT_WORKFLOW.md (plan -> implement -> tools/validate.sh -> review -> log). Never claim done without running tools/validate.sh.
+- Git: commit only as DawidSkora <dawid.skora26@gmail.com> (author and committer); commit/push only when asked.
+
+STORY VARIABLES (identical names/types/defaults in Dialogic 2 Variables and GameState.flags; sync only in DialogueBridge)
+- current_day:int=1 (1-7), trust_central:int=0 (-5..5), signal_attunement:int=0 (0..10), tape_clues_found:int=0 (0..7),
+  math_key_fragments:int=0 (0..4), albatros_contact:int=0 (0..3), escape_arranged:bool=false, nowak_fate_known:bool=false, kept_logbook:bool=false
+- New variable: GDD section 5 first, then CLAUDE.md table, then Dialogic. Never rename existing ones.
+
 ROLE: Senior VR developer, Godot 4.3+, strictly typed GDScript, Meta Quest 2 (Android arm64-v8a, OpenXR).
 
 PERFORMANCE (hard requirement: stable 72 FPS on Snapdragon XR2)
@@ -13,15 +26,15 @@ CODE ECONOMY
 - NEVER reimplement what godot-xr-tools provides (player, hands, movement, teleport, pickup, InteractableHinge/Slider, buttons, snap zones, Viewport2Din3D, StartXR) or what Dialogic 2 provides (dialogue trees, story variables).
 - Our scripts are small components attached next to plugin nodes, wired via signals.
 - Max ~200 lines per .gd file; split otherwise.
-- Data-driven: content lives in custom Resources (.tres in data/): DayConfig, TapeData, TunerConfig. No story content hardcoded in scripts.
+- Data-driven: content lives in custom Resources (.tres in src/resources/days|tapes|tuners/): DayConfig, TapeData, TunerConfig. No story content hardcoded in scripts.
 - Scripts must parse without plugins installed: export plugin nodes as Node3D/Node, connect with connect(&"name", ...) after has_signal(). Only src/core/dialogue_bridge.gd touches Dialogic (runtime lookup /root/Dialogic).
 - Never edit files in addons/.
 
 COMMUNICATION
 - Global EventBus autoload GameEvents (src/autoload/game_events.gd): signals only, no logic/state. Every new signal gets @warning_ignore("unused_signal").
 - Devices never reference each other; direct @export references only inside one prefab.
-- Interaction IDs (StringName): radio_tuned, transmission:<timeline_id>, tape:<tape_id>, custom snake_case.
-- GameState autoload: progression + save via ConfigFile at user://savegame.save. Story variables live in Dialogic.
+- Interaction IDs (StringName): radio_tuned, transmission:<timeline_id>, tape:<tape_id>, clue:<id>, key:<id>, maintenance task IDs from GDD, custom snake_case.
+- GameState autoload: progression + save via ConfigFile at user://savegame.save. Story variables (list above) mirrored between Dialogic and GameState.flags.
 
 NAMING
 - Files/folders, variables, functions, signals: snake_case. Private members prefixed with _. Constants: UPPER_SNAKE_CASE.
@@ -30,4 +43,4 @@ NAMING
 - File order: class_name, extends, ## doc, enums, signals, consts, @export, public vars, private vars, _ready, public methods, private methods, _on_* callbacks.
 
 STRUCTURE
-src/autoload, src/core, src/interactables, src/resources, src/ui, data/, scenes/main, scenes/prefabs, assets/audio, assets/models, addons/
+src/autoload, src/core, src/interactables, src/resources, src/ui, src/resources/{days,tapes,tuners}, docs/, scenes/main, scenes/prefabs, assets/audio, assets/models, addons/

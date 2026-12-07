@@ -9,7 +9,7 @@ extends Node
 const DIALOGIC_PATH: NodePath = ^"/root/Dialogic"
 
 ## Dialogic variable that mirrors the current day index (create it in Dialogic > Variables).
-@export var day_variable: String = "day"
+@export var day_variable: String = "current_day"
 
 var _dialogic: Node = null
 var _current_id: String = ""

@@ -8,6 +8,8 @@ extends Node
 ##   radio_tuned                 - tuner locked on the day's target frequency
 ##   transmission:<timeline_id>  - a Dialogic radio timeline finished
 ##   tape:<tape_id>              - a tape was played to the end
+##   clue:<id> / key:<id>        - optional hidden clue / math key fragment (GDD section 8)
+##   <maintenance_task_id>       - daily maintenance task (e.g. fuses_replaced)
 ##   <custom>                    - any device emitting interaction_completed itself
 
 # --- Radio -------------------------------------------------------------------

@@ -10,7 +10,7 @@ signal state_changed(new_state: State)
 
 const RADIO_TUNED: StringName = &"radio_tuned"
 
-## Ordered list of days (data/days/*.tres).
+## Ordered list of days (src/resources/days/*.tres).
 @export var days: Array[DayConfig] = []
 @export var start_on_ready: bool = true
 

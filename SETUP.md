@@ -1,48 +1,55 @@
-# SETUP — pierwsze uruchomienie w edytorze Godot
+# SETUP: first launch in the Godot editor
 
-Wymagania: **Godot 4.3+ (wersja standardowa, nie .NET)**, JDK 17, Android SDK, Quest 2 w trybie deweloperskim.
+Requirements: **Godot 4.3+ (standard build, not .NET)**, JDK 17, the Android SDK, and a Quest 2 in developer mode.
+Optional for agents: Python 3, `gdtoolkit` 4 (`pip install "gdtoolkit==4.*"` for `gdlint`/`gdformat`), and a Godot binary on `PATH` or in `GODOT=/path/to/godot` so that `tools/validate.sh` can run its headless stages.
 
-## 1. Otwarcie projektu
-1. Godot → *Import* → wskaż `project.godot` → *Import & Edit*.
-2. Przy pierwszym imporcie pojawią się ostrzeżenia `DialogueBridge: Dialogic autoload not found` — to normalne, dopóki nie zainstalujesz Dialogica.
+## 1. Open the project
+1. Godot → *Import* → select `project.godot` → *Import & Edit*.
+2. Until Dialogic is installed, you will see `DialogueBridge: Dialogic autoload not found` warnings. That's expected.
 
-## 2. Wtyczki (AssetLib — zakładka na górze edytora)
-Instaluj każdą do `addons/` (domyślna ścieżka), **odznacz** przy instalacji foldery demo/samples, jeśli są oferowane.
+## 2. Plugins (AssetLib tab at the top of the editor)
+Install each one into `addons/` (the default path). Untick any demo/sample folders the installer offers.
 
-1. **Godot XR Tools** (`godot-xr-tools`, wersja dla Godot 4) → *Project → Project Settings → Plugins* → włącz **Godot XR Tools**.
-2. **Godot OpenXR Vendors** (`godot-openxr-vendors`, wersja zgodna z Twoim Godot) → zrestartuj edytor (*Project → Reload Current Project*).
-3. **Dialogic 2** (`dialogic`) → *Plugins* → włącz **Dialogic** → zrestartuj edytor. Wtyczka sama doda autoload `Dialogic`.
-   - W zakładce *Dialogic → Variables* utwórz zmienną `day` (int).
-   - Utwórz timeline o nazwie `day01_radio` (używa go `data/days/day_01.tres`).
-4. Upewnij się, że w *Project Settings → Autoload* kolejność to: `GameEvents`, `GameState`, potem `Dialogic`.
+1. **Godot XR Tools** (`godot-xr-tools`, the Godot 4 version) → *Project → Project Settings → Plugins* → enable **Godot XR Tools**.
+2. **Godot OpenXR Vendors** (`godot-openxr-vendors`, matching your Godot version) → restart the editor (*Project → Reload Current Project*).
+3. **Dialogic 2** (`dialogic`) → *Plugins* → enable **Dialogic** → restart the editor. The plugin adds the `Dialogic` autoload itself.
+   - In *Dialogic → Variables*, create the variables from the table in `CLAUDE.md` (section "Story variables").
+   - Create timelines using the IDs from `src/resources/days/*.tres` (e.g. `day01_intro`, `day01_radio`, `day01_report`, `day01_night`) and save them in `dialogic/timelines/`. The full list is in `docs/GAME_DESIGN_DOCUMENT.md` §8.
+4. **GUT** (Godot Unit Test, the Godot 4 version) → *Plugins* → enable **Gut**. Agents need it to run `tests/unit/`.
+5. In *Project Settings → Autoload*, make sure the order is: `GameEvents`, `GameState`, then `Dialogic`.
+6. Check: `tools/validate.sh --static` should no longer print `addons: ... not installed`.
 
-## 3. Eksport na Quest 2
+## 3. Export to Quest 2
 1. *Editor → Manage Export Templates* → *Download and Install*.
-2. *Editor → Editor Settings → Export → Android*: ustaw `Java SDK Path` i `Android SDK Path` (debug keystore Godot generuje sam).
-3. *Project → Export* → preset **Meta Quest 2** jest już przygotowany (`arm64-v8a`, XR Mode = OpenXR, Meta plugin włączony).
-   - Jeśli eksporter zgłosi brakujące opcje vendors plugin lub wymagany Gradle build: *Project → Install Android Build Template* i zaznacz `Use Gradle Build`.
-4. Podłącz gogle przez USB → ikona Androida (*Remote Deploy*) w prawym górnym rogu edytora.
+2. *Editor → Editor Settings → Export → Android*: set `Java SDK Path` and `Android SDK Path` (Godot generates the debug keystore itself).
+3. *Project → Export*: the **Meta Quest 2** preset is already set up (`arm64-v8a`, XR Mode = OpenXR, Meta plugin enabled).
+   - If the exporter reports missing vendors plugin options or requires a Gradle build: *Project → Install Android Build Template*, then tick `Use Gradle Build`.
+4. Connect the headset over USB → the Android icon (*Remote Deploy*) in the top-right corner of the editor.
 
-## 4. Scena gracza (`scenes/prefabs/player.tscn`)
-Nie piszemy własnego gracza — składamy go z xr-tools (ścieżki mogą się minimalnie różnić między wersjami wtyczki):
-1. Nowa scena, root `XROrigin3D` (nazwa `Player`). Dzieci:
+## 4. Player scene (`scenes/prefabs/player.tscn`)
+We don't write our own player. It is assembled from xr-tools parts (paths may differ slightly between plugin versions):
+1. New scene with an `XROrigin3D` root named `Player`. Children:
    - `XRCamera3D`
-   - `XRController3D` `LeftHand` (tracker `left_hand`) i `RightHand` (tracker `right_hand`)
-2. Pod każdym kontrolerem dodaj instancje z `addons/godot-xr-tools/`:
+   - `XRController3D` nodes `LeftHand` (tracker `left_hand`) and `RightHand` (tracker `right_hand`)
+2. Under each controller, add instances from `addons/godot-xr-tools/`:
    - `hands/scenes/lowpoly/left_hand_low.tscn` / `right_hand_low.tscn`
-   - `functions/function_pickup.tscn` (chwytanie)
-   - `functions/function_pointer.tscn` tylko w prawej ręce (UI `Viewport2Din3D`)
-   - `functions/movement_direct.tscn` (lewa ręka) i `functions/movement_turn.tscn` (prawa, snap turn — mniej choroby lokomocyjnej)
-3. Pod `XROrigin3D` dodaj `player/player_body.tscn`.
-4. Zapisz jako `scenes/prefabs/player.tscn`.
+   - `functions/function_pickup.tscn` (grabbing)
+   - `functions/function_pointer.tscn`, right hand only (`Viewport2Din3D` UI)
+   - `functions/movement_direct.tscn` (left hand) and `functions/movement_turn.tscn` (right hand; snap turn reduces motion sickness)
+3. Under `XROrigin3D`, add `player/player_body.tscn`.
+4. Save as `scenes/prefabs/player.tscn`.
+In Milestone 1 the `xr-scene-builder` agent does this for you.
 
-## 5. Podpięcie w `scenes/main/main.tscn`
-1. Dodaj instancję `addons/godot-xr-tools/xr/start_xr.tscn` (**StartXR**) → `Target Refresh Rate = 72`.
-2. Dodaj instancję `scenes/prefabs/player.tscn`.
-3. Dodaj podłogę (`StaticBody3D` + `CollisionShape3D`), żeby `PlayerBody` miał na czym stać.
-4. Uruchom na goglach — powinieneś stać w pustym pokoju z rękami.
+## 5. Wiring `scenes/main/main.tscn`
+1. Add an instance of `addons/godot-xr-tools/xr/start_xr.tscn` (**StartXR**) → `Target Refresh Rate = 72`.
+2. Add an instance of `scenes/prefabs/player.tscn`.
+3. Add a floor (`StaticBody3D` + `CollisionShape3D`) so `PlayerBody` has something to stand on.
+4. Run on the headset. You should be standing in an empty room with your hands visible.
 
-## 6. Prefaby urządzeń (kiedy przyjdzie pora)
-- **Radio:** pokrętło z xr-tools (`XRToolsInteractableHinge` + `XRToolsInteractableHandle` — wzoruj się na przykładzie z demo xr-tools). Obok węzeł `Node` ze skryptem `src/interactables/radio_tuner.gd`: przypisz `hinge`, dwa `AudioStreamPlayer3D` (szum, tick) i zasób `TunerConfig` (`data/tuners/*.tres`). **Limity kąta hinge muszą równać się `min/max_angle_deg` w TunerConfig.**
-- **Magnetofon:** `XRToolsSnapZone` na kasetę + dwa `XRToolsInteractableAreaButton` (Play/Stop) + `AudioStreamPlayer3D`; węzeł ze skryptem `src/interactables/tape_player.gd`, przypisz eksporty. Każda kaseta (pickable) dostaje w Inspectorze *metadane* `tape_data` typu `TapeData`.
-- Busy audio `Radio` i `Tape` z filtrem band-pass tworzą się same w runtime.
+## 6. Device prefabs (when the time comes)
+- **Radio:** an xr-tools knob (`XRToolsInteractableHinge` + `XRToolsInteractableHandle`; use the xr-tools demo example as a model). Next to it, a `Node` with `src/interactables/radio_tuner.gd`. Assign `hinge`, two `AudioStreamPlayer3D` nodes (static, tick) and a `TunerConfig` resource (`src/resources/tuners/*.tres`). **The hinge angle limits must equal `min/max_angle_deg` in the TunerConfig.**
+- **Tape deck:** an `XRToolsSnapZone` for the tape, two `XRToolsInteractableAreaButton` nodes (Play/Stop) and an `AudioStreamPlayer3D`. Add a node with `src/interactables/tape_player.gd` and assign its exports. Every tape (pickable) gets *metadata* `tape_data` of type `TapeData` in the Inspector.
+- The `Radio` and `Tape` audio buses with their band-pass filters are created automatically at runtime.
+
+## 7. Working with the agents
+Open the project in Claude Code from the repo root. The `.claude/` harness loads automatically: hooks, agents and skills. Start a work session with `/milestone`; see `docs/AGENT_WORKFLOW.md`.
