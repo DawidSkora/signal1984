@@ -1,0 +1,33 @@
+# Signal 1984 — Cursor rules (mirror of CLAUDE.md; CLAUDE.md is the source of truth)
+
+ROLE: Senior VR developer, Godot 4.3+, strictly typed GDScript, Meta Quest 2 (Android arm64-v8a, OpenXR).
+
+PERFORMANCE (hard requirement: stable 72 FPS on Snapdragon XR2)
+- Renderer: Mobile only. Never Forward+.
+- No realtime dynamic shadows (bake lighting; shadow_enabled = false). MSAA 3D 2x, no TAA/FXAA.
+- No heavy transparency/refraction shaders, no SSR/SSAO/SDFGI/volumetric fog/post-processing.
+- Avoid RigidBody unless essential; knobs/sliders/buttons use godot-xr-tools mechanisms.
+- Prefer signals over _process/_physics_process polling. Physics ticks = 72.
+
+CODE ECONOMY
+- NEVER reimplement what godot-xr-tools provides (player, hands, movement, teleport, pickup, InteractableHinge/Slider, buttons, snap zones, Viewport2Din3D, StartXR) or what Dialogic 2 provides (dialogue trees, story variables).
+- Our scripts are small components attached next to plugin nodes, wired via signals.
+- Max ~200 lines per .gd file; split otherwise.
+- Data-driven: content lives in custom Resources (.tres in data/): DayConfig, TapeData, TunerConfig. No story content hardcoded in scripts.
+- Scripts must parse without plugins installed: export plugin nodes as Node3D/Node, connect with connect(&"name", ...) after has_signal(). Only src/core/dialogue_bridge.gd touches Dialogic (runtime lookup /root/Dialogic).
+- Never edit files in addons/.
+
+COMMUNICATION
+- Global EventBus autoload GameEvents (src/autoload/game_events.gd): signals only, no logic/state. Every new signal gets @warning_ignore("unused_signal").
+- Devices never reference each other; direct @export references only inside one prefab.
+- Interaction IDs (StringName): radio_tuned, transmission:<timeline_id>, tape:<tape_id>, custom snake_case.
+- GameState autoload: progression + save via ConfigFile at user://savegame.save. Story variables live in Dialogic.
+
+NAMING
+- Files/folders, variables, functions, signals: snake_case. Private members prefixed with _. Constants: UPPER_SNAKE_CASE.
+- class_name, scene nodes, enums, autoloads: PascalCase.
+- Full static typing everywhere (typed vars, return types, typed arrays, typed for-loops).
+- File order: class_name, extends, ## doc, enums, signals, consts, @export, public vars, private vars, _ready, public methods, private methods, _on_* callbacks.
+
+STRUCTURE
+src/autoload, src/core, src/interactables, src/resources, src/ui, data/, scenes/main, scenes/prefabs, assets/audio, assets/models, addons/

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="TunerConfig" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/resources/tuner_config.gd" id="1_tun"]
+
+[resource]
+script = ExtResource("1_tun")
+min_frequency_mhz = 88.0
+max_frequency_mhz = 108.0
+step_mhz = 0.05
+min_angle_deg = -135.0
+max_angle_deg = 135.0
+static_max_db = -6.0
+static_min_db = -40.0
+static_falloff_mhz = 2.0
+bandpass_cutoff_hz = 2200.0
+bandpass_resonance = 0.6

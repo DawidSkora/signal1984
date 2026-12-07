@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="DayConfig" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/resources/day_config.gd" id="1_cfg"]
+
+[resource]
+script = ExtResource("1_cfg")
+day_index = 1
+title = "Day 1 (placeholder)"
+intro_timeline_id = ""
+radio_timeline_id = "day01_radio"
+target_frequency_mhz = 98.4
+frequency_tolerance_mhz = 0.3
+required_interactions = Array[StringName]([&"radio_tuned", &"transmission:day01_radio"])
+auto_advance = false

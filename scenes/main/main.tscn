@@ -1,0 +1,24 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://src/core/day_manager.gd" id="1_day"]
+[ext_resource type="Script" path="res://src/core/dialogue_bridge.gd" id="2_dlg"]
+[ext_resource type="Resource" path="res://data/days/day_01.tres" id="3_d01"]
+[ext_resource type="Script" path="res://src/resources/day_config.gd" id="4_cfg"]
+
+[node name="Main" type="Node3D"]
+
+[node name="Systems" type="Node" parent="."]
+
+[node name="DayManager" type="Node" parent="Systems"]
+script = ExtResource("1_day")
+days = Array[ExtResource("4_cfg")]([ExtResource("3_d01")])
+
+[node name="DialogueBridge" type="Node" parent="Systems"]
+script = ExtResource("2_dlg")
+
+[node name="Room" type="Node3D" parent="."]
+
+[node name="Sun" type="DirectionalLight3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 0.707107, 0.707107, 0, -0.707107, 0.707107, 0, 3, 0)
+light_bake_mode = 1
+shadow_enabled = false
