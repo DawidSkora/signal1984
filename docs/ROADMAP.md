@@ -11,7 +11,7 @@
 | M0.6 — English-first switch + agent harness (agents, skills, hooks, validate.sh, GUT tests) | ✅ done |
 | M1 — Greybox + VR player + radio + tape recorder | ✅ done |
 | M2 — Dialogic + 3D terminal + audio filters | ✅ done |
-| M3 — Full Day 1 loop | ☐ |
+| M3 — Full Day 1 loop | 🔶 in playtest (one retest left) |
 | M4 — Days 2–7 + 4 endings | ☐ |
 | M5 — Art, lighting, ambience, 72 FPS optimization | ☐ |
 
@@ -69,19 +69,24 @@ Tasks:
 **Goal:** Day 1 playable from waking up to sleeping and saving, according to GDD §4 and §6 (Day 1).
 
 Tasks:
-- [ ] Extend `DayManager` with the loop phases (intro → maintenance → tape → radio → report → night) and report gating (available only after phases 2–4). If the file exceeds 200 lines — split out `day_phase_gate.gd`.
-- [ ] `src/interactables/fuse_box.gd` + prefab — 3 slots (snap zones) for fuses with ratings; full set → `interaction_completed(&"fuses_replaced")` + console power (`power_restored` signal in GameEvents).
-- [ ] `src/interactables/teletype.gd` + prefab — "prints" the day's printout (`teletype_message_id`); the printout is pickable (`Label3D` on a quad).
-- [ ] `src/interactables/bunk.gd` — lying down in the bunk (zone + button hold) → night → `advance_to_next_day()`.
-- [ ] Night event at 03:00: wall clock, the radio switches itself on (`night_timeline_id`).
-- [ ] Day 1 hidden clues: `clue:n01` (silence at the end of the tape), `clue:logbook` (choice in the report).
-- [ ] Day 1 timelines: `day01_intro`, `day01_radio`, `day01_report`, `day01_night` (full text per the GDD).
-- [ ] Title/continue screen as a board in the room (Viewport2Din3D): New Game / Continue.
+- [x] Extend `DayManager` with the loop phases (intro → maintenance → tape → radio → report → night) and report gating (available only after phases 2–4). If the file exceeds 200 lines — split out `day_phase_gate.gd`.
+- [x] `src/interactables/fuse_box.gd` + prefab — 3 slots (snap zones) for fuses with ratings; full set → `interaction_completed(&"fuses_replaced")` + console power (`power_restored` signal in GameEvents).
+- [x] `src/interactables/teletype.gd` + prefab — "prints" the day's printout (`teletype_message_id`); the printout is pickable (`Label3D` on a quad).
+- [x] `src/interactables/bunk.gd` — lying down in the bunk (zone + button hold) → night → `advance_to_next_day()`.
+- [x] Night event at 03:00: wall clock, the radio switches itself on (`night_timeline_id`).
+- [x] Day 1 hidden clues: `clue:n01` (silence at the end of the tape), `clue:logbook` (choice in the report).
+- [x] Day 1 timelines: `day01_intro`, `day01_radio`, `day01_report`, `day01_night` (full text per the GDD).
+- [x] Title/continue screen as a board in the room (Viewport2Din3D): New Game / Continue.
 
 **Acceptance criteria:**
-- [ ] Day 1 completed in 20–40 min with no blocking bugs.
-- [ ] Quitting mid-day and coming back → state preserved (completed interactions, variables).
-- [ ] After the night, Day 2 starts (even if empty).
+- [ ] Day 1 completed in 20–40 min with no blocking bugs. *(Played through on Quest 2026-12-08; last open item: the teletype printout grab, see Next steps.)*
+- [x] Quitting mid-day and coming back → state preserved (completed interactions, variables).
+- [x] After the night, Day 2 starts (even if empty).
+
+**Next steps (to close M3):**
+1. Headset retest of build `d4a4c64`: the printout sits above the fist when held (hand grab points) and stays on the desk when dropped (continuous CD).
+2. If it passes: tick the first acceptance criterion, set M3 to done, log the session. If the paper still misbehaves, re-add the temporary grip probe (it logged each FunctionPickup's grab area on grip; removed from the repo) and diagnose on device.
+3. Then start M4 (Day 2 content first: `day02_*` timelines, `teletype_day02.tres`).
 
 ---
 
@@ -131,3 +136,4 @@ Tasks:
 | 2026-12-08 | M1 | Player rig (xr-tools + poke), greybox room 4×5×2.6 m, radio R-108 prefab (hinge knob, dial pointer), tape deck + reel (snap zone, area buttons), n01 tape, placeholder audio (looping static via `smpl`), FrequencyDialDisplay, DebugLogger, 28 new tests; review fixes (knob/buttons buried, dial start desync, player reach, static light); export switched to Gradle build (vendors AAR plugin needs it); added `tools/deploy_quest.sh`. validate: static ✓, godot ✓, GUT 37/37 ✓; on Quest: OpenXR ✓, 72 Hz ✓, fps=72 ✓ |
 | 2026-12-08 | M1 | Headset fixes: black screen was the player spawning ~6 m off the floor (Stage reference space) → `XRRecenter` player component (recenter on first focus + system recenter); finger pokes moved from wrist (bone 0) to Index_Tip (bone 9) so buttons work; strafe on left stick; continuous CD on the tape reel (fell through the floor); visible tape slot; 88–108 MHz dial scale; `deploy_quest.sh` install fixes. validate: static ✓, godot ✓, GUT 37/37 ✓; both headset acceptance checks passed on Quest → **M1 closed** |
 | 2026-12-08 | M2 | Dialogic 2.0-alpha-20 installed. DialogueBridge: timelines by path, terminal style parented into `dialogic_layout_host` (preloaded on day start), Radio/Line voice buses, auto-advance, 9 story variables synced GameState ↔ Dialogic + save on timeline end. `report_requested` / `line_call_requested` signals, PttMicrophone, TerminalScreen (Viewport2Din3D, redraws only during transmissions), green-phosphor TerminalStyle + bundled DejaVu Sans Mono, right-hand pointer, Brekke + `day01_radio`. Headset fixes: timelines already completed in the save are not replayed; one trigger pull pressed a choice twice (double `+= 1`) → debounced TerminalChoiceButton. validate: static ✓, godot ✓, GUT 72/72 ✓; Quest: terminal, choice, save and PTT verified, fps 71–72. Known gap: `day01_report` timeline missing until M3 (PTT ends the call immediately) |
+| 2026-12-08 | M3 | Full Day 1 loop: DayManager phases + DayPhaseGate, GameFlow (title board New Game/Continue), NightDirector (fade, 03:00 clock, night radio), FuseBox, Teletype, Bunk, WallClock, RoomPowerLights, logbook/mug/glasses props, Dispatcher + `day01_intro/report/night` timelines, `teletype_day01.tres`, clue:n01 / clue:logbook. Headset playtest fixes: project default Dialogic style (terminal unreadable), fuse labels and blown-fuse visuals driven by metadata (per-instance child overrides do not apply at runtime), spares tray rims + no-bounce fuses, RadioLock (station locks only after 1.5 s dwell), bunk button raised to 0.95 m, TELETYPE nameplate, powered day start tidies the fuse box, printout feeds up on the intro's `teletype_print` cue. Device probe proved the Quest hand grab area never registers a frozen loose pickable → printout held in a snap zone; hand grab points + CCD on the sheet. validate: static ✓, godot ✓, GUT 194/194 ✓; Quest: Day 1 → night → Day 2 and Continue verified, fps 71–72. Open: printout hold/drop retest |
