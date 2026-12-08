@@ -2,8 +2,9 @@ class_name Teletype
 extends Node
 ## Teletype component: prints the day's message (TeletypeMessage .tres) on a
 ## printout the player can pick up (xr-tools pickable). Data-driven by id.
-## The paper stays hidden until a message arrives, then rises out of the feed slot
-## (frozen there; the pickable's release_mode unfreezes it once grabbed and dropped).
+## The paper stays hidden until a message arrives, then rises out of the feed slot held
+## by `holder` (an XRToolsSnapZone): on Quest the hand's grab area does not detect a
+## frozen loose pickable, but it does grab from a snap zone (same as the fuse slots).
 ## If a service-line call starts with the day, printing waits for the timeline's
 ## `[signal arg="teletype_print"]` cue (or the end of the call).
 
@@ -11,6 +12,8 @@ const FEED_DEPTH_M: float = 0.3
 
 ## The paper (XRToolsPickable); its start transform is the feed position.
 @export var printout: Node3D
+## XRToolsSnapZone at the feed position that holds the paper until it is taken.
+@export var holder: Node3D
 @export var printout_label: Label3D
 @export var print_player: AudioStreamPlayer3D
 @export var messages_dir: String = "res://src/resources/teletype"
@@ -25,8 +28,11 @@ var _line_call_active: bool = false
 
 
 func _ready() -> void:
-	if printout != null:
+	if holder != null:
+		_feed_transform = holder.transform
+	elif printout != null:
 		_feed_transform = printout.transform
+	if printout != null:
 		printout.hide()
 		if printout.has_signal(&"picked_up"):
 			printout.connect(&"picked_up", _on_printout_picked_up)
@@ -42,29 +48,36 @@ func show_message(msg: TeletypeMessage, reprint: bool = true) -> void:
 		return
 	if printout_label != null:
 		printout_label.text = "%s\n\n%s" % [msg.header, msg.text]
-	if printout == null or _is_held():
+	if printout == null or _is_in_hand():
 		return
 	if _feed_tween != null:
 		_feed_tween.kill()
-	printout.set(&"freeze", true)
-	printout.transform = _feed_transform
+	var feeder: Node3D = holder if holder != null else printout
+	feeder.transform = _feed_transform
 	printout.show()
+	if holder != null:
+		holder.call(&"pick_up_object", printout)
+	else:
+		printout.set(&"freeze", true)
 	if not reprint:
 		return
 	# Feed the paper up out of the slot along its own up axis while the print sound plays.
-	printout.transform.origin -= _feed_transform.basis.y.normalized() * FEED_DEPTH_M
+	feeder.transform.origin -= _feed_transform.basis.y.normalized() * FEED_DEPTH_M
 	_feed_tween = create_tween()
-	_feed_tween.tween_property(printout, ^"transform", _feed_transform, feed_time_s)
+	_feed_tween.tween_property(feeder, ^"transform", _feed_transform, feed_time_s)
 	if print_player != null:
 		print_player.play()
 
 
-func _is_held() -> bool:
-	if printout == null:
+## Held by a hand, not resting in the holder.
+func _is_in_hand() -> bool:
+	if printout == null or not printout.has_method(&"is_picked_up"):
 		return false
-	if printout.has_method(&"is_picked_up"):
-		return bool(printout.call(&"is_picked_up"))
-	return false
+	return bool(printout.call(&"is_picked_up")) and not _in_holder()
+
+
+func _in_holder() -> bool:
+	return holder != null and holder.get(&"picked_up_object") == printout
 
 
 func _on_message_requested(message_id: String) -> void:
@@ -106,6 +119,8 @@ func _on_dialogue_signal(argument: String) -> void:
 
 
 func _on_printout_picked_up(_pickable: Variant = null) -> void:
+	if _in_holder():
+		return  # The holder took it at print time; only a hand grab counts.
 	if _feed_tween != null:
 		_feed_tween.kill()  # The hand owns the paper now.
 	GameEvents.interaction_completed.emit(&"printout_taken")

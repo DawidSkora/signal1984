@@ -11,6 +11,13 @@ class FakePrintout extends Node3D:
 	func is_picked_up() -> bool:
 		return held
 
+class FakeHolder extends Node3D:
+	var picked_up_object: Node3D = null
+
+	func pick_up_object(target: Node3D) -> void:
+		picked_up_object = target
+		target.picked_up.emit(target)
+
 var _tt: Teletype
 var _printout: FakePrintout
 var _label: Label3D
@@ -141,3 +148,17 @@ func test_line_call_end_prints_when_no_cue_came() -> void:
 	await wait_physics_frames(2)
 	GameEvents.emit_signal(&"radio_transmission_ended", "intro")
 	assert_true(_printout.visible)
+
+
+func test_holder_takes_paper_at_print_without_counting_as_taken() -> void:
+	var holder := FakeHolder.new()
+	holder.position = Vector3(0.0, 2.0, 0.0)
+	add_child_autofree(holder)
+	_tt.holder = holder
+	_tt.set(&"_feed_transform", holder.transform)
+	_tt.show_message(TeletypeMessage.new(), false)
+	assert_eq(holder.picked_up_object, _printout)
+	assert_signal_not_emitted(GameEvents, "interaction_completed")
+	holder.picked_up_object = null  # A hand grabs it out of the holder.
+	_printout.picked_up.emit(_printout)
+	assert_signal_emitted_with_parameters(GameEvents, "interaction_completed", [&"printout_taken"])

@@ -1,6 +1,7 @@
-[gd_scene load_steps=14 format=3]
+[gd_scene load_steps=15 format=3]
 
 [ext_resource type="PackedScene" path="res://addons/godot-xr-tools/objects/pickable.tscn" id="pick"]
+[ext_resource type="PackedScene" path="res://addons/godot-xr-tools/objects/snap_zone.tscn" id="snap"]
 [ext_resource type="Script" path="res://src/interactables/teletype.gd" id="tt_s"]
 [ext_resource type="Material" path="res://assets/materials/device_housing.tres" id="m_body"]
 [ext_resource type="Material" path="res://assets/materials/paper.tres" id="m_paper"]
@@ -66,6 +67,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0015, 0.02)
 mesh = SubResource("box_slot")
 surface_material_override/0 = ExtResource("m_body")
 
+[node name="PrintoutHolder" parent="." instance=ExtResource("snap")]
+transform = Transform3D(1, 0, 0, 0, 0.978, -0.208, 0, 0.208, 0.978, 0, 1.166, -0.015)
+grab_distance = 0.12
+snap_require = "printout"
+
 [node name="Printout" parent="." instance=ExtResource("pick") groups=["printout"]]
 transform = Transform3D(1, 0, 0, 0, 0.978, -0.208, 0, 0.208, 0.978, 0, 1.166, -0.015)
 visible = false
@@ -99,8 +105,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 0)
 stream = ExtResource("snd")
 unit_size = 3.0
 
-[node name="TeletypeLogic" type="Node" parent="." node_paths=PackedStringArray("printout", "printout_label", "print_player")]
+[node name="TeletypeLogic" type="Node" parent="." node_paths=PackedStringArray("printout", "holder", "printout_label", "print_player")]
 script = ExtResource("tt_s")
 printout = NodePath("../Printout")
+holder = NodePath("../PrintoutHolder")
 printout_label = NodePath("../Printout/Label")
 print_player = NodePath("../PrintSound")
