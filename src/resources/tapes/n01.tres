@@ -11,3 +11,6 @@ stream = ExtResource("2_wav")
 bandpass_cutoff_hz = 1800.0
 bandpass_resonance = 0.5
 volume_db = 0.0
+listened_time_s = 30.0
+clue_id = &"clue:n01"
+clue_time_s = 50.0

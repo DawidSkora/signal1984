@@ -1,0 +1,93 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="PackedScene" path="res://addons/godot-xr-tools/objects/snap_zone.tscn" id="snap"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/fuse.tscn" id="fuse"]
+[ext_resource type="Script" path="res://src/interactables/fuse_box.gd" id="fb_s"]
+[ext_resource type="Material" path="res://assets/materials/wood.tres" id="m_body"]
+[ext_resource type="Material" path="res://assets/materials/fuse_blown.tres" id="m_blown"]
+
+[sub_resource type="BoxMesh" id="box_board"]
+size = Vector3(0.6, 0.35, 0.05)
+
+[sub_resource type="BoxShape3D" id="box_shape"]
+size = Vector3(0.6, 0.35, 0.05)
+
+[node name="FuseBox" type="Node3D"]
+
+[node name="Board" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.025)
+
+[node name="Mesh" type="MeshInstance3D" parent="Board"]
+mesh = SubResource("box_board")
+surface_material_override/0 = ExtResource("m_body")
+
+[node name="Shape" type="CollisionShape3D" parent="Board"]
+shape = SubResource("box_shape")
+
+[node name="Slot6A" parent="." instance=ExtResource("snap")]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -0.18, 0, 0.03)
+snap_require = "fuse"
+grab_distance = 0.06
+initial_object = NodePath("../Fuse6A")
+
+[node name="Slot10A" parent="." instance=ExtResource("snap")]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0.03)
+snap_require = "fuse"
+grab_distance = 0.06
+initial_object = NodePath("../Fuse10A")
+
+[node name="Slot16A" parent="." instance=ExtResource("snap")]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.18, 0, 0.03)
+snap_require = "fuse"
+grab_distance = 0.06
+initial_object = NodePath("../Fuse16A")
+
+[node name="Fuse6A" parent="." instance=ExtResource("fuse")]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -0.18, 0, 0.03)
+metadata/fuse_rating = &"6A"
+metadata/fuse_blown = true
+
+[node name="Mesh" parent="Fuse6A" index="1"]
+surface_material_override/0 = ExtResource("m_blown")
+
+[node name="Fuse10A" parent="." instance=ExtResource("fuse")]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0.03)
+metadata/fuse_rating = &"10A"
+metadata/fuse_blown = true
+
+[node name="Mesh" parent="Fuse10A" index="1"]
+surface_material_override/0 = ExtResource("m_blown")
+
+[node name="Fuse16A" parent="." instance=ExtResource("fuse")]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.18, 0, 0.03)
+metadata/fuse_rating = &"16A"
+metadata/fuse_blown = true
+
+[node name="Mesh" parent="Fuse16A" index="1"]
+surface_material_override/0 = ExtResource("m_blown")
+
+[node name="Label6A" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.18, 0.1, 0.001)
+pixel_size = 0.0006
+alpha_cut = 1
+text = "6A"
+font_size = 48
+
+[node name="Label10A" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0.001)
+pixel_size = 0.0006
+alpha_cut = 1
+text = "10A"
+font_size = 48
+
+[node name="Label16A" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.18, 0.1, 0.001)
+pixel_size = 0.0006
+alpha_cut = 1
+text = "16A"
+font_size = 48
+
+[node name="FuseBoxLogic" type="Node" parent="." node_paths=PackedStringArray("slots")]
+script = ExtResource("fb_s")
+slots = [NodePath("../Slot6A"), NodePath("../Slot10A"), NodePath("../Slot16A")]
+slot_ratings = Array[StringName]([&"6A", &"10A", &"16A"])

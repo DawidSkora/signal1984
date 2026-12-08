@@ -1,0 +1,66 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="PackedScene" path="res://addons/godot-xr-tools/interactables/interactable_area_button.tscn" id="btn"]
+[ext_resource type="Script" path="res://src/interactables/bunk.gd" id="bunk_s"]
+[ext_resource type="Material" path="res://assets/materials/wood.tres" id="m_wood"]
+[ext_resource type="Material" path="res://assets/materials/fabric.tres" id="m_fab"]
+
+[sub_resource type="StandardMaterial3D" id="m_red"]
+albedo_color = Color(0.65, 0.2, 0.18, 1)
+
+[sub_resource type="BoxMesh" id="box_frame"]
+size = Vector3(1.6, 0.3, 0.8)
+
+[sub_resource type="BoxShape3D" id="shape_frame"]
+size = Vector3(1.6, 0.4, 0.8)
+
+[sub_resource type="BoxMesh" id="box_mattress"]
+size = Vector3(1.5, 0.12, 0.74)
+
+[sub_resource type="BoxMesh" id="box_btn"]
+size = Vector3(0.08, 0.016, 0.08)
+
+[sub_resource type="BoxShape3D" id="box_btnshape"]
+size = Vector3(0.09, 0.05, 0.09)
+
+[node name="Bunk" type="Node3D"]
+
+[node name="Frame" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
+mesh = SubResource("box_frame")
+surface_material_override/0 = ExtResource("m_wood")
+
+[node name="Shape" type="CollisionShape3D" parent="Frame"]
+shape = SubResource("shape_frame")
+
+[node name="Mattress" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36, 0)
+mesh = SubResource("box_mattress")
+surface_material_override/0 = ExtResource("m_fab")
+
+[node name="LightsOutButton" parent="." instance=ExtResource("btn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0.42, 0)
+button = NodePath("Mesh")
+
+[node name="Mesh" type="MeshInstance3D" parent="LightsOutButton"]
+mesh = SubResource("box_btn")
+surface_material_override/0 = SubResource("m_red")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LightsOutButton"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, 0)
+shape = SubResource("box_btnshape")
+
+[node name="Label" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0.6, 0.424, 0.1)
+pixel_size = 0.0008
+alpha_cut = 1
+text = "LIGHTS OUT"
+font_size = 24
+
+[node name="BunkLogic" type="Node" parent="." node_paths=PackedStringArray("button")]
+script = ExtResource("bunk_s")
+button = NodePath("../LightsOutButton")
+hold_time_s = 1.5

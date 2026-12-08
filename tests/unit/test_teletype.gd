@@ -1,0 +1,109 @@
+extends GutTest
+## Teletype: prints a TeletypeMessage on request; picking up the printout is reported.
+
+const DIR: String = "user://test_teletype"
+
+class FakePrintout extends Node3D:
+	signal picked_up(pickable: Node3D)
+	signal has_picked_up(what: Node3D)
+	var held: bool = false
+
+	func is_picked_up() -> bool:
+		return held
+
+var _tt: Teletype
+var _printout: FakePrintout
+var _label: Label3D
+var _feed: Vector3 = Vector3(0.0, 1.0, 0.5)
+
+
+func before_each() -> void:
+	DirAccess.make_dir_recursive_absolute(DIR)
+	var msg := TeletypeMessage.new()
+	msg.message_id = "tt_test"
+	msg.header = "HEADER"
+	msg.text = "line one\nline two"
+	ResourceSaver.save(msg, DIR + "/tt_test.tres")
+	_printout = FakePrintout.new()
+	_printout.position = _feed
+	add_child_autofree(_printout)
+	_label = Label3D.new()
+	add_child_autofree(_label)
+	var audio := AudioStreamPlayer3D.new()
+	add_child_autofree(audio)
+	_tt = Teletype.new()
+	_tt.printout = _printout
+	_tt.printout_label = _label
+	_tt.print_player = audio
+	_tt.messages_dir = DIR
+	add_child_autofree(_tt)
+	watch_signals(GameEvents)
+
+
+func after_each() -> void:
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(DIR + "/tt_test.tres"))
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(DIR))
+
+
+func test_request_loads_message_into_label() -> void:
+	GameEvents.emit_signal(&"teletype_message_requested", "tt_test")
+	assert_eq(_label.text, "HEADER\n\nline one\nline two")
+
+
+func test_unknown_message_leaves_label_untouched() -> void:
+	_label.text = "old"
+	GameEvents.emit_signal(&"teletype_message_requested", "does_not_exist")
+	assert_eq(_label.text, "old")
+
+
+func test_empty_message_id_is_ignored() -> void:
+	_label.text = "old"
+	GameEvents.emit_signal(&"teletype_message_requested", "")
+	assert_eq(_label.text, "old")
+
+
+func test_show_message_sets_label() -> void:
+	var msg := TeletypeMessage.new()
+	msg.header = "H"
+	msg.text = "T"
+	_tt.show_message(msg)
+	assert_eq(_label.text, "H\n\nT")
+
+
+func test_show_message_resets_printout_to_feed_position() -> void:
+	_printout.position = Vector3(5.0, 5.0, 5.0)
+	var msg := TeletypeMessage.new()
+	_tt.show_message(msg)
+	assert_eq(_printout.position, _feed)
+
+
+func test_picking_up_printout_completes_printout_taken() -> void:
+	_printout.picked_up.emit(_printout)
+	_printout.has_picked_up.emit(_printout)
+	assert_signal_emitted_with_parameters(GameEvents, "interaction_completed", [&"printout_taken"])
+
+
+func test_show_message_without_reprint_updates_text_only() -> void:
+	_printout.position = Vector3(5.0, 5.0, 5.0)
+	var msg := TeletypeMessage.new()
+	msg.header = "H"
+	msg.text = "T"
+	_tt.show_message(msg, false)
+	assert_eq(_label.text, "H\n\nT")
+	assert_eq(_printout.position, Vector3(5.0, 5.0, 5.0))
+
+
+func test_day_start_with_printout_taken_does_not_reprint() -> void:
+	GameState.completed_interactions.append(&"printout_taken")
+	_printout.position = Vector3(5.0, 5.0, 5.0)
+	GameEvents.emit_signal(&"teletype_message_requested", "tt_test")
+	GameState.completed_interactions.erase(&"printout_taken")
+	assert_eq(_label.text, "HEADER\n\nline one\nline two")
+	assert_eq(_printout.position, Vector3(5.0, 5.0, 5.0))
+
+
+func test_reset_skipped_while_printout_is_held() -> void:
+	_printout.held = true
+	_printout.position = Vector3(5.0, 5.0, 5.0)
+	_tt.show_message(TeletypeMessage.new())
+	assert_eq(_printout.position, Vector3(5.0, 5.0, 5.0))

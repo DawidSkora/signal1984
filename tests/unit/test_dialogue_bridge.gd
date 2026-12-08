@@ -33,6 +33,7 @@ class FakeInputs extends RefCounted:
 
 class FakeDialogic extends Node:
 	signal timeline_ended
+	signal signal_event(argument: Variant)
 	var started: Array[String] = []
 	var vars: FakeVar = FakeVar.new()
 	var voice: FakeVoice = FakeVoice.new()

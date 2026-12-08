@@ -1,0 +1,11 @@
+# day01_intro - Day 1, wake-up. Central (Dispatcher 4) on the service line.
+# Canon: GDD 4 phase 1, GDD 6 Day 1. No variable deltas. No signal args.
+# Never state the radio frequency here: the player reads it on teletype_day01 (GDD 4 rule).
+dispatcher: Korsør-7, this is Shore Control. Dispatcher 4 on the service line.
+dispatcher: Good morning, K-4. Your rotation began at 00:00 hours.
+dispatcher: Station telemetry shows emergency power only.
+dispatcher: Restore main power according to procedure.
+dispatcher: Your orders for today are on the teletype printout.
+dispatcher: Read the printout in full. Carry out the procedure as written.
+dispatcher: Next contact on this line at 18:00 hours, for your daily report.
+dispatcher: Shore Control out.

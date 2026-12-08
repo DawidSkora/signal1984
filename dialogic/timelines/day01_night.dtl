@@ -1,0 +1,10 @@
+# day01_night - Day 1, 03:00. The R-108 receiver switches itself on (GDD 2.3 rule 5).
+# Canon: GDD 6 Day 1 night: 4 s of static and a child's laughter, then it switches off.
+# Day 1: no dialogue, no choice, no variable deltas. No signal args.
+# The wait covers the ~4 s one-shot sound before the timeline ends.
+audio "res://assets/audio/placeholder/sfx_night_static_laugh.wav"
+(The receiver clicks on by itself.)
+(static)
+(a child's laughter)
+[wait time="4"]
+(The receiver clicks off.)

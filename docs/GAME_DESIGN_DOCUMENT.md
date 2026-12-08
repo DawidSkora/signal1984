@@ -135,7 +135,7 @@ ID convention: timelines `dayXX_intro|radio|report|night`, tapes `nXX`, printout
 ### Day 1 — "Taking Over" (12.11.1984, Monday)
 - **Room state:** half-darkness, emergency power; on the table, things Nowak left behind: a mug with dried coffee, his glasses, the station logbook.
 - **Technical objective:** `fuses_replaced` — replace 3 blown fuses in the distribution board (a drawer of spares, matching ratings per the labels). Restores power to the console, teletype and tape recorder.
-- **Morning printout:** a welcome for K-4 (the player does not yet know what "K-4" means), procedures, and an order: "Transmit predecessor's logbook to Central via teletype."
+- **Morning printout:** a welcome for K-4 (the player does not yet know what "K-4" means), procedures, and an order: "Transmit predecessor's logbook to Central via teletype." It also lists the supply vessel contact (fishing boat Albatros, R-108, 96.2 MHz); this is how the player learns the day's frequency.
 - **Tape N-01 "Shift Handover" (September 1983):** Nowak matter-of-factly describes the duties: tide measurements, the 18:00 report, the lighthouse, the boat on Thursdays. In passing: "Interference at night at the top of the band — ignore it, it's Russian trawlers." **Hidden clue:** at the end of the tape, after 20 s of silence, someone (Nowak) says: "Three in the morning. Always three." (`tape_clues_found +1`).
 - **Radio — 96.2 MHz — Capt. Brekke ("Albatros"):** welcomes the new man, jokes that Nowak "was talking to the fish", confirms deliveries on Thursdays. Asks whether Nowak left him a goodbye — they were friends. Marek answers with a flavour choice (no message / still looking); both options give only the automatic delta. (`albatros_contact +1`)
 - **Key choice (report):** Central demands that Nowak's logbook be transmitted via teletype.
@@ -257,7 +257,7 @@ Central calls "K-4, respond!" — Marek switches off the service line. Epilogue:
 | 6 | 106.6 | `hydrophone_diagnosed` | `n06` | `day06_*` | `teletype_day06` (+ RESPONSE order) |
 | 7 | 88.1 | `transmitter_powered` | `m07` | `day07_*`, `ending_cog`, `ending_deep`, `ending_sabotage`, `ending_breakthrough` | `teletype_day07` |
 
-Optional interactions (they do not block the end of the day): `clue:n01`…`clue:n06`, `clue:logbook`, `key:oscilloscope`, `key:punch_tape`, `key:reverse_tape`, `key:hydrophone`.
+Optional interactions (they do not block the end of the day): `clue:n01`…`clue:n06`, `clue:logbook`, `key:oscilloscope`, `key:punch_tape`, `key:reverse_tape`, `key:hydrophone`. Device clues (`clue:nXX`, `key:*`) are counted by `GameState` when the interaction completes; `clue:logbook` is a report choice and is counted inside the `day01_report` timeline (`tape_clues_found += 1`), never emitted as an interaction, so it cannot be counted twice.
 
 ---
 

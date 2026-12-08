@@ -1,0 +1,124 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://src/ui/title_menu.gd" id="menu_s"]
+[ext_resource type="FontFile" path="res://assets/fonts/DejaVuSansMono.ttf" id="font"]
+
+[sub_resource type="StyleBoxFlat" id="sb_normal"]
+bg_color = Color(0.02, 0.07, 0.03, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.2, 0.7, 0.3, 1)
+
+[sub_resource type="StyleBoxFlat" id="sb_hover"]
+bg_color = Color(0.1, 0.35, 0.15, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.35, 1, 0.45, 1)
+
+[sub_resource type="StyleBoxFlat" id="sb_disabled"]
+bg_color = Color(0.02, 0.04, 0.03, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.1, 0.25, 0.14, 1)
+
+[node name="TitleMenu" type="Control" node_paths=PackedStringArray("new_game_button", "continue_button")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("menu_s")
+new_game_button = NodePath("Buttons/NewGame")
+continue_button = NodePath("Buttons/Continue")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.01, 0.04, 0.02, 1)
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -380.0
+offset_top = 50.0
+offset_right = 380.0
+offset_bottom = 140.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.35, 1, 0.45, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 64
+text = "SIGNAL 1984"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -380.0
+offset_top = 140.0
+offset_right = 380.0
+offset_bottom = 180.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.2, 0.7, 0.3, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 24
+text = "RADIO STATION ORLOWO"
+horizontal_alignment = 1
+
+[node name="Buttons" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -200.0
+offset_top = -250.0
+offset_right = 200.0
+offset_bottom = -40.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 24
+
+[node name="NewGame" type="Button" parent="Buttons"]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.35, 1, 0.45, 1)
+theme_override_colors/font_hover_color = Color(0.75, 1, 0.78, 1)
+theme_override_colors/font_disabled_color = Color(0.15, 0.4, 0.22, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 36
+theme_override_styles/normal = SubResource("sb_normal")
+theme_override_styles/hover = SubResource("sb_hover")
+theme_override_styles/pressed = SubResource("sb_hover")
+theme_override_styles/disabled = SubResource("sb_disabled")
+text = "New Game"
+
+[node name="Continue" type="Button" parent="Buttons"]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.35, 1, 0.45, 1)
+theme_override_colors/font_hover_color = Color(0.75, 1, 0.78, 1)
+theme_override_colors/font_disabled_color = Color(0.15, 0.4, 0.22, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 36
+theme_override_styles/normal = SubResource("sb_normal")
+theme_override_styles/hover = SubResource("sb_hover")
+theme_override_styles/pressed = SubResource("sb_hover")
+theme_override_styles/disabled = SubResource("sb_disabled")
+text = "Continue"

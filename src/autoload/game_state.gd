@@ -7,6 +7,9 @@ extends Node
 const SAVE_PATH: String = "user://savegame.save"
 const SAVE_VERSION: int = 1
 const SECTION: String = "progress"
+## Optional-find interaction prefixes; each counts once into a story variable.
+const CLUE_PREFIX: String = "clue:"
+const KEY_PREFIX: String = "key:"
 
 ## 0-based index into DayManager.days.
 var current_day_index: int = 0
@@ -78,6 +81,11 @@ func _on_interaction_completed(interaction_id: StringName) -> void:
 	if interaction_id in completed_interactions:
 		return
 	completed_interactions.append(interaction_id)
+	var text: String = String(interaction_id)
+	if text.begins_with(CLUE_PREFIX):
+		_bump_flag("tape_clues_found", 7)
+	elif text.begins_with(KEY_PREFIX):
+		_bump_flag("math_key_fragments", 4)
 	save_game()
 
 
@@ -85,6 +93,10 @@ func _on_day_completed(day_index: int) -> void:
 	current_day_index = day_index + 1
 	completed_interactions.clear()
 	save_game()
+
+
+func _bump_flag(key: String, max_value: int) -> void:
+	flags[key] = mini(int(flags.get(key, 0)) + 1, max_value)
 
 
 func _to_string_array(ids: Array[StringName]) -> PackedStringArray:

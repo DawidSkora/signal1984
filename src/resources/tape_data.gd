@@ -13,6 +13,13 @@ extends Resource
 @export_range(0.0, 1.0, 0.01) var bandpass_resonance: float = 0.5
 @export_range(-24.0, 6.0, 0.5, "suffix:dB") var volume_db: float = 0.0
 
+@export_group("Progression")
+## Playback time at which the tape counts as listened (tape_listened). 0 = end of stream.
+@export var listened_time_s: float = 0.0
+## Optional hidden clue (interaction ID, e.g. clue:n01) revealed at clue_time_s.
+@export var clue_id: StringName = &""
+@export var clue_time_s: float = 0.0
+
 
 func get_interaction_id() -> StringName:
 	return StringName("tape:%s" % tape_id)

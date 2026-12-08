@@ -1,0 +1,21 @@
+# day01_report - Day 1, 18:00 report. Central (Dispatcher 4) on the service line.
+# Canon: GDD 6 Day 1 key choice; deltas per GDD 5.1 Day 1.
+# Send the logbook: trust_central +1. No logbook: kept_logbook = true, tape_clues_found +1.
+# Signal args: logbook_sent (LogbookProp hides the logbook on the table).
+dispatcher: Korsør-7, Shore Control. It is 18:00 hours. Your daily report, K-4.
+dispatcher: Main power restored. Acknowledged.
+dispatcher: One item from this morning's order is outstanding.
+dispatcher: The station logbook kept by the previous operator. It has not been received.
+dispatcher: Transmit the logbook to Central via teletype. Confirm.
+- Send the logbook
+	set {trust_central} += 1
+	[signal arg="logbook_sent"]
+	dispatcher: Acknowledged. Transmission received.
+	dispatcher: Place the original in the box for the supply boat.
+	dispatcher: Your cooperation is noted, K-4.
+- Report that there is no logbook
+	set {kept_logbook} = true
+	set {tape_clues_found} += 1
+	dispatcher: Acknowledged. No logbook on station.
+	dispatcher: This will be entered in the record.
+dispatcher: Please continue the procedure. Shore Control out.

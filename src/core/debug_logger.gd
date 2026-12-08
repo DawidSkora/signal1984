@@ -27,6 +27,14 @@ func _ready() -> void:
 	GameEvents.day_started.connect(_on_day.bind("day_started"))
 	GameEvents.day_completed.connect(_on_day.bind("day_completed"))
 	GameEvents.all_days_completed.connect(func() -> void: _log("all_days_completed"))
+	GameEvents.phase_changed.connect(func(p: StringName) -> void: _log("phase_changed %s" % p))
+	GameEvents.power_changed.connect(func(on: bool) -> void: _log("power_changed %s" % on))
+	GameEvents.sleep_requested.connect(func() -> void: _log("sleep_requested"))
+	GameEvents.night_started.connect(_on_day.bind("night_started"))
+	GameEvents.night_ended.connect(_on_day.bind("night_ended"))
+	GameEvents.night_event_ready.connect(func() -> void: _log("night_event_ready"))
+	GameEvents.morning_ready.connect(func() -> void: _log("morning_ready"))
+	GameEvents.tape_listened.connect(_on_tape.bind("tape_listened"))
 	if perf_interval_s > 0.0:
 		var timer: Timer = Timer.new()
 		timer.wait_time = perf_interval_s

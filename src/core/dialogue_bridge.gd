@@ -4,22 +4,12 @@ extends Node
 ##   radio_transmission_requested(id) -> Dialogic timeline on the Radio bus
 ##   line_call_requested(id)          -> Dialogic timeline on the Line bus
 ##   Dialogic.timeline_ended          -> radio_transmission_ended(id)
-## Dialogic is resolved at runtime (/root/Dialogic, duck-typed) so the project
-## parses without the plugin. Requests are queued while a timeline runs.
+##   Dialogic.signal_event(argument)  -> dialogue_signal(str(argument))
+## Dialogic is resolved at runtime (duck-typed, parses without it); requests queue while busy.
 
 const DIALOGIC_PATH: NodePath = ^"/root/Dialogic"
 ## Story variables shared with Dialogic (CLAUDE.md table). name -> default.
-const STORY_VARIABLES: Dictionary = {
-	"current_day": 1,
-	"trust_central": 0,
-	"signal_attunement": 0,
-	"tape_clues_found": 0,
-	"math_key_fragments": 0,
-	"albatros_contact": 0,
-	"escape_arranged": false,
-	"nowak_fate_known": false,
-	"kept_logbook": false,
-}
+const STORY_VARIABLES: Dictionary = StoryVariables.VARIABLES
 
 @export var timelines_dir: String = "res://dialogic/timelines"
 @export var style_path: String = "res://dialogic/styles/terminal_style.tres"
@@ -36,6 +26,7 @@ var _dialogic: Node = null
 var _current_id: String = ""
 ## Queued requests as {"id": String, "bus": StringName}.
 var _queue: Array[Dictionary] = []
+var _pushed: Dictionary = {}  # Last values pushed; the pull writes back only differences.
 
 
 func _ready() -> void:
@@ -52,12 +43,9 @@ func _ready() -> void:
 
 ## Injection point (tests pass a fake). Replaces the resolved Dialogic node.
 func use_dialogic(node: Node) -> void:
-	if _dialogic != null and _dialogic.has_signal(&"timeline_ended") \
-			and _dialogic.is_connected(&"timeline_ended", _on_timeline_ended):
-		_dialogic.disconnect(&"timeline_ended", _on_timeline_ended)
+	_link(_dialogic, false)
 	_dialogic = node
-	if node != null and node.has_signal(&"timeline_ended"):
-		node.connect(&"timeline_ended", _on_timeline_ended)
+	_link(node, true)
 
 
 func is_busy() -> bool:
@@ -72,7 +60,8 @@ func set_variable(var_name: String, value: Variant) -> void:
 
 func push_variables_to_dialogic() -> void:
 	for var_name: String in STORY_VARIABLES:
-		set_variable(var_name, GameState.get_flag(var_name, STORY_VARIABLES[var_name]))
+		_pushed[var_name] = GameState.get_flag(var_name, STORY_VARIABLES[var_name])
+		set_variable(var_name, _pushed[var_name])
 
 
 func pull_variables_from_dialogic() -> void:
@@ -81,12 +70,27 @@ func pull_variables_from_dialogic() -> void:
 		return
 	for var_name: String in STORY_VARIABLES:
 		var default_value: Variant = STORY_VARIABLES[var_name]
-		var raw: Variant = vars.call(&"get_variable", var_name, default_value, true)
-		var value: Variant = _coerce(raw, default_value)
+		var value: Variant = StoryVariables.coerce(
+				vars.call(&"get_variable", var_name, default_value, true), default_value)
 		if value == null:
-			push_warning("DialogueBridge: variable '%s' has incompatible type, skipped." % var_name)
+			push_warning("DialogueBridge: '%s' has wrong type." % var_name)
+		elif not _pushed.has(var_name) or not GameState.flags.has(var_name) \
+				or value != StoryVariables.coerce(_pushed[var_name], default_value):
+			GameState.set_flag(var_name, value)  # Changed by the timeline or missing; keeps device updates.
+
+
+func _link(dialogic: Node, connect_it: bool) -> void:
+	if dialogic == null:
+		return
+	var handlers: Dictionary = {&"timeline_ended": _on_timeline_ended, &"signal_event": _on_signal_event}
+	for sig: StringName in handlers:
+		var handler: Callable = handlers[sig]
+		if not dialogic.has_signal(sig) or dialogic.is_connected(sig, handler) == connect_it:
 			continue
-		GameState.set_flag(var_name, value)  # Range clamping (CLAUDE.md table) is not enforced here.
+		if connect_it:
+			dialogic.connect(sig, handler)
+		else:
+			dialogic.disconnect(sig, handler)
 
 
 func _on_radio_requested(timeline_id: String) -> void:
@@ -115,6 +119,7 @@ func _start(timeline_id: String, bus: StringName) -> void:
 			push_warning("DialogueBridge: timeline missing: %s" % path)
 		_finish.call_deferred()  # Keep progression working without Dialogic/content.
 		return
+	push_variables_to_dialogic()  # Devices may have changed flags since the last pull.
 	_prepare_audio(bus)
 	_prepare_layout()
 	_dialogic.call(&"start", path)
@@ -170,10 +175,14 @@ func _finish() -> void:
 
 func _on_timeline_ended() -> void:
 	if _current_id.is_empty():
-		return  # Not ours.
+		return
 	pull_variables_from_dialogic()
 	GameState.save_game()
 	_finish()
+
+
+func _on_signal_event(argument: Variant) -> void:
+	GameEvents.dialogue_signal.emit(str(argument))
 
 
 func _on_day_started(day_index: int) -> void:
@@ -181,15 +190,6 @@ func _on_day_started(day_index: int) -> void:
 		GameState.set_flag(day_variable, day_index + 1)
 	push_variables_to_dialogic()
 	_preload_layout.call_deferred(true)
-
-
-## Returns the value converted to the default's type, or null when incompatible.
-func _coerce(value: Variant, default_value: Variant) -> Variant:
-	if typeof(value) not in [TYPE_INT, TYPE_BOOL, TYPE_FLOAT]:
-		return null
-	if typeof(default_value) == TYPE_BOOL:
-		return bool(value)
-	return int(value)
 
 
 func _get_subsystem(subsystem_name: String) -> Object:

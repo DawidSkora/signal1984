@@ -1,0 +1,25 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Material" path="res://assets/materials/mug_white.tres" id="m_mug"]
+
+[sub_resource type="CylinderMesh" id="cyl"]
+top_radius = 0.04
+bottom_radius = 0.035
+height = 0.09
+radial_segments = 12
+rings = 1
+
+[sub_resource type="BoxMesh" id="box_handle"]
+size = Vector3(0.012, 0.05, 0.02)
+
+[node name="Mug" type="Node3D"]
+
+[node name="Body" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.045, 0)
+mesh = SubResource("cyl")
+surface_material_override/0 = ExtResource("m_mug")
+
+[node name="Handle" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05, 0.045, 0)
+mesh = SubResource("box_handle")
+surface_material_override/0 = ExtResource("m_mug")

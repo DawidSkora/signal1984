@@ -1,21 +1,21 @@
 extends GutTest
 ## DayManager state machine and report (line call) contract.
 
+const SaveGuard: GDScript = preload("res://tests/unit/save_guard.gd")
+
 var _dm: DayManager
-var _saved_index: int
-var _saved_done: Array[StringName]
+var _guard: RefCounted
 
 
 func before_each() -> void:
-	_saved_index = GameState.current_day_index
-	_saved_done = GameState.completed_interactions.duplicate()
+	_guard = SaveGuard.new()
+	_guard.call(&"backup")
 	GameState.completed_interactions.clear()
 	watch_signals(GameEvents)
 
 
 func after_each() -> void:
-	GameState.current_day_index = _saved_index
-	GameState.completed_interactions = _saved_done
+	_guard.call(&"restore")
 
 
 func _make_day(report_id: String) -> DayConfig:
@@ -106,3 +106,5 @@ func test_intro_already_done_starts_active() -> void:
 	_dm.start_day(0)
 	assert_eq(_dm.state, DayManager.State.ACTIVE)
 	assert_signal_not_emitted(GameEvents, "radio_transmission_requested")
+	assert_signal_not_emitted(GameEvents, "line_call_requested")
+

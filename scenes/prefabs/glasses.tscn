@@ -1,0 +1,43 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Material" path="res://assets/materials/device_housing.tres" id="m_body"]
+
+[sub_resource type="CylinderMesh" id="cyl_lens"]
+top_radius = 0.022
+bottom_radius = 0.022
+height = 0.004
+radial_segments = 12
+rings = 1
+
+[sub_resource type="BoxMesh" id="box_bridge"]
+size = Vector3(0.02, 0.004, 0.004)
+
+[sub_resource type="BoxMesh" id="box_arm"]
+size = Vector3(0.004, 0.004, 0.1)
+
+[node name="Glasses" type="Node3D"]
+
+[node name="LensL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.032, 0.002, 0)
+mesh = SubResource("cyl_lens")
+surface_material_override/0 = ExtResource("m_body")
+
+[node name="LensR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.032, 0.002, 0)
+mesh = SubResource("cyl_lens")
+surface_material_override/0 = ExtResource("m_body")
+
+[node name="Bridge" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.002, 0)
+mesh = SubResource("box_bridge")
+surface_material_override/0 = ExtResource("m_body")
+
+[node name="ArmL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.054, 0.002, 0.05)
+mesh = SubResource("box_arm")
+surface_material_override/0 = ExtResource("m_body")
+
+[node name="ArmR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.054, 0.002, 0.05)
+mesh = SubResource("box_arm")
+surface_material_override/0 = ExtResource("m_body")

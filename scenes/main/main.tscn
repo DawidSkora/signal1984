@@ -1,4 +1,4 @@
-[gd_scene load_steps=22 format=3 uid="uid://dxyqv446y66gt"]
+[gd_scene load_steps=80 format=3 uid="uid://dxyqv446y66gt"]
 
 [ext_resource type="Script" uid="uid://d0b7gg6c8nopv" path="res://src/core/day_manager.gd" id="1_day"]
 [ext_resource type="Script" uid="uid://c01y6vopfjlsv" path="res://src/core/dialogue_bridge.gd" id="2_dlg"]
@@ -14,6 +14,20 @@
 
 [ext_resource type="PackedScene" path="res://scenes/prefabs/terminal_screen.tscn" id="12_term"]
 [ext_resource type="PackedScene" path="res://scenes/prefabs/ptt_microphone.tscn" id="13_ptt"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/fuse_box.tscn" id="14_fb"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/fuse.tscn" id="15_fuse"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/teletype.tscn" id="16_tt"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/bunk.tscn" id="17_bunk"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/wall_clock.tscn" id="18_clk"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/logbook.tscn" id="19_lb"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/mug.tscn" id="20_mug"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/glasses.tscn" id="21_gl"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/title_board.tscn" id="22_tb"]
+[ext_resource type="Script" path="res://src/core/game_flow.gd" id="23_gf"]
+[ext_resource type="Script" path="res://src/core/night_director.gd" id="24_nd"]
+[ext_resource type="Script" path="res://src/interactables/room_power_lights.gd" id="25_rpl"]
+[ext_resource type="Material" path="res://assets/materials/wood.tres" id="26_wood"]
+[ext_resource type="Material" path="res://assets/materials/fuse_good.tres" id="27_fg"]
 
 [sub_resource type="StandardMaterial3D" id="m_wall"]
 albedo_color = Color(0.55, 0.56, 0.55, 1)
@@ -33,6 +47,28 @@ background_color = Color(0.05, 0.05, 0.06, 1)
 ambient_light_source = 2
 ambient_light_color = Color(0.6, 0.6, 0.6, 1)
 ambient_light_energy = 0.6
+
+[sub_resource type="BoxMesh" id="tray_mesh"]
+size = Vector3(0.3, 0.03, 0.7)
+
+[sub_resource type="BoxShape3D" id="tray_shape"]
+size = Vector3(0.3, 0.12, 0.7)
+
+[sub_resource type="BoxShape3D" id="tray_rim_long"]
+size = Vector3(0.02, 0.05, 0.7)
+
+[sub_resource type="BoxShape3D" id="tray_rim_short"]
+size = Vector3(0.3, 0.05, 0.02)
+
+[sub_resource type="BoxMesh" id="tray_rim_long_mesh"]
+size = Vector3(0.02, 0.05, 0.7)
+
+[sub_resource type="BoxMesh" id="tray_rim_short_mesh"]
+size = Vector3(0.3, 0.05, 0.02)
+
+[sub_resource type="PhysicsMaterial" id="tray_no_bounce"]
+friction = 1.0
+bounce = 0.0
 
 [sub_resource type="BoxMesh" id="b1"]
 size = Vector3(4.2, 0.1, 5.2)
@@ -140,9 +176,16 @@ target_refresh_rate = 72.0
 [node name="DayManager" type="Node" parent="Systems" unique_id=851683813]
 script = ExtResource("1_day")
 days = Array[ExtResource("4_cfg")]([ExtResource("3_d01"), ExtResource("5_d02")])
+start_on_ready = false
 
 [node name="DialogueBridge" type="Node" parent="Systems" unique_id=1630991500]
 script = ExtResource("2_dlg")
+
+[node name="GameFlow" type="Node" parent="Systems"]
+script = ExtResource("23_gf")
+
+[node name="NightDirector" type="Node" parent="Systems"]
+script = ExtResource("24_nd")
 
 [node name="DebugLogger" type="Node" parent="Systems"]
 script = ExtResource("6_log")
@@ -243,23 +286,6 @@ surface_material_override/0 = SubResource("m_furn")
 [node name="Shape" type="CollisionShape3D" parent="Room/ConsoleDesk"]
 shape = SubResource("b14")
 
-[node name="Teletype" type="StaticBody3D" parent="Room"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0.5, -2.15)
-
-[node name="Mesh" type="MeshInstance3D" parent="Room/Teletype"]
-mesh = SubResource("b15")
-surface_material_override/0 = SubResource("m_furn")
-
-[node name="Shape" type="CollisionShape3D" parent="Room/Teletype"]
-shape = SubResource("b16")
-
-[node name="Label" type="Label3D" parent="Room/Teletype"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0)
-billboard = 1
-alpha_cut = 1
-font_size = 32
-text = "Teletype"
-
 [node name="Radar" type="StaticBody3D" parent="Room"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 0.5, -2.15)
 
@@ -276,23 +302,6 @@ billboard = 1
 alpha_cut = 1
 font_size = 32
 text = "Radar"
-
-[node name="FuseBox" type="StaticBody3D" parent="Room"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.93, 1.5, 1.6)
-
-[node name="Mesh" type="MeshInstance3D" parent="Room/FuseBox"]
-mesh = SubResource("b19")
-surface_material_override/0 = SubResource("m_furn")
-
-[node name="Shape" type="CollisionShape3D" parent="Room/FuseBox"]
-shape = SubResource("b20")
-
-[node name="Label" type="Label3D" parent="Room/FuseBox"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.44999999999999996, 0)
-billboard = 1
-alpha_cut = 1
-font_size = 32
-text = "Fuse Box"
 
 [node name="TelegraphKey" type="StaticBody3D" parent="Room"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0.45, -0.8)
@@ -345,23 +354,6 @@ alpha_cut = 1
 font_size = 32
 text = "Transmitter (cage)"
 
-[node name="Bunk" type="StaticBody3D" parent="Room"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0.3, 1.95)
-
-[node name="Mesh" type="MeshInstance3D" parent="Room/Bunk"]
-mesh = SubResource("b27")
-surface_material_override/0 = SubResource("m_furn")
-
-[node name="Shape" type="CollisionShape3D" parent="Room/Bunk"]
-shape = SubResource("b28")
-
-[node name="Label" type="Label3D" parent="Room/Bunk"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.44999999999999996, 0)
-billboard = 1
-alpha_cut = 1
-font_size = 32
-text = "Bunk"
-
 [node name="Window" type="StaticBody3D" parent="Room"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.97, 1.5, 0.2)
 
@@ -396,3 +388,103 @@ alpha_cut = 1
 font_size = 32
 text = "Deck Door"
 
+
+[node name="Teletype" parent="Room" instance=ExtResource("16_tt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0, -1.9)
+
+[node name="FuseBox" parent="Room" instance=ExtResource("14_fb")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 1.97, 1.5, 1.6)
+
+[node name="Bunk" parent="Room" instance=ExtResource("17_bunk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 0, 1.95)
+
+[node name="WallClock" parent="Room" instance=ExtResource("18_clk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 2.0, -2.5)
+
+[node name="Logbook" parent="Room" instance=ExtResource("19_lb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95, 0.95, -2.05)
+
+[node name="Mug" parent="Room" instance=ExtResource("20_mug")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.05, 0.95, -2.0)
+
+[node name="Glasses" parent="Room" instance=ExtResource("21_gl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7, 0.95, -2.0)
+
+[node name="SparesTray" type="StaticBody3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.85, 0.95, 1.6)
+physics_material_override = SubResource("tray_no_bounce")
+
+[node name="Mesh" type="MeshInstance3D" parent="Room/SparesTray"]
+mesh = SubResource("tray_mesh")
+surface_material_override/0 = ExtResource("26_wood")
+
+[node name="Shape" type="CollisionShape3D" parent="Room/SparesTray"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.045, 0)
+shape = SubResource("tray_shape")
+
+[node name="Label" type="Label3D" parent="Room/SparesTray"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0.0155, 0.3)
+pixel_size = 0.0007
+alpha_cut = 1
+text = "SPARES"
+font_size = 32
+
+[node name="RimWest" type="CollisionShape3D" parent="Room/SparesTray"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.14, 0.04, 0)
+shape = SubResource("tray_rim_long")
+
+[node name="RimWestMesh" type="MeshInstance3D" parent="Room/SparesTray"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.14, 0.04, 0)
+mesh = SubResource("tray_rim_long_mesh")
+surface_material_override/0 = ExtResource("26_wood")
+
+[node name="RimEast" type="CollisionShape3D" parent="Room/SparesTray"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14, 0.04, 0)
+shape = SubResource("tray_rim_long")
+
+[node name="RimEastMesh" type="MeshInstance3D" parent="Room/SparesTray"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14, 0.04, 0)
+mesh = SubResource("tray_rim_long_mesh")
+surface_material_override/0 = ExtResource("26_wood")
+
+[node name="RimNorth" type="CollisionShape3D" parent="Room/SparesTray"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, -0.34)
+shape = SubResource("tray_rim_short")
+
+[node name="RimNorthMesh" type="MeshInstance3D" parent="Room/SparesTray"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, -0.34)
+mesh = SubResource("tray_rim_short_mesh")
+surface_material_override/0 = ExtResource("26_wood")
+
+[node name="RimSouth" type="CollisionShape3D" parent="Room/SparesTray"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0.34)
+shape = SubResource("tray_rim_short")
+
+[node name="RimSouthMesh" type="MeshInstance3D" parent="Room/SparesTray"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0.34)
+mesh = SubResource("tray_rim_short_mesh")
+surface_material_override/0 = ExtResource("26_wood")
+
+[node name="Spare6A" parent="Room/SparesTray" instance=ExtResource("15_fuse")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, -0.24)
+
+[node name="Spare10A" parent="Room/SparesTray" instance=ExtResource("15_fuse")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, -0.08)
+metadata/fuse_rating = &"10A"
+
+[node name="Spare16A" parent="Room/SparesTray" instance=ExtResource("15_fuse")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0.08)
+metadata/fuse_rating = &"16A"
+
+[node name="Spare25A" parent="Room/SparesTray" instance=ExtResource("15_fuse")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0.24)
+metadata/fuse_rating = &"25A"
+
+[node name="RoomPowerLights" type="Node" parent="Room" node_paths=PackedStringArray("lights")]
+script = ExtResource("25_rpl")
+lights = [NodePath("../Sun")]
+powered_energy = 1.0
+unpowered_energy = 0.25
+
+[node name="TitleBoard" parent="." instance=ExtResource("22_tb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, -2.0)

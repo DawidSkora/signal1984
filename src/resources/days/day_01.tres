@@ -17,3 +17,4 @@ maintenance_task_id = &"fuses_replaced"
 teletype_message_id = "teletype_day01"
 required_interactions = Array[StringName]([&"fuses_replaced", &"tape:n01", &"radio_tuned", &"transmission:day01_radio", &"transmission:day01_report"])
 auto_advance = false
+starts_unpowered = true

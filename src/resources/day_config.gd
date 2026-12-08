@@ -37,6 +37,8 @@ extends Resource
 @export var required_interactions: Array[StringName] = []
 ## If true, DayManager immediately starts the next day after completion.
 @export var auto_advance: bool = false
+## True = the room starts without mains power until the maintenance task is done.
+@export var starts_unpowered: bool = false
 
 
 func has_radio_target() -> bool:

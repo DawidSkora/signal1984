@@ -1,0 +1,30 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://src/interactables/logbook_prop.gd" id="lb_s"]
+[ext_resource type="Material" path="res://assets/materials/cover_leather.tres" id="m_cover"]
+
+[sub_resource type="BoxMesh" id="box_book"]
+size = Vector3(0.2, 0.03, 0.28)
+
+[sub_resource type="BoxMesh" id="box_pages"]
+size = Vector3(0.18, 0.024, 0.26)
+
+[node name="Logbook" type="Node3D"]
+
+[node name="Book" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, 0)
+mesh = SubResource("box_book")
+surface_material_override/0 = ExtResource("m_cover")
+
+[node name="Label" type="Label3D" parent="Book"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0.0155, 0)
+pixel_size = 0.0007
+alpha_cut = 1
+modulate = Color(0.85, 0.75, 0.4, 1)
+text = "STATION LOGBOOK
+KORSOR-7"
+font_size = 32
+
+[node name="LogbookLogic" type="Node" parent="." node_paths=PackedStringArray("prop")]
+script = ExtResource("lb_s")
+prop = NodePath("../Book")

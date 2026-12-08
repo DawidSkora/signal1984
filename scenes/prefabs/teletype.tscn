@@ -1,0 +1,85 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="PackedScene" path="res://addons/godot-xr-tools/objects/pickable.tscn" id="pick"]
+[ext_resource type="Script" path="res://src/interactables/teletype.gd" id="tt_s"]
+[ext_resource type="Material" path="res://assets/materials/device_housing.tres" id="m_body"]
+[ext_resource type="Material" path="res://assets/materials/paper.tres" id="m_paper"]
+[ext_resource type="AudioStream" path="res://assets/audio/placeholder/sfx_teletype_print.wav" id="snd"]
+[ext_resource type="FontFile" path="res://assets/fonts/DejaVuSansMono.ttf" id="font"]
+
+[sub_resource type="BoxMesh" id="box_stand"]
+size = Vector3(0.5, 0.8, 0.4)
+
+[sub_resource type="BoxShape3D" id="shape_stand"]
+size = Vector3(0.5, 1.008, 0.4)
+
+[sub_resource type="BoxMesh" id="box_machine"]
+size = Vector3(0.5, 0.2, 0.4)
+
+[sub_resource type="BoxMesh" id="box_slot"]
+size = Vector3(0.18, 0.004, 0.02)
+
+[sub_resource type="BoxMesh" id="box_paper"]
+size = Vector3(0.16, 0.002, 0.24)
+
+[sub_resource type="BoxShape3D" id="shape_paper"]
+size = Vector3(0.16, 0.002, 0.24)
+
+[node name="Teletype" type="Node3D"]
+
+[node name="Stand" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Stand"]
+mesh = SubResource("box_stand")
+surface_material_override/0 = ExtResource("m_body")
+
+[node name="Shape" type="CollisionShape3D" parent="Stand"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.104, 0)
+shape = SubResource("shape_stand")
+
+[node name="Machine" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+mesh = SubResource("box_machine")
+surface_material_override/0 = ExtResource("m_body")
+
+[node name="FeedSlot" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0015, -0.12)
+mesh = SubResource("box_slot")
+surface_material_override/0 = ExtResource("m_body")
+
+[node name="Printout" parent="." instance=ExtResource("pick") groups=["printout"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0045, -0.03)
+mass = 0.02
+
+[node name="CollisionShape3D" parent="Printout" index="0"]
+shape = SubResource("shape_paper")
+
+[node name="Mesh" type="MeshInstance3D" parent="Printout" index="1"]
+mesh = SubResource("box_paper")
+surface_material_override/0 = ExtResource("m_paper")
+
+[node name="Label" type="Label3D" parent="Printout" index="2"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, -0.072, 0.0015, -0.112)
+pixel_size = 0.0005
+alpha_cut = 1
+modulate = Color(0.08, 0.08, 0.08, 1)
+font = ExtResource("font")
+font_size = 20
+text = "TELETYPE"
+horizontal_alignment = 0
+vertical_alignment = 0
+autowrap_mode = 3
+width = 288.0
+offset = Vector2(0, 0)
+
+[node name="PrintSound" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 0)
+stream = ExtResource("snd")
+unit_size = 3.0
+
+[node name="TeletypeLogic" type="Node" parent="." node_paths=PackedStringArray("printout", "printout_label", "print_player")]
+script = ExtResource("tt_s")
+printout = NodePath("../Printout")
+printout_label = NodePath("../Printout/Label")
+print_player = NodePath("../PrintSound")

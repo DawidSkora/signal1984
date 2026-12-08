@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="TeletypeMessage" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/resources/teletype_message.gd" id="1_msg"]
+
+[resource]
+script = ExtResource("1_msg")
+message_id = "teletype_day01"
+header = "NHC SHORE CONTROL 12.11.1984"
+text = "TO: STATION KORSOR-7
+ATTN: OPERATOR K-4
+FROM: DISPATCHER 4
+--------------------------------
+WELCOME TO KORSOR-7, K-4.
+ROTATION 6 WEEKS.
+STANDING PROCEDURE:
+1. TIDE MEASUREMENTS.
+2. DAILY REPORT 1800 HRS ON
+   THE SERVICE LINE.
+3. LIGHTHOUSE LAMP CHECKS.
+4. SUPPLY BOAT THURSDAYS.
+SUPPLY VESSEL CONTACT:
+F/V ALBATROS, CAPT. BREKKE
+R-108 RECEIVER 96.2 MHZ
+--------------------------------
+ORDER:
+TRANSMIT PREDECESSOR'S LOGBOOK
+TO CENTRAL VIA TELETYPE.
+END OF MESSAGE."
