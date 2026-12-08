@@ -4,3 +4,11 @@ export_presets.cfg
 
 # Claude Code personal overrides
 .claude/settings.local.json
+
+# Build artifacts (never commit)
+build/
+/android/
+*.apk
+*.apk.idsig
+*.aab
+*.keystore

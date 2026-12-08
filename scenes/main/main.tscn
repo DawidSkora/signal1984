@@ -1,25 +1,24 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene format=3 uid="uid://dxyqv446y66gt"]
 
-[ext_resource type="Script" path="res://src/core/day_manager.gd" id="1_day"]
-[ext_resource type="Script" path="res://src/core/dialogue_bridge.gd" id="2_dlg"]
+[ext_resource type="Script" uid="uid://d0b7gg6c8nopv" path="res://src/core/day_manager.gd" id="1_day"]
+[ext_resource type="Script" uid="uid://c01y6vopfjlsv" path="res://src/core/dialogue_bridge.gd" id="2_dlg"]
 [ext_resource type="Resource" path="res://src/resources/days/day_01.tres" id="3_d01"]
-[ext_resource type="Script" path="res://src/resources/day_config.gd" id="4_cfg"]
+[ext_resource type="Script" uid="uid://dgqgbeph6glb8" path="res://src/resources/day_config.gd" id="4_cfg"]
 [ext_resource type="Resource" path="res://src/resources/days/day_02.tres" id="5_d02"]
 
-[node name="Main" type="Node3D"]
+[node name="Main" type="Node3D" unique_id=1325980553]
 
-[node name="Systems" type="Node" parent="."]
+[node name="Systems" type="Node" parent="." unique_id=705125798]
 
-[node name="DayManager" type="Node" parent="Systems"]
+[node name="DayManager" type="Node" parent="Systems" unique_id=851683813]
 script = ExtResource("1_day")
 days = Array[ExtResource("4_cfg")]([ExtResource("3_d01"), ExtResource("5_d02")])
 
-[node name="DialogueBridge" type="Node" parent="Systems"]
+[node name="DialogueBridge" type="Node" parent="Systems" unique_id=1630991500]
 script = ExtResource("2_dlg")
 
-[node name="Room" type="Node3D" parent="."]
+[node name="Room" type="Node3D" parent="." unique_id=2128954553]
 
-[node name="Sun" type="DirectionalLight3D" parent="Room"]
+[node name="Sun" type="DirectionalLight3D" parent="Room" unique_id=556649238]
 transform = Transform3D(1, 0, 0, 0, 0.707107, 0.707107, 0, -0.707107, 0.707107, 0, 3, 0)
 light_bake_mode = 1
-shadow_enabled = false

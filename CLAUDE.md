@@ -14,7 +14,7 @@ Rules for EVERY session on this project. Read them before writing code.
 6. Plugins in `addons/` are installed by the user by hand. If a task needs a missing plugin, stop and point to the right step in `SETUP.md`.
 
 ## Stack and platform
-- **Engine:** Godot 4.3+, GDScript only (no C#, no self-written GDExtension).
+- **Engine:** Godot 4.3+ (the project is developed on **4.7.2**), GDScript only (no C#, no self-written GDExtension).
 - **Platform:** Meta Quest 2: Android, `arm64-v8a`, OpenXR (`godot-openxr-vendors`).
 - **Renderer:** `Mobile`. Never `Forward+` or `Compatibility`.
 - **Plugins** (in `addons/`, installed by hand, see `SETUP.md`):
