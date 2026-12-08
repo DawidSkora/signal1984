@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="PackedScene" path="res://addons/godot-xr-tools/hands/scenes/lowpoly/left_hand_low.tscn" id="hl"]
 [ext_resource type="PackedScene" path="res://addons/godot-xr-tools/hands/scenes/lowpoly/right_hand_low.tscn" id="hr"]
@@ -8,11 +8,18 @@
 [ext_resource type="PackedScene" path="res://addons/godot-xr-tools/player/player_body.tscn" id="body"]
 [ext_resource type="PackedScene" path="res://addons/godot-xr-tools/player/poke/poke.tscn" id="poke"]
 
+[ext_resource type="Script" path="res://src/core/xr_recenter.gd" id="recenter"]
+
 [node name="Player" type="XROrigin3D"]
 
 [node name="XRCamera3D" type="XRCamera3D" parent="."]
 
 [node name="PlayerBody" parent="." instance=ExtResource("body")]
+
+[node name="XRRecenter" type="Node" parent="." node_paths=PackedStringArray("origin", "player_body")]
+script = ExtResource("recenter")
+origin = NodePath("..")
+player_body = NodePath("../PlayerBody")
 
 [node name="LeftHand" type="XRController3D" parent="."]
 tracker = &"left_hand"

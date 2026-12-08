@@ -24,9 +24,11 @@ else
   echo "== export (debug, Gradle)"
   timeout 1500 "$GODOT_BIN" --headless --xr-mode off --path . --install-android-build-template \
     --export-debug "Meta Quest 2" "$APK" >build/export.log 2>&1 || { tail -30 build/export.log; exit 1; }
-  unzip -l "$APK" | grep -q "libopenxr_loader.so" || { echo "FAIL: APK lacks libopenxr_loader.so"; exit 1; }
+  listing="$(unzip -l "$APK")"
+  [[ "$listing" == *libopenxr_loader.so* ]] || { echo "FAIL: APK lacks libopenxr_loader.so"; exit 1; }
   echo "== install"
-  "$ADB" install -r "$APK" | tail -1
+  rm -f "$APK.idsig"
+  "$ADB" install -r --no-incremental "$APK" | tail -1
 fi
 
 "$ADB" get-state >/dev/null 2>&1 || { echo "No headset (adb get-state failed)"; exit 1; }
