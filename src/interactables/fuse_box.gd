@@ -64,3 +64,5 @@ func _on_day_started(_day_index: int) -> void:
 		var fuse: Object = slot.get(&"picked_up_object") as Object if slot != null else null
 		if fuse != null and is_instance_valid(fuse):
 			fuse.set_meta(&"fuse_blown", false)
+			if fuse is Node:
+				(fuse as Node).propagate_call(&"refresh_fuse_visual")

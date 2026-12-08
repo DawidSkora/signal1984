@@ -1,8 +1,9 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="PackedScene" path="res://addons/godot-xr-tools/objects/pickable.tscn" id="pick"]
 [ext_resource type="Material" path="res://assets/materials/fuse_good.tres" id="m_good"]
 [ext_resource type="Script" path="res://src/interactables/fuse_label.gd" id="lbl"]
+[ext_resource type="Material" path="res://assets/materials/fuse_blown.tres" id="m_blown"]
 
 [sub_resource type="CylinderMesh" id="cyl"]
 top_radius = 0.012
@@ -34,7 +35,7 @@ shape = SubResource("shape")
 mesh = SubResource("cyl")
 surface_material_override/0 = ExtResource("m_good")
 
-[node name="Label" type="Label3D" parent="." index="2"]
+[node name="Label" type="Label3D" parent="." index="2" node_paths=PackedStringArray("mesh")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.042, 0)
 pixel_size = 0.0004
 billboard = 1
@@ -45,3 +46,6 @@ text = "?"
 font_size = 40
 outline_size = 8
 script = ExtResource("lbl")
+mesh = NodePath("../Mesh")
+good_material = ExtResource("m_good")
+blown_material = ExtResource("m_blown")

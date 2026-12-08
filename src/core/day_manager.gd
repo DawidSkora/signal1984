@@ -21,7 +21,6 @@ var _pending: Array[StringName] = []
 var _radio_locked: bool = false
 var _transmission_requested: bool = false
 var _report_requested: bool = false
-var _last_frequency_mhz: float = -1.0
 var _powered: bool = true
 var _phase: StringName = &""
 var _night_event_started: bool = false
@@ -29,7 +28,8 @@ var _night_event_started: bool = false
 
 func _ready() -> void:
 	GameEvents.interaction_completed.connect(_on_interaction_completed)
-	GameEvents.frequency_changed.connect(_on_frequency_changed)
+	GameEvents.frequency_locked.connect(_on_frequency_locked)
+	GameEvents.frequency_lost.connect(func() -> void: _radio_locked = false)
 	GameEvents.radio_transmission_ended.connect(_on_transmission_ended)
 	GameEvents.tape_listened.connect(_on_tape_listened)
 	GameEvents.report_requested.connect(_on_report_requested)
@@ -47,7 +47,7 @@ func start_day(index: int) -> void:
 		GameEvents.all_days_completed.emit()
 		return
 	current_day = days[index]
-	_radio_locked = false
+	_radio_locked = false  # RadioLock re-locks after the new radio_target_changed.
 	_transmission_requested = false
 	_report_requested = false
 	_night_event_started = false
@@ -90,8 +90,8 @@ func _set_state(new_state: State) -> void:
 		return
 	state = new_state
 	state_changed.emit(new_state)
-	if new_state == State.ACTIVE and _last_frequency_mhz > 0.0:
-		_on_frequency_changed(_last_frequency_mhz)  # Knob may already sit on target.
+	if new_state == State.ACTIVE and _radio_locked:
+		_on_frequency_locked(-1.0)  # The station locked during the intro.
 
 
 func _set_phase(phase: StringName) -> void:
@@ -131,22 +131,16 @@ func _is_done(timeline_id: String) -> bool:
 	return GameState.completed_interactions.has(StringName("transmission:%s" % timeline_id))
 
 
-func _on_frequency_changed(frequency_mhz: float) -> void:
-	_last_frequency_mhz = frequency_mhz
+## RadioLock emits frequency_locked once the dial has rested on the target.
+func _on_frequency_locked(_frequency_mhz: float) -> void:
+	_radio_locked = true
 	if state != State.ACTIVE or current_day == null:
 		return
-	var on_target: bool = current_day.is_on_target(frequency_mhz)
-	if on_target and not _radio_locked:
-		_radio_locked = true
-		GameEvents.frequency_locked.emit(frequency_mhz)
-		GameEvents.interaction_completed.emit(RADIO_TUNED)
-		if current_day.has_radio_target() and not _transmission_requested \
-				and not _is_done(current_day.radio_timeline_id):
-			_transmission_requested = true
-			GameEvents.radio_transmission_requested.emit(current_day.radio_timeline_id)
-	elif not on_target and _radio_locked:
-		_radio_locked = false
-		GameEvents.frequency_lost.emit()
+	GameEvents.interaction_completed.emit(RADIO_TUNED)
+	if current_day.has_radio_target() and not _transmission_requested \
+			and not _is_done(current_day.radio_timeline_id):
+		_transmission_requested = true
+		GameEvents.radio_transmission_requested.emit(current_day.radio_timeline_id)
 
 
 func _on_transmission_ended(timeline_id: String) -> void:

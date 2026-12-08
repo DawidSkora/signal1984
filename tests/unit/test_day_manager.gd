@@ -82,8 +82,8 @@ func test_radio_already_done_is_not_replayed_after_load() -> void:
 	_start("")
 	_dm.current_day.radio_timeline_id = "radio_d1"
 	_dm.current_day.target_frequency_mhz = 96.2
-	GameEvents.frequency_changed.emit(96.2)
-	assert_signal_emitted(GameEvents, "frequency_locked")
+	GameEvents.frequency_locked.emit(96.2)  # RadioLock owns the dwell (test_radio_lock.gd).
+	assert_signal_emitted_with_parameters(GameEvents, "interaction_completed", [&"radio_tuned"])
 	assert_signal_not_emitted(GameEvents, "radio_transmission_requested")
 
 
@@ -91,7 +91,7 @@ func test_radio_not_done_is_requested() -> void:
 	_start("")
 	_dm.current_day.radio_timeline_id = "radio_d1"
 	_dm.current_day.target_frequency_mhz = 96.2
-	GameEvents.frequency_changed.emit(96.2)
+	GameEvents.frequency_locked.emit(96.2)
 	assert_signal_emitted_with_parameters(GameEvents, "radio_transmission_requested", ["radio_d1"])
 
 
