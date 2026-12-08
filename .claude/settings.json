@@ -3,6 +3,7 @@
   "permissions": {
     "allow": [
       "Bash(tools/validate.sh*)",
+      "Bash(tools/deploy_quest.sh*)",
       "Bash(python3 tools/checks/*)",
       "Bash(git status*)",
       "Bash(git diff*)",

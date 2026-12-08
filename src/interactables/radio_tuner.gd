@@ -29,6 +29,10 @@ func _ready() -> void:
 	_setup_players()
 	GameEvents.radio_target_changed.connect(_on_radio_target_changed)
 	if hinge != null and hinge.has_signal(&"hinge_moved"):
+		# The setter only aligns the knob visually (it does not emit hinge_moved);
+		# the explicit set_frequency() below reports the start value.
+		if &"hinge_position" in hinge:
+			hinge.set(&"hinge_position", config.frequency_to_angle(start_frequency_mhz))
 		hinge.connect(&"hinge_moved", set_angle)
 	else:
 		push_warning("RadioTuner: `hinge` missing or not an XRToolsInteractableHinge.")

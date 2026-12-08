@@ -25,7 +25,7 @@ fi
 
 echo "== godot import + script parse ($GODOT_BIN)"
 log="$(mktemp)"
-timeout 300 "$GODOT_BIN" --headless --path . --editor --quit >"$log" 2>&1
+timeout 300 "$GODOT_BIN" --headless --xr-mode off --path . --editor --quit >"$log" 2>&1
 if grep -E "SCRIPT ERROR|Parse Error|Failed to load script|ERROR: .*\.(gd|tscn|tres)" "$log"; then
   status=1
 else
@@ -35,7 +35,7 @@ rm -f "$log"
 
 if [[ -f addons/gut/gut_cmdln.gd ]]; then
   echo "== GUT unit tests"
-  timeout 300 "$GODOT_BIN" --headless --path . -s addons/gut/gut_cmdln.gd -gconfig=res://.gutconfig.json -gexit || status=1
+  timeout 300 "$GODOT_BIN" --headless --xr-mode off --path . -s addons/gut/gut_cmdln.gd -gconfig=res://.gutconfig.json -gexit || status=1
 else
   echo "WARN  GUT not installed - skipping unit tests"
 fi

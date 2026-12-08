@@ -23,8 +23,9 @@ Install each one into `addons/` (the default path). Untick any demo/sample folde
 1. *Editor → Manage Export Templates* → *Download and Install*.
 2. *Editor → Editor Settings → Export → Android*: set `Java SDK Path` and `Android SDK Path` (Godot generates the debug keystore itself).
 3. *Project → Export*: the **Meta Quest 2** preset is already set up (`arm64-v8a`, XR Mode = OpenXR, Meta plugin enabled).
-   - If the exporter reports missing vendors plugin options or requires a Gradle build: *Project → Install Android Build Template*, then tick `Use Gradle Build`.
-4. Connect the headset over USB → the Android icon (*Remote Deploy*) in the top-right corner of the editor.
+   - **Gradle build is required** (`Use Gradle Build` is ticked in the preset): godot-openxr-vendors is an AAR plugin, and without Gradle the APK silently lacks `libopenxr_loader.so` and the game starts as a flat window. The Android build template (`android/`, git-ignored) is installed by *Project → Install Android Build Template* or automatically by `tools/deploy_quest.sh`.
+4. Connect the headset over USB → the Android icon (*Remote Deploy*) in the top-right corner of the editor, or run `tools/deploy_quest.sh` (export + install + launch + log).
+5. Linux only: if `adb devices` shows `no permissions`, add a udev rule for vendor `2833` (Oculus/Meta) in `/etc/udev/rules.d/51-android-quest.rules`: `SUBSYSTEM=="usb", ATTR{idVendor}=="2833", MODE="0660", GROUP="plugdev"`.
 
 ## 4. Player scene (`scenes/prefabs/player.tscn`)
 We don't write our own player. It is assembled from xr-tools parts (paths may differ slightly between plugin versions):

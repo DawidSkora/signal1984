@@ -9,7 +9,7 @@
 | M0 — Foundations (structure, `project.godot`, EventBus, GameState, DayManager, RadioTuner, TapePlayer) | ✅ done |
 | M0.5 — Story documentation (GDD, ROADMAP, `day_01.tres`, `day_02.tres`) | ✅ done |
 | M0.6 — English-first switch + agent harness (agents, skills, hooks, validate.sh, GUT tests) | ✅ done |
-| **M1 — Greybox + VR player + radio + tape recorder** | ⏳ **next** |
+| **M1 — Greybox + VR player + radio + tape recorder** | ⏳ **built; 2 headset interaction checks pending** |
 | M2 — Dialogic + 3D terminal + audio filters | ☐ |
 | M3 — Full Day 1 loop | ☐ |
 | M4 — Days 2–7 + 4 endings | ☐ |
@@ -25,21 +25,21 @@ Rule shared by all milestones: **each one ends with a build running on Quest 2**
 **Manual setup required (SETUP.md §2):** `godot-xr-tools`, `godot-openxr-vendors` and `gut` installed and enabled; a Godot binary on PATH or in `GODOT` so agents can run `tools/validate.sh` in full.
 
 Tasks:
-- [ ] `scenes/prefabs/player.tscn` — player built from xr-tools (hands, pickup, direct movement + snap turn, PlayerBody). No custom code.
-- [ ] `scenes/main/main.tscn` — `StartXR` (72 Hz), player, room greybox in CSG → once the dimensions are approved, convert to `MeshInstance3D` + `StaticBody3D` (no CSG in the build).
+- [x] `scenes/prefabs/player.tscn` — player built from xr-tools (hands, pickup, direct movement + snap turn, PlayerBody). No custom code.
+- [x] `scenes/main/main.tscn` — `StartXR` (72 Hz), player, room greybox in CSG → once the dimensions are approved, convert to `MeshInstance3D` + `StaticBody3D` (no CSG in the build). *(Built directly from `StaticBody3D` boxes, so no CSG conversion is needed.)*
   - Room layout per GDD §2.1: console, tape recorder, teletype (dummy), radar (dummy), fuse box (dummy), bunk, window, door to the gangway.
-- [ ] `scenes/prefabs/radio_r108.tscn` — `XRToolsInteractableHinge` + `RadioTuner` + `default_tuner.tres`; dial pointer (simple mesh rotation/offset driven by the `frequency_changed` signal).
-- [ ] `src/interactables/frequency_dial_display.gd` — component that moves the dial pointer (≤50 lines).
-- [ ] `scenes/prefabs/tape_deck.tscn` — `XRToolsSnapZone` + 2× `XRToolsInteractableAreaButton` + `TapePlayer`.
-- [ ] `scenes/prefabs/tape_reel.tscn` — pickable cassette/reel with `tape_data` metadata.
-- [ ] `src/resources/tapes/n01.tres` — `TapeData` with placeholder audio (`assets/audio/placeholder/`).
-- [ ] Placeholder audio: looping static, tuning tick, 30 s test recording.
+- [x] `scenes/prefabs/radio_r108.tscn` — `XRToolsInteractableHinge` + `RadioTuner` + `default_tuner.tres`; dial pointer (simple mesh rotation/offset driven by the `frequency_changed` signal).
+- [x] `src/interactables/frequency_dial_display.gd` — component that moves the dial pointer (≤50 lines).
+- [x] `scenes/prefabs/tape_deck.tscn` — `XRToolsSnapZone` + 2× `XRToolsInteractableAreaButton` + `TapePlayer`.
+- [x] `scenes/prefabs/tape_reel.tscn` — pickable cassette/reel with `tape_data` metadata.
+- [x] `src/resources/tapes/n01.tres` — `TapeData` with placeholder audio (`assets/audio/placeholder/`).
+- [x] Placeholder audio: looping static, tuning tick, 30 s test recording.
 
 **Acceptance criteria:**
-- [ ] Stable 72 FPS on Quest 2 (Meta OVR Metrics / `Performance.TIME_FPS` in the log).
-- [ ] Turning the dial changes the frequency across 88–108 MHz, the static fades at 96.2 MHz (target from `day_01.tres`), `frequency_locked` appears in the log.
-- [ ] Tape inserted into the snap zone → Play plays it through the `Tape` bus with band-pass; Stop stops it; removing it = eject.
-- [ ] No new script > 200 lines; zero code copied from xr-tools.
+- [x] Stable 72 FPS on Quest 2 (Meta OVR Metrics / `Performance.TIME_FPS` in the log). *(verified 2026-12-08: `[Perf] fps=72 frame_ms=1.4 draw_calls=15`)*
+- [ ] Turning the dial changes the frequency across 88–108 MHz, the static fades at 96.2 MHz (target from `day_01.tres`), `frequency_locked` appears in the log. *(needs headset check)*
+- [ ] Tape inserted into the snap zone → Play plays it through the `Tape` bus with band-pass; Stop stops it; removing it = eject. *(needs headset check)*
+- [x] No new script > 200 lines; zero code copied from xr-tools.
 
 **Out of scope:** Dialogic, UI, saving, final art.
 
@@ -128,3 +128,4 @@ Tasks:
 | 2026-12-07 | M0 | Project structure, `project.godot` (Mobile, OpenXR, MSAA 2x), `export_presets.cfg`, EventBus, GameState, DayManager, DialogueBridge, RadioTuner, TapePlayer, DayConfig/TapeData/TunerConfig resources |
 | 2026-12-07 | M0.5 | GDD, ROADMAP, project memory rules, story variables, `day_01.tres`, `day_02.tres`; `.tres` instances moved from `data/` to `src/resources/<kind>/` |
 | 2026-12-07 | M0.6 | All story/docs/data translated to English (English-first release). Agent harness: 8 specialist agents, 6 skills, 4 hooks (session context, protected paths, git identity, post-edit checks), `tools/validate.sh` + `check_project.py` (canon/variables/settings/English/line limits), first GUT tests; validate: static ✓, godot skipped (no binary), GUT skipped (not installed) |
+| 2026-12-08 | M1 | Player rig (xr-tools + poke), greybox room 4×5×2.6 m, radio R-108 prefab (hinge knob, dial pointer), tape deck + reel (snap zone, area buttons), n01 tape, placeholder audio (looping static via `smpl`), FrequencyDialDisplay, DebugLogger, 28 new tests; review fixes (knob/buttons buried, dial start desync, player reach, static light); export switched to Gradle build (vendors AAR plugin needs it); added `tools/deploy_quest.sh`. validate: static ✓, godot ✓, GUT 37/37 ✓; on Quest: OpenXR ✓, 72 Hz ✓, fps=72 ✓ |

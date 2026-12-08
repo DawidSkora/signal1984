@@ -61,6 +61,9 @@ Self-test the hooks: `python3 tools/hooks/selftest.py`. To inspect or disable th
 4. GUT unit tests in `tests/unit/` (needs `addons/gut`).
 Stages that can't run are reported as **skipped**, never as passed.
 
+## On-device check (`tools/deploy_quest.sh`)
+With the Quest connected over USB (`adb devices` shows `device`), the lead can export a debug APK, install and launch it, and read the `[GameEvents]` / `[Perf]` lines from `DebugLogger` via logcat. `--log N` only relaunches the game and reads N seconds of log. Interactions (grabbing, turning, pressing) still need a human wearing the headset.
+
 ## Tips for the human
 - Start a session with: `/milestone` (or "/milestone M1: player rig + radio prefab").
 - Do the plugin installation and on-headset checks yourself; agents will ask when they're blocked.

@@ -1,0 +1,56 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="PackedScene" path="res://addons/godot-xr-tools/hands/scenes/lowpoly/left_hand_low.tscn" id="hl"]
+[ext_resource type="PackedScene" path="res://addons/godot-xr-tools/hands/scenes/lowpoly/right_hand_low.tscn" id="hr"]
+[ext_resource type="PackedScene" path="res://addons/godot-xr-tools/functions/function_pickup.tscn" id="pick"]
+[ext_resource type="PackedScene" path="res://addons/godot-xr-tools/functions/movement_direct.tscn" id="mdir"]
+[ext_resource type="PackedScene" path="res://addons/godot-xr-tools/functions/movement_turn.tscn" id="mturn"]
+[ext_resource type="PackedScene" path="res://addons/godot-xr-tools/player/player_body.tscn" id="body"]
+[ext_resource type="PackedScene" path="res://addons/godot-xr-tools/player/poke/poke.tscn" id="poke"]
+
+[node name="Player" type="XROrigin3D"]
+
+[node name="XRCamera3D" type="XRCamera3D" parent="."]
+
+[node name="PlayerBody" parent="." instance=ExtResource("body")]
+
+[node name="LeftHand" type="XRController3D" parent="."]
+tracker = &"left_hand"
+pose = &"grip"
+
+[node name="Hand" parent="LeftHand" instance=ExtResource("hl")]
+
+[node name="Skeleton3D" parent="LeftHand/Hand/Hand_Nails_low_L/Armature" index="0"]
+
+[node name="IndexTip" type="BoneAttachment3D" parent="LeftHand/Hand/Hand_Nails_low_L/Armature/Skeleton3D" index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+bone_name = "Index_Tip_L"
+bone_idx = 0
+
+[node name="Poke" parent="LeftHand/Hand/Hand_Nails_low_L/Armature/Skeleton3D/IndexTip" instance=ExtResource("poke")]
+
+[node name="FunctionPickup" parent="LeftHand" instance=ExtResource("pick")]
+
+[node name="MovementDirect" parent="LeftHand" instance=ExtResource("mdir")]
+[node name="RightHand" type="XRController3D" parent="."]
+tracker = &"right_hand"
+pose = &"grip"
+
+[node name="Hand" parent="RightHand" instance=ExtResource("hr")]
+
+[node name="Skeleton3D" parent="RightHand/Hand/Hand_Nails_low_R/Armature" index="0"]
+
+[node name="IndexTip" type="BoneAttachment3D" parent="RightHand/Hand/Hand_Nails_low_R/Armature/Skeleton3D" index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+bone_name = "Index_Tip_R"
+bone_idx = 0
+
+[node name="Poke" parent="RightHand/Hand/Hand_Nails_low_R/Armature/Skeleton3D/IndexTip" instance=ExtResource("poke")]
+
+[node name="FunctionPickup" parent="RightHand" instance=ExtResource("pick")]
+
+[node name="MovementTurn" parent="RightHand" instance=ExtResource("mturn")]
+turn_mode = 1
+
+[editable path="LeftHand/Hand"]
+[editable path="RightHand/Hand"]

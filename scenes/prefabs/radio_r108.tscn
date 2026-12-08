@@ -1,0 +1,105 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://addons/godot-xr-tools/interactables/interactable_hinge.gd" id="hinge_s"]
+[ext_resource type="PackedScene" path="res://addons/godot-xr-tools/interactables/interactable_handle.tscn" id="handle"]
+[ext_resource type="Script" path="res://src/interactables/radio_tuner.gd" id="tuner_s"]
+[ext_resource type="Script" path="res://src/interactables/frequency_dial_display.gd" id="disp_s"]
+[ext_resource type="Resource" path="res://src/resources/tuners/default_tuner.tres" id="cfg"]
+
+[sub_resource type="StandardMaterial3D" id="m_body"]
+albedo_color = Color(0.32, 0.34, 0.33, 1)
+
+[sub_resource type="StandardMaterial3D" id="m_dark"]
+albedo_color = Color(0.06, 0.06, 0.07, 1)
+
+[sub_resource type="StandardMaterial3D" id="m_bright"]
+shading_mode = 0
+albedo_color = Color(1, 0.8, 0.2, 1)
+
+[sub_resource type="BoxMesh" id="box_body"]
+size = Vector3(0.45, 0.25, 0.25)
+
+[sub_resource type="BoxMesh" id="box_win"]
+size = Vector3(0.3, 0.04, 0.002)
+
+[sub_resource type="BoxMesh" id="box_ptr"]
+size = Vector3(0.004, 0.036, 0.002)
+
+[sub_resource type="CylinderMesh" id="cyl_knob"]
+top_radius = 0.04
+bottom_radius = 0.04
+height = 0.03
+radial_segments = 16
+
+[sub_resource type="BoxMesh" id="box_mark"]
+size = Vector3(0.008, 0.03, 0.006)
+
+[sub_resource type="SphereShape3D" id="sph_handle"]
+radius = 0.04
+
+[node name="RadioR108" type="Node3D"]
+
+[node name="Body" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.125, 0)
+mesh = SubResource("box_body")
+surface_material_override/0 = SubResource("m_body")
+
+[node name="Dial" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.19, 0.125)
+
+[node name="Window" type="MeshInstance3D" parent="Dial"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.001)
+mesh = SubResource("box_win")
+surface_material_override/0 = SubResource("m_dark")
+
+[node name="Pointer" type="MeshInstance3D" parent="Dial"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.0025)
+mesh = SubResource("box_ptr")
+surface_material_override/0 = SubResource("m_bright")
+
+[node name="Knob" type="Node3D" parent="."]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0.08, 0.125)
+
+[node name="Hinge" type="Node3D" parent="Knob"]
+script = ExtResource("hinge_s")
+hinge_limit_min = -135.0
+hinge_limit_max = 135.0
+
+[node name="KnobMesh" type="MeshInstance3D" parent="Knob/Hinge"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, -0.015, 0, 0)
+mesh = SubResource("cyl_knob")
+surface_material_override/0 = SubResource("m_dark")
+
+[node name="Marker" type="MeshInstance3D" parent="Knob/Hinge"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.03, 0.03, 0)
+mesh = SubResource("box_mark")
+surface_material_override/0 = SubResource("m_bright")
+
+[node name="HandleOrigin" type="Node3D" parent="Knob/Hinge"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.02, 0.03, 0)
+
+[node name="Handle" parent="Knob/Hinge/HandleOrigin" instance=ExtResource("handle")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Knob/Hinge/HandleOrigin/Handle"]
+shape = SubResource("sph_handle")
+
+[node name="StaticPlayer" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.125, 0.1)
+
+[node name="TickPlayer" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0.125)
+
+[node name="FrequencyDialDisplay" type="Node" parent="." node_paths=PackedStringArray("pointer")]
+script = ExtResource("disp_s")
+pointer = NodePath("../Dial/Pointer")
+config = ExtResource("cfg")
+min_offset = -0.14
+max_offset = 0.14
+
+[node name="RadioTuner" type="Node" parent="." node_paths=PackedStringArray("hinge", "static_player", "tick_player")]
+script = ExtResource("tuner_s")
+config = ExtResource("cfg")
+hinge = NodePath("../Knob/Hinge")
+static_player = NodePath("../StaticPlayer")
+tick_player = NodePath("../TickPlayer")
+start_frequency_mhz = 88.0

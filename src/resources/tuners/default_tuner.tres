@@ -1,6 +1,8 @@
-[gd_resource type="Resource" script_class="TunerConfig" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="TunerConfig" load_steps=4 format=3]
 
 [ext_resource type="Script" path="res://src/resources/tuner_config.gd" id="1_tun"]
+[ext_resource type="AudioStream" path="res://assets/audio/placeholder/sfx_radio_static_loop.wav" id="2_static"]
+[ext_resource type="AudioStream" path="res://assets/audio/placeholder/sfx_radio_tick.wav" id="3_tick"]
 
 [resource]
 script = ExtResource("1_tun")
@@ -12,5 +14,7 @@ max_angle_deg = 135.0
 static_max_db = -6.0
 static_min_db = -40.0
 static_falloff_mhz = 2.0
+static_stream = ExtResource("2_static")
+tick_stream = ExtResource("3_tick")
 bandpass_cutoff_hz = 2200.0
 bandpass_resonance = 0.6

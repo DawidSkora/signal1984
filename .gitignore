@@ -1,6 +1,4 @@
 .godot/
-*.import
-export_presets.cfg
 
 # Claude Code personal overrides
 .claude/settings.local.json
