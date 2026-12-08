@@ -62,12 +62,12 @@ text = "CENTRAL LINE - PRINTED ORDERS"
 font_size = 28
 
 [node name="FeedSlot" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0015, -0.12)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0015, 0.02)
 mesh = SubResource("box_slot")
 surface_material_override/0 = ExtResource("m_body")
 
 [node name="Printout" parent="." instance=ExtResource("pick") groups=["printout"]]
-transform = Transform3D(1, 0, 0, 0, 0.978, -0.208, 0, 0.208, 0.978, 0, 1.166, -0.155)
+transform = Transform3D(1, 0, 0, 0, 0.978, -0.208, 0, 0.208, 0.978, 0, 1.166, -0.015)
 visible = false
 freeze = true
 mass = 0.02

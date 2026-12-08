@@ -18,6 +18,7 @@ var _feed: Vector3 = Vector3(0.0, 1.0, 0.5)
 
 
 func before_each() -> void:
+	GameState.completed_interactions.erase(&"printout_taken")  # Left by the pickup test.
 	DirAccess.make_dir_recursive_absolute(DIR)
 	var msg := TeletypeMessage.new()
 	msg.message_id = "tt_test"
@@ -115,3 +116,28 @@ func test_reset_skipped_while_printout_is_held() -> void:
 	_printout.position = Vector3(5.0, 5.0, 5.0)
 	_tt.show_message(TeletypeMessage.new())
 	assert_eq(_printout.position, Vector3(5.0, 5.0, 5.0))
+
+
+func test_request_without_line_call_prints_next_frame() -> void:
+	GameEvents.emit_signal(&"teletype_message_requested", "tt_test")
+	await wait_physics_frames(2)
+	assert_true(_printout.visible)
+
+
+func test_print_waits_for_dialogue_cue_during_line_call() -> void:
+	GameEvents.emit_signal(&"teletype_message_requested", "tt_test")
+	GameEvents.emit_signal(&"line_call_requested", "intro")
+	await wait_physics_frames(2)
+	assert_false(_printout.visible, "waits for the cue")
+	GameEvents.emit_signal(&"dialogue_signal", "something_else")
+	assert_false(_printout.visible)
+	GameEvents.emit_signal(&"dialogue_signal", "teletype_print")
+	assert_true(_printout.visible)
+
+
+func test_line_call_end_prints_when_no_cue_came() -> void:
+	GameEvents.emit_signal(&"teletype_message_requested", "tt_test")
+	GameEvents.emit_signal(&"line_call_requested", "intro")
+	await wait_physics_frames(2)
+	GameEvents.emit_signal(&"radio_transmission_ended", "intro")
+	assert_true(_printout.visible)
