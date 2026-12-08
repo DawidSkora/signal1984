@@ -9,7 +9,7 @@
 | M0 — Foundations (structure, `project.godot`, EventBus, GameState, DayManager, RadioTuner, TapePlayer) | ✅ done |
 | M0.5 — Story documentation (GDD, ROADMAP, `day_01.tres`, `day_02.tres`) | ✅ done |
 | M0.6 — English-first switch + agent harness (agents, skills, hooks, validate.sh, GUT tests) | ✅ done |
-| **M1 — Greybox + VR player + radio + tape recorder** | ⏳ **built; 2 headset interaction checks pending** |
+| M1 — Greybox + VR player + radio + tape recorder | ✅ done |
 | M2 — Dialogic + 3D terminal + audio filters | ☐ |
 | M3 — Full Day 1 loop | ☐ |
 | M4 — Days 2–7 + 4 endings | ☐ |
@@ -37,8 +37,8 @@ Tasks:
 
 **Acceptance criteria:**
 - [x] Stable 72 FPS on Quest 2 (Meta OVR Metrics / `Performance.TIME_FPS` in the log). *(verified 2026-12-08: `[Perf] fps=72 frame_ms=1.4 draw_calls=15`)*
-- [ ] Turning the dial changes the frequency across 88–108 MHz, the static fades at 96.2 MHz (target from `day_01.tres`), `frequency_locked` appears in the log. *(needs headset check)*
-- [ ] Tape inserted into the snap zone → Play plays it through the `Tape` bus with band-pass; Stop stops it; removing it = eject. *(needs headset check)*
+- [x] Turning the dial changes the frequency across 88–108 MHz, the static fades at 96.2 MHz (target from `day_01.tres`), `frequency_locked` appears in the log. *(verified on Quest 2026-12-08)*
+- [x] Tape inserted into the snap zone → Play plays it through the `Tape` bus with band-pass; Stop stops it; removing it = eject. *(verified on Quest 2026-12-08: `tape_inserted` / `tape_playback_started` / `tape_playback_stopped` / `tape_ejected`)*
 - [x] No new script > 200 lines; zero code copied from xr-tools.
 
 **Out of scope:** Dialogic, UI, saving, final art.
@@ -129,3 +129,4 @@ Tasks:
 | 2026-12-07 | M0.5 | GDD, ROADMAP, project memory rules, story variables, `day_01.tres`, `day_02.tres`; `.tres` instances moved from `data/` to `src/resources/<kind>/` |
 | 2026-12-07 | M0.6 | All story/docs/data translated to English (English-first release). Agent harness: 8 specialist agents, 6 skills, 4 hooks (session context, protected paths, git identity, post-edit checks), `tools/validate.sh` + `check_project.py` (canon/variables/settings/English/line limits), first GUT tests; validate: static ✓, godot skipped (no binary), GUT skipped (not installed) |
 | 2026-12-08 | M1 | Player rig (xr-tools + poke), greybox room 4×5×2.6 m, radio R-108 prefab (hinge knob, dial pointer), tape deck + reel (snap zone, area buttons), n01 tape, placeholder audio (looping static via `smpl`), FrequencyDialDisplay, DebugLogger, 28 new tests; review fixes (knob/buttons buried, dial start desync, player reach, static light); export switched to Gradle build (vendors AAR plugin needs it); added `tools/deploy_quest.sh`. validate: static ✓, godot ✓, GUT 37/37 ✓; on Quest: OpenXR ✓, 72 Hz ✓, fps=72 ✓ |
+| 2026-12-08 | M1 | Headset fixes: black screen was the player spawning ~6 m off the floor (Stage reference space) → `XRRecenter` player component (recenter on first focus + system recenter); finger pokes moved from wrist (bone 0) to Index_Tip (bone 9) so buttons work; strafe on left stick; continuous CD on the tape reel (fell through the floor); visible tape slot; 88–108 MHz dial scale; `deploy_quest.sh` install fixes. validate: static ✓, godot ✓, GUT 37/37 ✓; both headset acceptance checks passed on Quest → **M1 closed** |
