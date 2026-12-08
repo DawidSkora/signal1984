@@ -32,13 +32,15 @@ pose = &"grip"
 [node name="IndexTip" type="BoneAttachment3D" parent="LeftHand/Hand/Hand_Nails_low_L/Armature/Skeleton3D" index="1"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 bone_name = "Index_Tip_L"
-bone_idx = 0
+bone_idx = 9
 
 [node name="Poke" parent="LeftHand/Hand/Hand_Nails_low_L/Armature/Skeleton3D/IndexTip" instance=ExtResource("poke")]
 
 [node name="FunctionPickup" parent="LeftHand" instance=ExtResource("pick")]
 
 [node name="MovementDirect" parent="LeftHand" instance=ExtResource("mdir")]
+strafe = true
+
 [node name="RightHand" type="XRController3D" parent="."]
 tracker = &"right_hand"
 pose = &"grip"
@@ -50,7 +52,7 @@ pose = &"grip"
 [node name="IndexTip" type="BoneAttachment3D" parent="RightHand/Hand/Hand_Nails_low_R/Armature/Skeleton3D" index="1"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 bone_name = "Index_Tip_R"
-bone_idx = 0
+bone_idx = 9
 
 [node name="Poke" parent="RightHand/Hand/Hand_Nails_low_R/Armature/Skeleton3D/IndexTip" instance=ExtResource("poke")]
 

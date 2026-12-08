@@ -57,6 +57,55 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.0025)
 mesh = SubResource("box_ptr")
 surface_material_override/0 = SubResource("m_bright")
 
+[node name="Scale88" type="Label3D" parent="Dial"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.140, 0.03, 0.001)
+pixel_size = 0.0005
+alpha_cut = 1
+text = "88"
+font_size = 24
+
+[node name="Scale92" type="Label3D" parent="Dial"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.084, 0.03, 0.001)
+pixel_size = 0.0005
+alpha_cut = 1
+text = "92"
+font_size = 24
+
+[node name="Scale96" type="Label3D" parent="Dial"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.028, 0.03, 0.001)
+pixel_size = 0.0005
+alpha_cut = 1
+text = "96"
+font_size = 24
+
+[node name="Scale100" type="Label3D" parent="Dial"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.028, 0.03, 0.001)
+pixel_size = 0.0005
+alpha_cut = 1
+text = "100"
+font_size = 24
+
+[node name="Scale104" type="Label3D" parent="Dial"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.084, 0.03, 0.001)
+pixel_size = 0.0005
+alpha_cut = 1
+text = "104"
+font_size = 24
+
+[node name="Scale108" type="Label3D" parent="Dial"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.140, 0.03, 0.001)
+pixel_size = 0.0005
+alpha_cut = 1
+text = "108"
+font_size = 24
+
+[node name="ScaleUnit" type="Label3D" parent="Dial"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.185, 0, 0.001)
+pixel_size = 0.0005
+alpha_cut = 1
+text = "MHz"
+font_size = 24
+
 [node name="Knob" type="Node3D" parent="."]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0.08, 0.125)
 

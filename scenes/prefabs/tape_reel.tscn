@@ -14,6 +14,7 @@ size = Vector3(0.1, 0.015, 0.065)
 
 [node name="TapeReel" instance=ExtResource("pick") groups=["tape"]]
 mass = 0.1
+continuous_cd = true
 metadata/tape_data = ExtResource("n01")
 
 [node name="CollisionShape3D" parent="." index="0"]
