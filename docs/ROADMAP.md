@@ -10,7 +10,7 @@
 | M0.5 — Story documentation (GDD, ROADMAP, `day_01.tres`, `day_02.tres`) | ✅ done |
 | M0.6 — English-first switch + agent harness (agents, skills, hooks, validate.sh, GUT tests) | ✅ done |
 | M1 — Greybox + VR player + radio + tape recorder | ✅ done |
-| M2 — Dialogic + 3D terminal + audio filters | ☐ |
+| M2 — Dialogic + 3D terminal + audio filters | ✅ done |
 | M3 — Full Day 1 loop | ☐ |
 | M4 — Days 2–7 + 4 endings | ☐ |
 | M5 — Art, lighting, ambience, 72 FPS optimization | ☐ |
@@ -51,17 +51,17 @@ Tasks:
 **Manual setup required:** Dialogic 2 installed and enabled (SETUP.md §2.3), variables from `CLAUDE.md` created in Dialogic.
 
 Tasks:
-- [ ] `scenes/prefabs/terminal_screen.tscn` — `Viewport2Din3D` (xr-tools) with a subviewport containing the Dialogic layout (style: green phosphor, monospace). Choices are selected with the `function_pointer` on the right hand.
-- [ ] `src/ui/terminal_style.gd` — adapt the Dialogic layout for 3D (font size, contrast, no expensive animations).
-- [ ] Variable sync `DialogueBridge` ↔ `GameState.flags` (list in `CLAUDE.md`): GameState → Dialogic after loading and on `day_started`; Dialogic → GameState on `timeline_ended` + `save_game()`.
-- [ ] Dialogic voices routed to the `Radio` bus (band-pass) or `Line` bus (service line, separate filter) — buses created by `AudioBusUtil`.
-- [ ] `src/interactables/ptt_microphone.gd` — service line transmit button → `GameEvents` (report request). Does not call Dialogic directly.
-- [ ] Test timeline `day01_radio` (3 lines from Brekke, placeholder text).
+- [x] `scenes/prefabs/terminal_screen.tscn` — `Viewport2Din3D` (xr-tools) with a subviewport containing the Dialogic layout (style: green phosphor, monospace). Choices are selected with the `function_pointer` on the right hand.
+- [x] `src/ui/terminal_style.gd` — adapt the Dialogic layout for 3D (font size, contrast, no expensive animations).
+- [x] Variable sync `DialogueBridge` ↔ `GameState.flags` (list in `CLAUDE.md`): GameState → Dialogic after loading and on `day_started`; Dialogic → GameState on `timeline_ended` + `save_game()`.
+- [x] Dialogic voices routed to the `Radio` bus (band-pass) or `Line` bus (service line, separate filter) — buses created by `AudioBusUtil`.
+- [x] `src/interactables/ptt_microphone.gd` — service line transmit button → `GameEvents` (report request). Does not call Dialogic directly.
+- [x] Test timeline `day01_radio` (3 lines from Brekke, placeholder text).
 
 **Acceptance criteria:**
-- [ ] Tuning to 96.2 MHz starts `day01_radio`, the text appears on the terminal, and it ends with `transmission:day01_radio`.
-- [ ] A dialogue choice changes a variable in Dialogic and is written to `user://savegame.save`.
-- [ ] No FPS drops with an active Viewport2Din3D (update mode: `When Visible`/`Once` after a text change).
+- [x] Tuning to 96.2 MHz starts `day01_radio`, the text appears on the terminal, and it ends with `transmission:day01_radio`.
+- [x] A dialogue choice changes a variable in Dialogic and is written to `user://savegame.save`. *(verified on Quest: `albatros_contact = 1` in the save after one choice)*
+- [x] No FPS drops with an active Viewport2Din3D (update mode: `When Visible`/`Once` after a text change). *(verified on Quest 2026-12-08: fps 71–72 during transmissions; screen redraws only while a timeline runs)*
 
 ---
 
@@ -130,3 +130,4 @@ Tasks:
 | 2026-12-07 | M0.6 | All story/docs/data translated to English (English-first release). Agent harness: 8 specialist agents, 6 skills, 4 hooks (session context, protected paths, git identity, post-edit checks), `tools/validate.sh` + `check_project.py` (canon/variables/settings/English/line limits), first GUT tests; validate: static ✓, godot skipped (no binary), GUT skipped (not installed) |
 | 2026-12-08 | M1 | Player rig (xr-tools + poke), greybox room 4×5×2.6 m, radio R-108 prefab (hinge knob, dial pointer), tape deck + reel (snap zone, area buttons), n01 tape, placeholder audio (looping static via `smpl`), FrequencyDialDisplay, DebugLogger, 28 new tests; review fixes (knob/buttons buried, dial start desync, player reach, static light); export switched to Gradle build (vendors AAR plugin needs it); added `tools/deploy_quest.sh`. validate: static ✓, godot ✓, GUT 37/37 ✓; on Quest: OpenXR ✓, 72 Hz ✓, fps=72 ✓ |
 | 2026-12-08 | M1 | Headset fixes: black screen was the player spawning ~6 m off the floor (Stage reference space) → `XRRecenter` player component (recenter on first focus + system recenter); finger pokes moved from wrist (bone 0) to Index_Tip (bone 9) so buttons work; strafe on left stick; continuous CD on the tape reel (fell through the floor); visible tape slot; 88–108 MHz dial scale; `deploy_quest.sh` install fixes. validate: static ✓, godot ✓, GUT 37/37 ✓; both headset acceptance checks passed on Quest → **M1 closed** |
+| 2026-12-08 | M2 | Dialogic 2.0-alpha-20 installed. DialogueBridge: timelines by path, terminal style parented into `dialogic_layout_host` (preloaded on day start), Radio/Line voice buses, auto-advance, 9 story variables synced GameState ↔ Dialogic + save on timeline end. `report_requested` / `line_call_requested` signals, PttMicrophone, TerminalScreen (Viewport2Din3D, redraws only during transmissions), green-phosphor TerminalStyle + bundled DejaVu Sans Mono, right-hand pointer, Brekke + `day01_radio`. Headset fixes: timelines already completed in the save are not replayed; one trigger pull pressed a choice twice (double `+= 1`) → debounced TerminalChoiceButton. validate: static ✓, godot ✓, GUT 72/72 ✓; Quest: terminal, choice, save and PTT verified, fps 71–72. Known gap: `day01_report` timeline missing until M3 (PTT ends the call immediately) |

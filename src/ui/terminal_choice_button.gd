@@ -1,19 +1,20 @@
 class_name TerminalChoiceButton
 extends DialogicNode_ChoiceButton
-## Terminal choice button: works around a Dialogic 2.0-alpha-20 bug.
+## Terminal choice button: one pointer click selects a choice exactly once.
 ##
-## subsystem_choices.gd reconnects `choice_selected` with `_on_choice_selected.bind(choice)`
-## every time a question is shown, but its `is_connected()` check uses the unbound
-## callable, so old connections are never removed. On Quest the question is shown
-## twice (auto-advanced question text + the Choice event), one click then selects the
-## choice twice and the branch's `set {var} += 1` runs twice. Keep only the newest
-## connection before emitting. Remove when Dialogic fixes it upstream.
+## On Quest a single trigger pull through the xr-tools pointer + Viewport2Din3D could
+## press the button twice in the same frame; Dialogic then handled the choice twice
+## and the branch's `set {var} += 1` ran twice (albatros_contact was 2 after Day 1).
+## Presses within DEBOUNCE_MS of the previous one are ignored.
+
+const DEBOUNCE_MS: int = 300
+
+var _last_press_ms: int = -DEBOUNCE_MS
 
 
 func _pressed() -> void:
-	var connections: Array = choice_selected.get_connections()
-	for i: int in range(connections.size() - 1):
-		var connection: Dictionary = connections[i]
-		var callable: Callable = connection["callable"]
-		choice_selected.disconnect(callable)
+	var now: int = Time.get_ticks_msec()
+	if now - _last_press_ms < DEBOUNCE_MS:
+		return
+	_last_press_ms = now
 	super()
