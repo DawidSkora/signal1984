@@ -1,0 +1,15 @@
+{
+"@path": "res://addons/dialogic/Resources/character.gd",
+"@subpath": NodePath(""),
+"_translation_id": "",
+"color": Color(0.85, 0.65, 0.35, 1),
+"custom_info": {},
+"default_portrait": "",
+"description": "Captain Olaf Brekke, fishing boat Albatros. Norwegian, 60, broken English, bawdy and jovial, coughs. Radio only (R-108 band), AM static and dropouts, gulls and a diesel engine behind him. Anchor of normality.",
+"display_name": "Brekke",
+"mirror": false,
+"nicknames": [],
+"offset": Vector2(0, 0),
+"portraits": {},
+"scale": 1.0
+}

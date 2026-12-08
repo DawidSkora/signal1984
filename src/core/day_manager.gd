@@ -27,6 +27,7 @@ func _ready() -> void:
 	GameEvents.frequency_changed.connect(_on_frequency_changed)
 	GameEvents.radio_transmission_ended.connect(_on_transmission_ended)
 	GameEvents.tape_playback_finished.connect(_on_tape_finished)
+	GameEvents.report_requested.connect(_on_report_requested)
 	if start_on_ready:
 		start_day.call_deferred(GameState.current_day_index)
 
@@ -117,3 +118,9 @@ func _on_transmission_ended(timeline_id: String) -> void:
 func _on_tape_finished(tape: TapeData) -> void:
 	if tape != null:
 		GameEvents.interaction_completed.emit(tape.get_interaction_id())
+
+
+func _on_report_requested() -> void:
+	if current_day == null or current_day.report_timeline_id.is_empty():
+		return
+	GameEvents.line_call_requested.emit(current_day.report_timeline_id)

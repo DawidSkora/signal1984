@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="DialogicStyle" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://addons/dialogic/Resources/dialogic_style.gd" id="1_style"]
+[ext_resource type="Script" path="res://addons/dialogic/Resources/dialogic_style_layer.gd" id="2_layer"]
+[ext_resource type="PackedScene" path="res://scenes/ui/terminal_layer.tscn" id="3_term"]
+[ext_resource type="PackedScene" path="res://addons/dialogic/Modules/DefaultLayoutParts/Layer_Input/full_advance_input_layer.tscn" id="4_input"]
+
+[sub_resource type="Resource" id="Resource_base"]
+script = ExtResource("2_layer")
+overrides = {}
+
+[sub_resource type="Resource" id="Resource_term"]
+script = ExtResource("2_layer")
+scene = ExtResource("3_term")
+overrides = {}
+
+[sub_resource type="Resource" id="Resource_input"]
+script = ExtResource("2_layer")
+scene = ExtResource("4_input")
+overrides = {}
+
+[resource]
+script = ExtResource("1_style")
+name = "TerminalStyle"
+layer_list = Array[String](["10", "11"])
+layer_info = {
+"": SubResource("Resource_base"),
+"10": SubResource("Resource_term"),
+"11": SubResource("Resource_input")
+}
+base_overrides = {}
+layers = Array[ExtResource("2_layer")]([])
+metadata/_latest_layer = "11"

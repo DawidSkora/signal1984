@@ -1,0 +1,81 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://src/ui/terminal_style.gd" id="layer"]
+[ext_resource type="Script" path="res://addons/dialogic/Modules/Text/node_dialog_text.gd" id="txt"]
+[ext_resource type="Script" path="res://addons/dialogic/Modules/Text/node_name_label.gd" id="nm"]
+[ext_resource type="Script" path="res://addons/dialogic/Modules/Choice/node_choice_button.gd" id="btn"]
+
+[node name="TerminalLayer" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("layer")
+
+[node name="Panel" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = 12.0
+offset_right = -12.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Box" type="VBoxContainer" parent="Panel"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="DialogicNode_NameLabel" type="Label" parent="Panel/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "NAME"
+script = ExtResource("nm")
+
+[node name="DialogicNode_DialogText" type="RichTextLabel" parent="Panel/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+bbcode_enabled = true
+scroll_active = false
+visible_characters_behavior = 1
+script = ExtResource("txt")
+
+[node name="Choices" type="VBoxContainer" parent="Panel/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="Choice1" type="Button" parent="Panel/Box/Choices"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 46)
+text = "Choice"
+script = ExtResource("btn")
+
+[node name="Choice2" type="Button" parent="Panel/Box/Choices"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 46)
+text = "Choice"
+script = ExtResource("btn")
+
+[node name="Choice3" type="Button" parent="Panel/Box/Choices"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 46)
+text = "Choice"
+script = ExtResource("btn")
+
+[node name="Choice4" type="Button" parent="Panel/Box/Choices"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 46)
+text = "Choice"
+script = ExtResource("btn")
+

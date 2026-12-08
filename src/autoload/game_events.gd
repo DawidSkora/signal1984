@@ -32,6 +32,14 @@ signal radio_transmission_started(timeline_id: String)
 @warning_ignore("unused_signal")
 signal radio_transmission_ended(timeline_id: String)
 
+## Service-line PTT pressed (PttMicrophone). DayManager answers with line_call_requested.
+@warning_ignore("unused_signal")
+signal report_requested
+## Request: "play this timeline on the service line" (Line bus). Line calls also
+## emit radio_transmission_started/ended, like radio transmissions.
+@warning_ignore("unused_signal")
+signal line_call_requested(timeline_id: String)
+
 # --- Tape player ---------------------------------------------------------------
 @warning_ignore("unused_signal")
 signal tape_inserted(tape: TapeData)

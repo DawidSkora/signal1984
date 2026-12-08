@@ -36,8 +36,23 @@ gdscript/warnings/unsafe_method_access=1
 
 [dialogic]
 
-directories/dch_directory={}
-directories/dtl_directory={}
+variables={
+"albatros_contact": 0,
+"current_day": 1,
+"escape_arranged": false,
+"kept_logbook": false,
+"math_key_fragments": 0,
+"nowak_fate_known": false,
+"signal_attunement": 0,
+"tape_clues_found": 0,
+"trust_central": 0
+}
+directories/dch_directory={
+"brekke": "res://dialogic/characters/brekke.dch"
+}
+directories/dtl_directory={
+"day01_radio": "res://dialogic/timelines/day01_radio.dtl"
+}
 layout/style_directory={}
 
 [display]

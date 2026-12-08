@@ -1,0 +1,68 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="PackedScene" path="res://addons/godot-xr-tools/interactables/interactable_area_button.tscn" id="btn"]
+[ext_resource type="Script" path="res://src/interactables/ptt_microphone.gd" id="ptt_s"]
+[ext_resource type="Material" path="res://assets/materials/device_housing.tres" id="m_body"]
+
+[sub_resource type="StandardMaterial3D" id="m_red"]
+albedo_color = Color(0.65, 0.2, 0.18, 1)
+
+[sub_resource type="BoxMesh" id="box_base"]
+size = Vector3(0.14, 0.03, 0.12)
+
+[sub_resource type="CylinderMesh" id="cyl_stem"]
+top_radius = 0.01
+bottom_radius = 0.01
+height = 0.12
+
+[sub_resource type="SphereMesh" id="sph_head"]
+radius = 0.03
+height = 0.06
+radial_segments = 12
+rings = 6
+
+[sub_resource type="BoxMesh" id="box_btn"]
+size = Vector3(0.04, 0.012, 0.04)
+
+[sub_resource type="BoxShape3D" id="box_btnshape"]
+size = Vector3(0.045, 0.04, 0.045)
+
+[node name="PttMicrophone" type="Node3D"]
+
+[node name="Base" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, 0)
+mesh = SubResource("box_base")
+surface_material_override/0 = ExtResource("m_body")
+
+[node name="Stem" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09, -0.035)
+mesh = SubResource("cyl_stem")
+surface_material_override/0 = ExtResource("m_body")
+
+[node name="Head" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17, -0.035)
+mesh = SubResource("sph_head")
+surface_material_override/0 = ExtResource("m_body")
+
+[node name="PttButton" parent="." instance=ExtResource("btn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0.025)
+button = NodePath("Mesh")
+
+[node name="Mesh" type="MeshInstance3D" parent="PttButton"]
+mesh = SubResource("box_btn")
+surface_material_override/0 = SubResource("m_red")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PttButton"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.012, 0)
+shape = SubResource("box_btnshape")
+
+[node name="Label" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0.031, 0.055)
+pixel_size = 0.0005
+alpha_cut = 1
+text = "PTT"
+font_size = 24
+
+[node name="PttMicrophone" type="Node" parent="." node_paths=PackedStringArray("button")]
+script = ExtResource("ptt_s")
+button = NodePath("../PttButton")

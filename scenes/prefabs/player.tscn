@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="PackedScene" path="res://addons/godot-xr-tools/hands/scenes/lowpoly/left_hand_low.tscn" id="hl"]
 [ext_resource type="PackedScene" path="res://addons/godot-xr-tools/hands/scenes/lowpoly/right_hand_low.tscn" id="hr"]
@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" path="res://addons/godot-xr-tools/player/player_body.tscn" id="body"]
 [ext_resource type="PackedScene" path="res://addons/godot-xr-tools/player/poke/poke.tscn" id="poke"]
 
+[ext_resource type="PackedScene" path="res://addons/godot-xr-tools/functions/function_pointer.tscn" id="ptr"]
 [ext_resource type="Script" path="res://src/core/xr_recenter.gd" id="recenter"]
 
 [node name="Player" type="XROrigin3D"]
@@ -57,6 +58,10 @@ bone_idx = 9
 [node name="Poke" parent="RightHand/Hand/Hand_Nails_low_R/Armature/Skeleton3D/IndexTip" instance=ExtResource("poke")]
 
 [node name="FunctionPickup" parent="RightHand" instance=ExtResource("pick")]
+
+[node name="FunctionPointer" parent="RightHand" instance=ExtResource("ptr")]
+show_laser = 2
+laser_length = 1
 
 [node name="MovementTurn" parent="RightHand" instance=ExtResource("mturn")]
 turn_mode = 1
