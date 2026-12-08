@@ -1,7 +1,9 @@
-[gd_scene load_steps=15 format=3]
+[gd_scene load_steps=17 format=3]
 
 [ext_resource type="PackedScene" path="res://addons/godot-xr-tools/objects/pickable.tscn" id="pick"]
 [ext_resource type="PackedScene" path="res://addons/godot-xr-tools/objects/snap_zone.tscn" id="snap"]
+[ext_resource type="PackedScene" path="res://addons/godot-xr-tools/objects/grab_points/grab_point_hand_left.tscn" id="gp_l"]
+[ext_resource type="PackedScene" path="res://addons/godot-xr-tools/objects/grab_points/grab_point_hand_right.tscn" id="gp_r"]
 [ext_resource type="Script" path="res://src/interactables/teletype.gd" id="tt_s"]
 [ext_resource type="Material" path="res://assets/materials/device_housing.tres" id="m_body"]
 [ext_resource type="Material" path="res://assets/materials/paper.tres" id="m_paper"]
@@ -77,6 +79,7 @@ transform = Transform3D(1, 0, 0, 0, 0.978, -0.208, 0, 0.208, 0.978, 0, 1.166, -0
 visible = false
 freeze = true
 mass = 0.02
+continuous_cd = true
 release_mode = 0
 
 [node name="CollisionShape3D" parent="Printout" index="0"]
@@ -99,6 +102,12 @@ vertical_alignment = 0
 autowrap_mode = 3
 width = 380.0
 offset = Vector2(0, 0)
+
+[node name="GrabPointHandLeft" parent="Printout" instance=ExtResource("gp_l")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.175, 0)
+
+[node name="GrabPointHandRight" parent="Printout" instance=ExtResource("gp_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.175, 0)
 
 [node name="PrintSound" type="AudioStreamPlayer3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 0)
