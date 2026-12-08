@@ -17,13 +17,13 @@ size = Vector3(0.5, 1.008, 0.4)
 size = Vector3(0.5, 0.2, 0.4)
 
 [sub_resource type="BoxMesh" id="box_slot"]
-size = Vector3(0.18, 0.004, 0.02)
+size = Vector3(0.24, 0.006, 0.03)
 
 [sub_resource type="BoxMesh" id="box_paper"]
-size = Vector3(0.16, 0.002, 0.24)
+size = Vector3(0.21, 0.32, 0.002)
 
 [sub_resource type="BoxShape3D" id="shape_paper"]
-size = Vector3(0.16, 0.002, 0.24)
+size = Vector3(0.21, 0.32, 0.012)
 
 [node name="Teletype" type="Node3D"]
 
@@ -67,8 +67,11 @@ mesh = SubResource("box_slot")
 surface_material_override/0 = ExtResource("m_body")
 
 [node name="Printout" parent="." instance=ExtResource("pick") groups=["printout"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0045, -0.03)
+transform = Transform3D(1, 0, 0, 0, 0.978, -0.208, 0, 0.208, 0.978, 0, 1.166, -0.155)
+visible = false
+freeze = true
 mass = 0.02
+release_mode = 0
 
 [node name="CollisionShape3D" parent="Printout" index="0"]
 shape = SubResource("shape_paper")
@@ -78,7 +81,7 @@ mesh = SubResource("box_paper")
 surface_material_override/0 = ExtResource("m_paper")
 
 [node name="Label" type="Label3D" parent="Printout" index="2"]
-transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, -0.072, 0.0015, -0.112)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.095, 0.15, 0.0015)
 pixel_size = 0.0005
 alpha_cut = 1
 modulate = Color(0.08, 0.08, 0.08, 1)
@@ -88,7 +91,7 @@ text = "TELETYPE"
 horizontal_alignment = 0
 vertical_alignment = 0
 autowrap_mode = 3
-width = 288.0
+width = 380.0
 offset = Vector2(0, 0)
 
 [node name="PrintSound" type="AudioStreamPlayer3D" parent="."]

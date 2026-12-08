@@ -70,11 +70,18 @@ func test_show_message_sets_label() -> void:
 	assert_eq(_label.text, "H\n\nT")
 
 
-func test_show_message_resets_printout_to_feed_position() -> void:
+func test_printout_hidden_until_a_message_arrives() -> void:
+	assert_false(_printout.visible)
+
+
+func test_show_message_feeds_printout_up_to_feed_position() -> void:
 	_printout.position = Vector3(5.0, 5.0, 5.0)
-	var msg := TeletypeMessage.new()
-	_tt.show_message(msg)
-	assert_eq(_printout.position, _feed)
+	_tt.feed_time_s = 0.05
+	_tt.show_message(TeletypeMessage.new())
+	assert_true(_printout.visible)
+	assert_lt(_printout.position.y, _feed.y, "starts inside the machine")
+	await wait_seconds(0.2)
+	assert_almost_eq(_printout.position, _feed, Vector3.ONE * 0.001)
 
 
 func test_picking_up_printout_completes_printout_taken() -> void:
@@ -83,23 +90,24 @@ func test_picking_up_printout_completes_printout_taken() -> void:
 	assert_signal_emitted_with_parameters(GameEvents, "interaction_completed", [&"printout_taken"])
 
 
-func test_show_message_without_reprint_updates_text_only() -> void:
+func test_show_message_without_reprint_places_paper_at_feed() -> void:
 	_printout.position = Vector3(5.0, 5.0, 5.0)
 	var msg := TeletypeMessage.new()
 	msg.header = "H"
 	msg.text = "T"
 	_tt.show_message(msg, false)
 	assert_eq(_label.text, "H\n\nT")
-	assert_eq(_printout.position, Vector3(5.0, 5.0, 5.0))
+	assert_eq(_printout.position, _feed)
+	assert_true(_printout.visible)
 
 
-func test_day_start_with_printout_taken_does_not_reprint() -> void:
+func test_day_start_with_printout_taken_places_paper_without_printing() -> void:
 	GameState.completed_interactions.append(&"printout_taken")
 	_printout.position = Vector3(5.0, 5.0, 5.0)
 	GameEvents.emit_signal(&"teletype_message_requested", "tt_test")
 	GameState.completed_interactions.erase(&"printout_taken")
 	assert_eq(_label.text, "HEADER\n\nline one\nline two")
-	assert_eq(_printout.position, Vector3(5.0, 5.0, 5.0))
+	assert_eq(_printout.position, _feed, "no feed animation on Continue")
 
 
 func test_reset_skipped_while_printout_is_held() -> void:

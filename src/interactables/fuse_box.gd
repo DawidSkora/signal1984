@@ -13,6 +13,7 @@ extends Node
 @export var task_id: StringName = &"fuses_replaced"
 
 var _done: bool = false
+var _awaiting_start_power: bool = false
 
 
 func _ready() -> void:
@@ -24,6 +25,7 @@ func _ready() -> void:
 		if slot.has_signal(&"has_dropped"):
 			slot.connect(&"has_dropped", _on_slot_changed)
 	GameEvents.day_started.connect(_on_day_started)
+	GameEvents.power_changed.connect(_on_power_changed)
 
 
 ## True when every slot holds an intact fuse of the right rating. Emits the task once.
@@ -55,14 +57,30 @@ func _on_slot_changed(_arg: Variant = null) -> void:
 	evaluate.call_deferred()
 
 
-## Continue mid-day: the task is already in the save, so the fuses are good.
 func _on_day_started(_day_index: int) -> void:
-	if not GameState.completed_interactions.has(task_id):
+	_awaiting_start_power = true  # DayManager reports the day's power right after.
+
+
+## A day that starts powered (later day, or Continue after the repair) shows the box
+## repaired: slot fuses become intact and loose fuses (spares, old blown ones) vanish.
+func _on_power_changed(powered: bool) -> void:
+	if not _awaiting_start_power:
 		return
+	_awaiting_start_power = false
+	if powered:
+		_show_repaired()
+
+
+func _show_repaired() -> void:
 	_done = true
+	var in_slots: Array[Object] = []
 	for slot: Node3D in slots:
 		var fuse: Object = slot.get(&"picked_up_object") as Object if slot != null else null
 		if fuse != null and is_instance_valid(fuse):
+			in_slots.append(fuse)
 			fuse.set_meta(&"fuse_blown", false)
 			if fuse is Node:
 				(fuse as Node).propagate_call(&"refresh_fuse_visual")
+	for loose: Node in get_tree().get_nodes_in_group(&"fuse"):
+		if not in_slots.has(loose):
+			loose.queue_free()

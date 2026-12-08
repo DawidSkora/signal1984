@@ -98,6 +98,7 @@ func test_day_start_with_task_done_does_not_emit_again() -> void:
 	_slots[0].picked_up_object = _fuse(&"10A")
 	_slots[1].picked_up_object = _fuse(&"20A")
 	GameEvents.day_started.emit(0)
+	GameEvents.power_changed.emit(true)
 	_box.evaluate()
 	assert_signal_not_emitted(GameEvents, "interaction_completed")
 	GameState.completed_interactions.erase(&"fuses_replaced")
@@ -108,5 +109,34 @@ func test_day_start_with_task_done_repairs_blown_fuses() -> void:
 	var fuse: Node3D = _fuse(&"10A", true)
 	_slots[0].picked_up_object = fuse
 	GameEvents.day_started.emit(0)
+	GameEvents.power_changed.emit(true)
 	assert_false(bool(fuse.get_meta(&"fuse_blown")))
 	GameState.completed_interactions.erase(&"fuses_replaced")
+
+
+func test_powered_day_start_removes_loose_fuses() -> void:
+	var kept: Node3D = _fuse(&"10A", true)
+	var spare: Node3D = _fuse(&"20A")
+	_slots[0].picked_up_object = kept
+	GameEvents.day_started.emit(1)
+	GameEvents.power_changed.emit(true)
+	assert_false(kept.is_queued_for_deletion())
+	assert_true(spare.is_queued_for_deletion())
+
+
+func test_unpowered_day_start_keeps_blown_fuses_and_spares() -> void:
+	var blown: Node3D = _fuse(&"10A", true)
+	var spare: Node3D = _fuse(&"10A")
+	_slots[0].picked_up_object = blown
+	GameEvents.day_started.emit(0)
+	GameEvents.power_changed.emit(false)
+	assert_true(bool(blown.get_meta(&"fuse_blown")))
+	assert_false(spare.is_queued_for_deletion())
+
+
+func test_power_restored_mid_day_does_not_remove_fuses() -> void:
+	var spare: Node3D = _fuse(&"10A")
+	GameEvents.day_started.emit(0)
+	GameEvents.power_changed.emit(false)
+	GameEvents.power_changed.emit(true)
+	assert_false(spare.is_queued_for_deletion())
