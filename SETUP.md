@@ -13,6 +13,7 @@ Install each one into `addons/` (the default path). Untick any demo/sample folde
 1. **Godot XR Tools** (`godot-xr-tools`, the Godot 4 version) → *Project → Project Settings → Plugins* → enable **Godot XR Tools**.
 2. **Godot OpenXR Vendors** (`godot-openxr-vendors`, matching your Godot version) → restart the editor (*Project → Reload Current Project*).
 3. **Dialogic 2** (`dialogic`) → *Plugins* → enable **Dialogic** → restart the editor. The plugin adds the `Dialogic` autoload itself.
+   - Dialogic 2 is still tagged *alpha*, so the AssetLib may not list it for newer Godot versions. Install it from GitHub instead: download *Source code (zip)* of the latest release from https://github.com/dialogic-godot/dialogic/releases (e.g. `2.0-alpha-20`), unpack it and copy **only** its `addons/dialogic/` folder into the project's `addons/` (result: `addons/dialogic/plugin.cfg`). Then open the project and enable the plugin.
    - In *Dialogic → Variables*, create the variables from the table in `CLAUDE.md` (section "Story variables").
    - Create timelines using the IDs from `src/resources/days/*.tres` (e.g. `day01_intro`, `day01_radio`, `day01_report`, `day01_night`) and save them in `dialogic/timelines/`. The full list is in `docs/GAME_DESIGN_DOCUMENT.md` §8.
 4. **GUT** (Godot Unit Test, the Godot 4 version) → *Plugins* → enable **Gut**. Agents need it to run `tests/unit/`.
