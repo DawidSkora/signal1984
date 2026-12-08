@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://src/ui/terminal_style.gd" id="layer"]
 [ext_resource type="Script" path="res://addons/dialogic/Modules/Text/node_dialog_text.gd" id="txt"]
 [ext_resource type="Script" path="res://addons/dialogic/Modules/Text/node_name_label.gd" id="nm"]
-[ext_resource type="Script" path="res://addons/dialogic/Modules/Choice/node_choice_button.gd" id="btn"]
+[ext_resource type="Script" path="res://src/ui/terminal_choice_button.gd" id="btn"]
 
 [node name="TerminalLayer" type="Control"]
 layout_mode = 3
