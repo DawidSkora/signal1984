@@ -68,3 +68,41 @@ func test_report_without_active_day_does_nothing() -> void:
 	add_child_autofree(_dm)
 	GameEvents.emit_signal(&"report_requested")
 	assert_signal_not_emitted(GameEvents, "line_call_requested")
+
+
+func test_report_already_done_is_not_replayed() -> void:
+	GameState.completed_interactions.append(&"transmission:report_d1")
+	_start("report_d1")
+	GameEvents.emit_signal(&"report_requested")
+	assert_signal_not_emitted(GameEvents, "line_call_requested")
+
+
+func test_radio_already_done_is_not_replayed_after_load() -> void:
+	GameState.completed_interactions.append(&"transmission:radio_d1")
+	_start("")
+	_dm.current_day.radio_timeline_id = "radio_d1"
+	_dm.current_day.target_frequency_mhz = 96.2
+	GameEvents.frequency_changed.emit(96.2)
+	assert_signal_emitted(GameEvents, "frequency_locked")
+	assert_signal_not_emitted(GameEvents, "radio_transmission_requested")
+
+
+func test_radio_not_done_is_requested() -> void:
+	_start("")
+	_dm.current_day.radio_timeline_id = "radio_d1"
+	_dm.current_day.target_frequency_mhz = 96.2
+	GameEvents.frequency_changed.emit(96.2)
+	assert_signal_emitted_with_parameters(GameEvents, "radio_transmission_requested", ["radio_d1"])
+
+
+func test_intro_already_done_starts_active() -> void:
+	GameState.completed_interactions.append(&"transmission:intro_d1")
+	_dm = DayManager.new()
+	_dm.start_on_ready = false
+	var d: DayConfig = _make_day("")
+	d.intro_timeline_id = "intro_d1"
+	_dm.days = [d] as Array[DayConfig]
+	add_child_autofree(_dm)
+	_dm.start_day(0)
+	assert_eq(_dm.state, DayManager.State.ACTIVE)
+	assert_signal_not_emitted(GameEvents, "radio_transmission_requested")

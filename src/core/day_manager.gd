@@ -47,7 +47,7 @@ func start_day(index: int) -> void:
 	GameEvents.radio_target_changed.emit(
 		current_day.target_frequency_mhz, current_day.frequency_tolerance_mhz)
 	GameEvents.day_started.emit(index)
-	if current_day.intro_timeline_id.is_empty():
+	if current_day.intro_timeline_id.is_empty() or _is_done(current_day.intro_timeline_id):
 		_set_state(State.ACTIVE)
 		_check_completion()
 	else:
@@ -89,6 +89,12 @@ func _on_interaction_completed(interaction_id: StringName) -> void:
 		_check_completion()
 
 
+## True when the timeline already ran today (also after a save/load), so its
+## Dialogic variable deltas are never applied twice.
+func _is_done(timeline_id: String) -> bool:
+	return GameState.completed_interactions.has(StringName("transmission:%s" % timeline_id))
+
+
 func _on_frequency_changed(frequency_mhz: float) -> void:
 	_last_frequency_mhz = frequency_mhz
 	if state != State.ACTIVE or current_day == null:
@@ -98,7 +104,8 @@ func _on_frequency_changed(frequency_mhz: float) -> void:
 		_radio_locked = true
 		GameEvents.frequency_locked.emit(frequency_mhz)
 		GameEvents.interaction_completed.emit(RADIO_TUNED)
-		if current_day.has_radio_target() and not _transmission_requested:
+		if current_day.has_radio_target() and not _transmission_requested \
+				and not _is_done(current_day.radio_timeline_id):
 			_transmission_requested = true
 			GameEvents.radio_transmission_requested.emit(current_day.radio_timeline_id)
 	elif not on_target and _radio_locked:
@@ -122,5 +129,7 @@ func _on_tape_finished(tape: TapeData) -> void:
 
 func _on_report_requested() -> void:
 	if current_day == null or current_day.report_timeline_id.is_empty():
+		return
+	if _is_done(current_day.report_timeline_id):
 		return
 	GameEvents.line_call_requested.emit(current_day.report_timeline_id)
