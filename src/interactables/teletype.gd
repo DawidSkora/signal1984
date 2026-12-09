@@ -9,6 +9,8 @@ extends Node
 ## `[signal arg="teletype_print"]` cue (or the end of the call).
 
 const FEED_DEPTH_M: float = 0.3
+## A released printout that no snap zone took within this time returns to the holder.
+const RETURN_DELAY_S: float = 0.4
 
 ## The paper (XRToolsPickable); its start transform is the feed position.
 @export var printout: Node3D
@@ -36,6 +38,8 @@ func _ready() -> void:
 		printout.hide()
 		if printout.has_signal(&"picked_up"):
 			printout.connect(&"picked_up", _on_printout_picked_up)
+		if printout.has_signal(&"dropped"):
+			printout.connect(&"dropped", _on_printout_dropped)
 	GameEvents.teletype_message_requested.connect(_on_message_requested)
 	GameEvents.line_call_requested.connect(func(_id: String) -> void: _line_call_active = true)
 	GameEvents.radio_transmission_ended.connect(_on_transmission_ended)
@@ -56,6 +60,7 @@ func show_message(msg: TeletypeMessage, reprint: bool = true) -> void:
 	feeder.transform = _feed_transform
 	printout.show()
 	if holder != null:
+		_release_from_other_zone()
 		holder.call(&"pick_up_object", printout)
 	else:
 		printout.set(&"freeze", true)
@@ -74,6 +79,15 @@ func _is_in_hand() -> bool:
 	if printout == null or not printout.has_method(&"is_picked_up"):
 		return false
 	return bool(printout.call(&"is_picked_up")) and not _in_holder()
+
+
+## A pickable held by one snap zone refuses another; let the desk tray drop it first.
+func _release_from_other_zone() -> void:
+	if not printout.has_method(&"get_picked_up_by"):
+		return
+	var by: Node = printout.call(&"get_picked_up_by") as Node
+	if by != null and by != holder and by.has_method(&"drop_object"):
+		by.call(&"drop_object")
 
 
 func _in_holder() -> bool:
@@ -119,8 +133,26 @@ func _on_dialogue_signal(argument: String) -> void:
 
 
 func _on_printout_picked_up(_pickable: Variant = null) -> void:
-	if _in_holder():
-		return  # The holder took it at print time; only a hand grab counts.
+	if _in_holder() or not _picked_by_hand():
+		return  # A snap zone took it (print time, desk tray); only a hand grab counts.
 	if _feed_tween != null:
 		_feed_tween.kill()  # The hand owns the paper now.
-	GameEvents.interaction_completed.emit(&"printout_taken")
+	if not GameState.completed_interactions.has(&"printout_taken"):
+		GameEvents.interaction_completed.emit(&"printout_taken")
+
+
+func _picked_by_hand() -> bool:
+	if not printout.has_method(&"get_picked_up_by"):
+		return true
+	var by: Node = printout.call(&"get_picked_up_by") as Node
+	return by != null and by.has_method(&"is_xr_class") and bool(by.call(&"is_xr_class", "XRToolsFunctionPickup"))
+
+
+## Released outside any snap zone: thin paper is unreliable on GodotPhysics surfaces,
+## so it goes back to the teletype holder instead of falling.
+func _on_printout_dropped(_pickable: Variant = null) -> void:
+	if holder == null:
+		return
+	await get_tree().create_timer(RETURN_DELAY_S).timeout
+	if printout != null and not bool(printout.call(&"is_picked_up")):
+		holder.call(&"pick_up_object", printout)

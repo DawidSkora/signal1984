@@ -6,6 +6,7 @@ const DIR: String = "user://test_teletype"
 class FakePrintout extends Node3D:
 	signal picked_up(pickable: Node3D)
 	signal has_picked_up(what: Node3D)
+	signal dropped(pickable: Node3D)
 	var held: bool = false
 
 	func is_picked_up() -> bool:
@@ -162,3 +163,22 @@ func test_holder_takes_paper_at_print_without_counting_as_taken() -> void:
 	holder.picked_up_object = null  # A hand grabs it out of the holder.
 	_printout.picked_up.emit(_printout)
 	assert_signal_emitted_with_parameters(GameEvents, "interaction_completed", [&"printout_taken"])
+
+
+func test_paper_dropped_outside_a_snap_zone_returns_to_holder() -> void:
+	var holder := FakeHolder.new()
+	add_child_autofree(holder)
+	_tt.holder = holder
+	_printout.dropped.emit(_printout)
+	await wait_seconds(Teletype.RETURN_DELAY_S + 0.2)
+	assert_eq(holder.picked_up_object, _printout)
+
+
+func test_paper_still_held_after_drop_delay_stays() -> void:
+	var holder := FakeHolder.new()
+	add_child_autofree(holder)
+	_tt.holder = holder
+	_printout.dropped.emit(_printout)
+	_printout.held = true  # Caught by the other hand / a snap zone.
+	await wait_seconds(Teletype.RETURN_DELAY_S + 0.2)
+	assert_null(holder.picked_up_object)
