@@ -165,8 +165,9 @@ func test_holder_takes_paper_at_print_without_counting_as_taken() -> void:
 	assert_signal_emitted_with_parameters(GameEvents, "interaction_completed", [&"printout_taken"])
 
 
-func test_paper_dropped_outside_a_snap_zone_returns_to_holder() -> void:
+func test_paper_dropped_on_the_floor_returns_to_holder() -> void:
 	var holder := FakeHolder.new()
+	holder.position = Vector3(0.0, 2.0, 0.0)  # Paper at y 1.0 is well below it.
 	add_child_autofree(holder)
 	_tt.holder = holder
 	_printout.dropped.emit(_printout)
@@ -174,8 +175,19 @@ func test_paper_dropped_outside_a_snap_zone_returns_to_holder() -> void:
 	assert_eq(holder.picked_up_object, _printout)
 
 
+func test_paper_put_on_a_surface_stays() -> void:
+	var holder := FakeHolder.new()
+	holder.position = Vector3(0.0, 1.2, 0.0)  # Paper at y 1.0: on a desk, not the floor.
+	add_child_autofree(holder)
+	_tt.holder = holder
+	_printout.dropped.emit(_printout)
+	await wait_seconds(Teletype.RETURN_DELAY_S + 0.2)
+	assert_null(holder.picked_up_object)
+
+
 func test_paper_still_held_after_drop_delay_stays() -> void:
 	var holder := FakeHolder.new()
+	holder.position = Vector3(0.0, 2.0, 0.0)
 	add_child_autofree(holder)
 	_tt.holder = holder
 	_printout.dropped.emit(_printout)

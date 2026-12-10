@@ -9,13 +9,16 @@
 [sub_resource type="BoxMesh" id="box_paper"]
 size = Vector3(0.21, 0.32, 0.002)
 
-[sub_resource type="BoxShape3D" id="shape_paper"]
-size = Vector3(0.21, 0.32, 0.01)
+[sub_resource type="SphereShape3D" id="shape_paper"]
+radius = 0.006
 
 [sub_resource type="PhysicsMaterial" id="paper_phys"]
 friction = 1.0
 bounce = 0.0
 
+; Hand grab points use xr-tools' aim convention: the palm sits at
+; (+-0.02, -0.05, +0.10) from the point (grab_point_hand.gd get_palm_transform),
+; so these put the palm on the side edge of the sheet at mid-height.
 [node name="Printout" groups=["printout"] instance=ExtResource("pick")]
 freeze = true
 mass = 0.05
@@ -27,6 +30,7 @@ release_mode = 0
 second_hand_grab = 1
 
 [node name="CollisionShape3D" parent="." index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, -0.155, 0)
 shape = SubResource("shape_paper")
 
 [node name="Mesh" type="MeshInstance3D" parent="." index="1"]
@@ -49,7 +53,39 @@ autowrap_mode = 3
 width = 950.0
 
 [node name="GrabPointHandLeft" parent="." index="3" instance=ExtResource("gp_l")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.115, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.095, 0.05, -0.1)
 
 [node name="GrabPointHandRight" parent="." index="4" instance=ExtResource("gp_r")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.115, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.095, 0.05, -0.1)
+
+[node name="Contact1" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, -0.155, 0)
+shape = SubResource("shape_paper")
+
+[node name="Contact2" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0.155, 0)
+shape = SubResource("shape_paper")
+
+[node name="Contact3" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.155, 0)
+shape = SubResource("shape_paper")
+
+[node name="Contact4" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0, 0)
+shape = SubResource("shape_paper")
+
+[node name="Contact5" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0, 0)
+shape = SubResource("shape_paper")
+
+[node name="Contact6" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.155, 0)
+shape = SubResource("shape_paper")
+
+[node name="Contact7" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.155, 0)
+shape = SubResource("shape_paper")
+
+[node name="Contact8" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+shape = SubResource("shape_paper")

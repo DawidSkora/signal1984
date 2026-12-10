@@ -9,8 +9,10 @@ extends Node
 ## `[signal arg="teletype_print"]` cue (or the end of the call).
 
 const FEED_DEPTH_M: float = 0.3
-## A released printout that no snap zone took within this time returns to the holder.
-const RETURN_DELAY_S: float = 0.4
+## A released printout that has settled this far below the holder (on the floor)
+## returns to the holder; on a desk or shelf it stays where it was put.
+const RETURN_DELAY_S: float = 1.5
+const RETURN_DROP_M: float = 0.6
 
 ## The paper (XRToolsPickable); its start transform is the feed position.
 @export var printout: Node3D
@@ -148,11 +150,12 @@ func _picked_by_hand() -> bool:
 	return by != null and by.has_method(&"is_xr_class") and bool(by.call(&"is_xr_class", "XRToolsFunctionPickup"))
 
 
-## Released outside any snap zone: thin paper is unreliable on GodotPhysics surfaces,
-## so it goes back to the teletype holder instead of falling.
+## Released and fallen to the floor: save the player from stooping, return it.
 func _on_printout_dropped(_pickable: Variant = null) -> void:
 	if holder == null:
 		return
 	await get_tree().create_timer(RETURN_DELAY_S).timeout
-	if printout != null and not bool(printout.call(&"is_picked_up")):
+	if printout == null or bool(printout.call(&"is_picked_up")):
+		return
+	if printout.global_position.y < holder.global_position.y - RETURN_DROP_M:
 		holder.call(&"pick_up_object", printout)
