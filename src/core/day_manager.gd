@@ -29,7 +29,7 @@ var _night_event_started: bool = false
 func _ready() -> void:
 	GameEvents.interaction_completed.connect(_on_interaction_completed)
 	GameEvents.frequency_locked.connect(_on_frequency_locked)
-	GameEvents.frequency_lost.connect(func() -> void: _radio_locked = false)
+	GameEvents.frequency_lost.connect(_on_frequency_lost)
 	GameEvents.radio_transmission_ended.connect(_on_transmission_ended)
 	GameEvents.tape_listened.connect(_on_tape_listened)
 	GameEvents.report_requested.connect(_on_report_requested)
@@ -189,3 +189,7 @@ func _on_night_event_ready() -> void:
 		return
 	_night_event_started = true
 	GameEvents.radio_transmission_requested.emit(night_id)
+
+
+func _on_frequency_lost() -> void:
+	_radio_locked = false

@@ -82,5 +82,6 @@ func _show_repaired() -> void:
 			if fuse is Node:
 				(fuse as Node).propagate_call(&"refresh_fuse_visual")
 	for loose: Node in get_tree().get_nodes_in_group(&"fuse"):
-		if not in_slots.has(loose):
+		var held: bool = loose.has_method(&"is_picked_up") and bool(loose.call(&"is_picked_up"))
+		if not in_slots.has(loose) and not held:
 			loose.queue_free()

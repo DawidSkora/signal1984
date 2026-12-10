@@ -43,7 +43,8 @@ func _ready() -> void:
 		if printout.has_signal(&"dropped"):
 			printout.connect(&"dropped", _on_printout_dropped)
 	GameEvents.teletype_message_requested.connect(_on_message_requested)
-	GameEvents.line_call_requested.connect(func(_id: String) -> void: _line_call_active = true)
+	GameEvents.line_call_requested.connect(_on_line_call_requested)
+	GameEvents.day_started.connect(_on_day_started)
 	GameEvents.radio_transmission_ended.connect(_on_transmission_ended)
 	GameEvents.dialogue_signal.connect(_on_dialogue_signal)
 
@@ -129,6 +130,15 @@ func _print_pending() -> void:
 		_pending = null
 
 
+func _on_line_call_requested(_timeline_id: String) -> void:
+	_line_call_active = true
+
+
+## A call left open by an earlier day must not block today's print.
+func _on_day_started(_day_index: int) -> void:
+	_line_call_active = false
+
+
 func _on_transmission_ended(_timeline_id: String) -> void:
 	_line_call_active = false
 	_print_pending()  # Fallback when the call had no print cue.
@@ -164,7 +174,9 @@ func _on_printout_dropped(_pickable: Variant = null) -> void:
 	if holder == null:
 		return
 	await get_tree().create_timer(RETURN_DELAY_S).timeout
-	if printout == null or bool(printout.call(&"is_picked_up")):
+	if not is_inside_tree() or not is_instance_valid(printout) or not is_instance_valid(holder):
+		return
+	if bool(printout.call(&"is_picked_up")):
 		return
 	if printout.global_position.y < holder.global_position.y - RETURN_DROP_M:
 		_put_in_holder()
