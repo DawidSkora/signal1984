@@ -63,7 +63,7 @@ func show_message(msg: TeletypeMessage, reprint: bool = true) -> void:
 	printout.show()
 	if holder != null:
 		_release_from_other_zone()
-		holder.call(&"pick_up_object", printout)
+		_put_in_holder()
 	else:
 		printout.set(&"freeze", true)
 	if not reprint:
@@ -90,6 +90,11 @@ func _release_from_other_zone() -> void:
 	var by: Node = printout.call(&"get_picked_up_by") as Node
 	if by != null and by != holder and by.has_method(&"drop_object"):
 		by.call(&"drop_object")
+
+
+func _put_in_holder() -> void:
+	holder.set(&"enabled", true)
+	holder.call(&"pick_up_object", printout)
 
 
 func _in_holder() -> bool:
@@ -139,6 +144,10 @@ func _on_printout_picked_up(_pickable: Variant = null) -> void:
 		return  # A snap zone took it (print time, desk tray); only a hand grab counts.
 	if _feed_tween != null:
 		_feed_tween.kill()  # The hand owns the paper now.
+	# Stop the feed slot from catching the sheet again, so the player can lay it on
+	# top of the teletype; _put_in_holder re-enables it when the paper must go back.
+	if holder != null:
+		holder.set(&"enabled", false)
 	if not GameState.completed_interactions.has(&"printout_taken"):
 		GameEvents.interaction_completed.emit(&"printout_taken")
 
@@ -158,4 +167,4 @@ func _on_printout_dropped(_pickable: Variant = null) -> void:
 	if printout == null or bool(printout.call(&"is_picked_up")):
 		return
 	if printout.global_position.y < holder.global_position.y - RETURN_DROP_M:
-		holder.call(&"pick_up_object", printout)
+		_put_in_holder()

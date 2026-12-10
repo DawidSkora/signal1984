@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3]
+[gd_scene load_steps=13 format=3]
 
 [ext_resource type="PackedScene" path="res://addons/godot-xr-tools/interactables/interactable_area_button.tscn" id="btn"]
 [ext_resource type="Script" path="res://src/interactables/ptt_microphone.gd" id="ptt_s"]
@@ -27,7 +27,30 @@ size = Vector3(0.04, 0.012, 0.04)
 [sub_resource type="BoxShape3D" id="box_btnshape"]
 size = Vector3(0.045, 0.04, 0.045)
 
+[sub_resource type="BoxShape3D" id="col_base"]
+size = Vector3(0.14, 0.03, 0.12)
+
+[sub_resource type="BoxShape3D" id="col_stem"]
+size = Vector3(0.02, 0.12, 0.02)
+
+[sub_resource type="SphereShape3D" id="col_head"]
+radius = 0.03
+
 [node name="PttMicrophone" type="Node3D"]
+
+[node name="Collider" type="StaticBody3D" parent="."]
+
+[node name="BaseShape" type="CollisionShape3D" parent="Collider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, 0)
+shape = SubResource("col_base")
+
+[node name="StemShape" type="CollisionShape3D" parent="Collider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09, -0.035)
+shape = SubResource("col_stem")
+
+[node name="HeadShape" type="CollisionShape3D" parent="Collider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17, -0.035)
+shape = SubResource("col_head")
 
 [node name="Base" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, 0)
