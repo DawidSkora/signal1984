@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3]
+[gd_scene load_steps=16 format=3]
 
 [ext_resource type="Script" path="res://addons/godot-xr-tools/interactables/interactable_hinge.gd" id="hinge_s"]
 [ext_resource type="PackedScene" path="res://addons/godot-xr-tools/interactables/interactable_handle.tscn" id="handle"]
@@ -37,7 +37,16 @@ size = Vector3(0.008, 0.03, 0.006)
 [sub_resource type="SphereShape3D" id="sph_handle"]
 radius = 0.04
 
+[sub_resource type="BoxShape3D" id="col_0"]
+size = Vector3(0.45, 0.25, 0.25)
+
 [node name="RadioR108" type="Node3D"]
+
+[node name="Collider" type="StaticBody3D" parent="."]
+
+[node name="Shape0" type="CollisionShape3D" parent="Collider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.125, 0)
+shape = SubResource("col_0")
 
 [node name="Body" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.125, 0)

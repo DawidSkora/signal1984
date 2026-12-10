@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="PackedScene" path="res://addons/godot-xr-tools/objects/pickable.tscn" id="pick"]
 [ext_resource type="Resource" path="res://src/resources/tapes/n01.tres" id="n01"]
@@ -9,17 +9,39 @@ albedo_color = Color(0.2, 0.17, 0.12, 1)
 [sub_resource type="BoxMesh" id="box_reel"]
 size = Vector3(0.1, 0.015, 0.065)
 
-[sub_resource type="BoxShape3D" id="shape_reel"]
-size = Vector3(0.1, 0.015, 0.065)
+[sub_resource type="SphereShape3D" id="shape_reel"]
+radius = 0.0075
+
+[sub_resource type="PhysicsMaterial" id="no_bounce"]
+friction = 1.0
+bounce = 0.0
 
 [node name="TapeReel" instance=ExtResource("pick") groups=["tape"]]
 mass = 0.1
 continuous_cd = true
+physics_material_override = SubResource("no_bounce")
 metadata/tape_data = ExtResource("n01")
 
 [node name="CollisionShape3D" parent="." index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.042, 0, -0.025)
 shape = SubResource("shape_reel")
 
 [node name="Mesh" type="MeshInstance3D" parent="." index="1"]
 mesh = SubResource("box_reel")
 surface_material_override/0 = SubResource("m_reel")
+
+[node name="Contact1" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.042, 0, -0.025)
+shape = SubResource("shape_reel")
+
+[node name="Contact2" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.042, 0, 0.025)
+shape = SubResource("shape_reel")
+
+[node name="Contact3" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.042, 0, 0.025)
+shape = SubResource("shape_reel")
+
+[node name="Contact4" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+shape = SubResource("shape_reel")
