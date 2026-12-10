@@ -16,7 +16,8 @@ description: Lighting, materials, textures and environment for Signal 1984 on Qu
 
 ## Quest 2 rules (72 FPS)
 - `shadow_enabled = false` on every light. No SSR, SSAO, SDFGI, volumetric fog, TAA/FXAA.
-- **Glow stays off.** On the Quest it produced a black block visible through the walls; emission alone keeps LEDs readable.
+- **Keep `glow_enabled = true`.** With glow off, the Quest build (Godot 4.7.2 Mobile + OpenXR, depth fog, MSAA 2x) showed a correct image for ~1 s and then each frame became one flat colour ("1000x zoom") at a steady 72 FPS. Glow on renders correctly. Don't turn glow off without a headset test.
+- Quest screenshots taken every few seconds show the previous capture's toast as a black rectangle near the top. That rectangle is not part of the scene.
 - Static room meshes get `add_uv2 = true` for `LightmapGI`; movable/prefab meshes `gi_mode = 2`. Baking is a manual editor step (select `Room/LightmapGI`, Bake Lightmaps, commit the `.lmbake`): tell the user.
 - Albedo only on large surfaces (no normal/ORM maps), textures at most 1024² VRAM-compressed, shared materials in `assets/materials/mat_*.tres`.
 - Measure with `/quest-deploy` while the headset is worn.

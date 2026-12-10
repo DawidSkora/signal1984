@@ -16,6 +16,11 @@ description: Build, install and run Signal 1984 on the connected Meta Quest 2, o
 - **FPS is only valid while the headset is worn.** Check `adb shell dumpsys power | grep mWakefulness`; `Asleep` means the samples (e.g. 41–46 fps) are meaningless. Ask the user to put it on for ~30 s, then read again.
 - Errors: `adb logcat -d | grep -E " E godot"`. Known harmless: "Viewport Texture must be set to use it" at startup.
 
+## Screenshots from the headset
+- `adb shell am startservice -n com.oculus.metacam/.capture.CaptureService -a TAKE_SCREENSHOT`, then `adb pull /sdcard/Oculus/Screenshots`. Clear the folder first.
+- Run it in the background: wait until `mWakefulness=Awake`, relaunch the game (`adb shell monkey -p com.signal1984.game -c android.intent.category.LAUNCHER 1`), capture every 4 s and paste the shots into one grid with PIL. The user only has to wear the headset.
+- Each capture's toast appears as a black rectangle in the next shot. Ignore it.
+
 ## Headset playtest loop
 1. Before deploying, run `tools/validate.sh` and a render check (`/render-check`) for visual changes.
 2. Tell the user in Polish exactly what to try (numbered, 2–4 checks) and what you changed.
