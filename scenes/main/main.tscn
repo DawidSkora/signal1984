@@ -1,6 +1,5 @@
-[gd_scene load_steps=82 format=3 uid="uid://dxyqv446y66gt"]
+[gd_scene load_steps=89 format=3 uid="uid://dxyqv446y66gt"]
 
-[ext_resource type="PackedScene" path="res://scenes/prefabs/document_tray.tscn" id="doc_tray"]
 
 [ext_resource type="Script" path="res://src/core/radio_lock.gd" id="rl_s"]
 
@@ -46,14 +45,14 @@ background_mode = 1
 background_color = Color(0.0196, 0.0392, 0.0706, 1)
 ambient_light_source = 2
 ambient_light_color = Color(0.32, 0.42, 0.58, 1)
-ambient_light_energy = 1.0
+ambient_light_energy = 0.6
 fog_enabled = true
 fog_mode = 1
 fog_light_color = Color(0.0196, 0.0392, 0.0706, 1)
 fog_depth_curve = 1.0
 fog_depth_begin = 30.0
 fog_depth_end = 160.0
-glow_enabled = true
+glow_enabled = false
 glow_intensity = 0.6
 glow_bloom = 0.0
 glow_hdr_threshold = 1.0
@@ -285,6 +284,15 @@ light_energy = 1.6
 light_bake_mode = 2
 shadow_enabled = false
 omni_range = 2.5
+
+[node name="CeilingLight" type="OmniLight3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.45, -0.3)
+light_color = Color(0.85, 0.92, 1, 1)
+light_energy = 0.9
+light_bake_mode = 2
+shadow_enabled = false
+omni_range = 4.5
+omni_attenuation = 0.8
 
 [node name="LightmapGI" type="LightmapGI" parent="Room"]
 quality = 0
@@ -550,9 +558,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.05, 0.95, -2.0)
 [node name="Glasses" parent="Room" instance=ExtResource("21_gl")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7, 0.95, -2.0)
 
-[node name="DocumentTray" parent="Room" instance=ExtResource("doc_tray")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.05, 0.95, -2.06)
-
 [node name="SparesTray" type="StaticBody3D" parent="Room"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.85, 0.95, 1.6)
 physics_material_override = SubResource("tray_no_bounce")
@@ -628,6 +633,12 @@ script = ExtResource("25_rpl")
 lights = [NodePath("../DeskLamp")]
 powered_energy = 1.6
 unpowered_energy = 0.25
+
+[node name="CeilingPowerLights" type="Node" parent="Room" node_paths=PackedStringArray("lights")]
+script = ExtResource("25_rpl")
+lights = [NodePath("../CeilingLight")]
+powered_energy = 0.9
+unpowered_energy = 0.0
 
 [node name="TitleBoard" parent="." instance=ExtResource("22_tb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, -2.0)
