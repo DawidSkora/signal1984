@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" path="res://addons/godot-xr-tools/objects/viewport_2d_in_3d.tscn" id="vp"]
 [ext_resource type="PackedScene" path="res://scenes/ui/title_menu.tscn" id="content"]
 [ext_resource type="Script" path="res://src/ui/title_board.gd" id="tb_s"]
-[ext_resource type="Material" path="res://assets/materials/device_housing.tres" id="m_housing"]
+[ext_resource type="Material" path="res://assets/materials/mat_console_dark.tres" id="m_housing"]
 
 [sub_resource type="BoxMesh" id="box_frame"]
 size = Vector3(0.84, 0.54, 0.03)
@@ -23,6 +23,7 @@ unshaded = true
 filter = true
 
 [node name="Frame" type="MeshInstance3D" parent="."]
+gi_mode = 2
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.02)
 mesh = SubResource("box_frame")
 surface_material_override/0 = ExtResource("m_housing")

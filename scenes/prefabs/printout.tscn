@@ -34,6 +34,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, -0.155, 0)
 shape = SubResource("shape_paper")
 
 [node name="Mesh" type="MeshInstance3D" parent="." index="1"]
+gi_mode = 2
 mesh = SubResource("box_paper")
 surface_material_override/0 = ExtResource("m_paper")
 

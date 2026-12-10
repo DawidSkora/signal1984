@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" path="res://addons/godot-xr-tools/objects/snap_zone.tscn" id="snap"]
 [ext_resource type="PackedScene" path="res://scenes/prefabs/printout.tscn" id="printout"]
 [ext_resource type="Script" path="res://src/interactables/teletype.gd" id="tt_s"]
-[ext_resource type="Material" path="res://assets/materials/device_housing.tres" id="m_body"]
+[ext_resource type="Material" path="res://assets/materials/mat_console_dark.tres" id="m_body"]
 [ext_resource type="AudioStream" path="res://assets/audio/placeholder/sfx_teletype_print.wav" id="snd"]
 
 [sub_resource type="BoxMesh" id="box_stand"]
@@ -24,6 +24,7 @@ size = Vector3(0.24, 0.006, 0.03)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
 
 [node name="Mesh" type="MeshInstance3D" parent="Stand"]
+gi_mode = 2
 mesh = SubResource("box_stand")
 surface_material_override/0 = ExtResource("m_body")
 
@@ -32,6 +33,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.104, 0)
 shape = SubResource("shape_stand")
 
 [node name="Machine" type="MeshInstance3D" parent="."]
+gi_mode = 2
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
 mesh = SubResource("box_machine")
 surface_material_override/0 = ExtResource("m_body")
@@ -55,6 +57,7 @@ text = "CENTRAL LINE - PRINTED ORDERS"
 font_size = 28
 
 [node name="FeedSlot" type="MeshInstance3D" parent="."]
+gi_mode = 2
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0015, 0.02)
 mesh = SubResource("box_slot")
 surface_material_override/0 = ExtResource("m_body")

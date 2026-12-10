@@ -1,10 +1,14 @@
-[gd_scene load_steps=16 format=3]
+[gd_scene load_steps=21 format=3]
 
 [ext_resource type="Script" path="res://addons/godot-xr-tools/interactables/interactable_hinge.gd" id="hinge_s"]
 [ext_resource type="PackedScene" path="res://addons/godot-xr-tools/interactables/interactable_handle.tscn" id="handle"]
 [ext_resource type="Script" path="res://src/interactables/radio_tuner.gd" id="tuner_s"]
 [ext_resource type="Script" path="res://src/interactables/frequency_dial_display.gd" id="disp_s"]
 [ext_resource type="Resource" path="res://src/resources/tuners/default_tuner.tres" id="cfg"]
+
+[ext_resource type="Script" path="res://src/environment/console_led_controller.gd" id="led_s"]
+[ext_resource type="Material" path="res://assets/materials/mat_led_amber.tres" id="led_amber"]
+[ext_resource type="Material" path="res://assets/materials/mat_led_green.tres" id="led_green"]
 
 [sub_resource type="StandardMaterial3D" id="m_body"]
 albedo_color = Color(0.32, 0.34, 0.33, 1)
@@ -34,6 +38,9 @@ radial_segments = 16
 [sub_resource type="BoxMesh" id="box_mark"]
 size = Vector3(0.008, 0.03, 0.006)
 
+[sub_resource type="BoxMesh" id="box_led"]
+size = Vector3(0.012, 0.012, 0.004)
+
 [sub_resource type="SphereShape3D" id="sph_handle"]
 radius = 0.04
 
@@ -49,6 +56,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.125, 0)
 shape = SubResource("col_0")
 
 [node name="Body" type="MeshInstance3D" parent="."]
+gi_mode = 2
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.125, 0)
 mesh = SubResource("box_body")
 surface_material_override/0 = SubResource("m_body")
@@ -57,11 +65,13 @@ surface_material_override/0 = SubResource("m_body")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.19, 0.125)
 
 [node name="Window" type="MeshInstance3D" parent="Dial"]
+gi_mode = 2
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.001)
 mesh = SubResource("box_win")
 surface_material_override/0 = SubResource("m_dark")
 
 [node name="Pointer" type="MeshInstance3D" parent="Dial"]
+gi_mode = 2
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.0025)
 mesh = SubResource("box_ptr")
 surface_material_override/0 = SubResource("m_bright")
@@ -124,11 +134,13 @@ hinge_limit_min = -135.0
 hinge_limit_max = 135.0
 
 [node name="KnobMesh" type="MeshInstance3D" parent="Knob/Hinge"]
+gi_mode = 2
 transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, -0.015, 0, 0)
 mesh = SubResource("cyl_knob")
 surface_material_override/0 = SubResource("m_dark")
 
 [node name="Marker" type="MeshInstance3D" parent="Knob/Hinge"]
+gi_mode = 2
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.03, 0.03, 0)
 mesh = SubResource("box_mark")
 surface_material_override/0 = SubResource("m_bright")
@@ -161,3 +173,20 @@ hinge = NodePath("../Knob/Hinge")
 static_player = NodePath("../StaticPlayer")
 tick_player = NodePath("../TickPlayer")
 start_frequency_mhz = 88.0
+
+[node name="PowerLed" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.19, 0.06, 0.126)
+gi_mode = 2
+mesh = SubResource("box_led")
+material_override = ExtResource("led_amber")
+
+[node name="SignalLed" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.16, 0.06, 0.126)
+gi_mode = 2
+mesh = SubResource("box_led")
+material_override = ExtResource("led_green")
+
+[node name="ConsoleLedController" type="Node" parent="." node_paths=PackedStringArray("power_led", "signal_led")]
+script = ExtResource("led_s")
+power_led = NodePath("../PowerLed")
+signal_led = NodePath("../SignalLed")

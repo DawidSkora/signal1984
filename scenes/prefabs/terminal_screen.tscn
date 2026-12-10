@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" path="res://addons/godot-xr-tools/objects/viewport_2d_in_3d.tscn" id="vp"]
 [ext_resource type="PackedScene" path="res://scenes/ui/terminal_content.tscn" id="content"]
-[ext_resource type="Material" path="res://assets/materials/device_housing.tres" id="m_housing"]
+[ext_resource type="Material" path="res://assets/materials/mat_console_dark.tres" id="m_housing"]
 [ext_resource type="Script" path="res://src/ui/terminal_refresh.gd" id="refresh"]
 
 [sub_resource type="BoxMesh" id="box_housing"]
@@ -54,16 +54,19 @@ unshaded = true
 filter = true
 
 [node name="Housing" type="MeshInstance3D" parent="."]
+gi_mode = 2
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.24, -0.065)
 mesh = SubResource("box_housing")
 surface_material_override/0 = ExtResource("m_housing")
 
 [node name="Base" type="MeshInstance3D" parent="."]
+gi_mode = 2
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, -0.06)
 mesh = SubResource("box_base")
 surface_material_override/0 = ExtResource("m_housing")
 
 [node name="Neck" type="MeshInstance3D" parent="."]
+gi_mode = 2
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, -0.06)
 mesh = SubResource("box_neck")
 surface_material_override/0 = ExtResource("m_housing")

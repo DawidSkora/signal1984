@@ -1,0 +1,4 @@
+Textures T_Trim_03_BaseColor, T_Trim_03_Dark, T_Trim_03_Normal, T_Trim_03_ORM
+Source: "Sci-Fi Essentials Kit" by Quaternius (https://quaternius.com)
+License: CC0 1.0 Universal (public domain dedication).
+Modified: converted to RGB and downscaled to 1024x1024.

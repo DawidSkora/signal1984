@@ -32,6 +32,7 @@ metadata/fuse_blown = false
 shape = SubResource("shape")
 
 [node name="Mesh" type="MeshInstance3D" parent="." index="1"]
+gi_mode = 2
 mesh = SubResource("cyl")
 surface_material_override/0 = ExtResource("m_good")
 

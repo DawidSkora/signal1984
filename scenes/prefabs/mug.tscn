@@ -15,11 +15,13 @@ size = Vector3(0.012, 0.05, 0.02)
 [node name="Mug" type="Node3D"]
 
 [node name="Body" type="MeshInstance3D" parent="."]
+gi_mode = 2
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.045, 0)
 mesh = SubResource("cyl")
 surface_material_override/0 = ExtResource("m_mug")
 
 [node name="Handle" type="MeshInstance3D" parent="."]
+gi_mode = 2
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05, 0.045, 0)
 mesh = SubResource("box_handle")
 surface_material_override/0 = ExtResource("m_mug")

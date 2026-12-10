@@ -1,0 +1,30 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://src/audio/ambient_soundscape.gd" id="1_s"]
+[ext_resource type="AudioStream" path="res://assets/audio/placeholder/amb_wind_waves_loop.wav" id="2_wind"]
+[ext_resource type="AudioStream" path="res://assets/audio/placeholder/amb_transformer_hum_loop.wav" id="3_hum"]
+[ext_resource type="AudioStream" path="res://assets/audio/placeholder/sfx_relay_tick.wav" id="4_relay"]
+
+[node name="AmbientSoundscape" type="Node" node_paths=PackedStringArray("window_player", "hum_player", "relay_player")]
+script = ExtResource("1_s")
+window_player = NodePath("WindowPlayer")
+hum_player = NodePath("HumPlayer")
+relay_player = NodePath("RelayPlayer")
+
+[node name="WindowPlayer" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.05, 1.5, 0.2)
+stream = ExtResource("2_wind")
+unit_size = 3.0
+max_distance = 12.0
+
+[node name="HumPlayer" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, -2.2)
+stream = ExtResource("3_hum")
+unit_size = 2.0
+max_distance = 8.0
+
+[node name="RelayPlayer" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.98, 1.8, -1.2)
+stream = ExtResource("4_relay")
+unit_size = 2.0
+max_distance = 8.0

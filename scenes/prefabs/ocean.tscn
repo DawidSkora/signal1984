@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Material" path="res://assets/materials/mat_ocean.tres" id="1_mat"]
+
+[sub_resource type="PlaneMesh" id="plane"]
+size = Vector2(400, 400)
+subdivide_width = 63
+subdivide_depth = 63
+
+[node name="Ocean" type="MeshInstance3D"]
+gi_mode = 0
+cast_shadow = 0
+custom_aabb = AABB(-200, -2, -200, 400, 4, 400)
+mesh = SubResource("plane")
+surface_material_override/0 = ExtResource("1_mat")

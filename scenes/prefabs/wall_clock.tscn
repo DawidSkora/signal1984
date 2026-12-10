@@ -1,7 +1,7 @@
 [gd_scene load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://src/interactables/wall_clock.gd" id="clk_s"]
-[ext_resource type="Material" path="res://assets/materials/device_housing.tres" id="m_body"]
+[ext_resource type="Material" path="res://assets/materials/mat_console_dark.tres" id="m_body"]
 [ext_resource type="Material" path="res://assets/materials/paper.tres" id="m_face"]
 
 [sub_resource type="CylinderMesh" id="cyl_face"]
@@ -20,6 +20,7 @@ size = Vector3(0.008, 0.12, 0.004)
 [node name="WallClock" type="Node3D"]
 
 [node name="Face" type="MeshInstance3D" parent="."]
+gi_mode = 2
 transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0.015)
 mesh = SubResource("cyl_face")
 surface_material_override/0 = ExtResource("m_face")
@@ -28,6 +29,7 @@ surface_material_override/0 = ExtResource("m_face")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.032)
 
 [node name="HourHand" type="MeshInstance3D" parent="HourPivot"]
+gi_mode = 2
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
 mesh = SubResource("box_hour")
 surface_material_override/0 = ExtResource("m_body")
@@ -36,6 +38,7 @@ surface_material_override/0 = ExtResource("m_body")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.036)
 
 [node name="MinuteHand" type="MeshInstance3D" parent="MinutePivot"]
+gi_mode = 2
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
 mesh = SubResource("box_min")
 surface_material_override/0 = ExtResource("m_body")

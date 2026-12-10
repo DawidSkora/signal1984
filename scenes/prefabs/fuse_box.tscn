@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" path="res://addons/godot-xr-tools/objects/snap_zone.tscn" id="snap"]
 [ext_resource type="PackedScene" path="res://scenes/prefabs/fuse.tscn" id="fuse"]
 [ext_resource type="Script" path="res://src/interactables/fuse_box.gd" id="fb_s"]
-[ext_resource type="Material" path="res://assets/materials/wood.tres" id="m_body"]
+[ext_resource type="Material" path="res://assets/materials/mat_desk_wood.tres" id="m_body"]
 
 [sub_resource type="BoxMesh" id="box_board"]
 size = Vector3(0.6, 0.35, 0.05)
@@ -17,6 +17,7 @@ size = Vector3(0.6, 0.35, 0.05)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.025)
 
 [node name="Mesh" type="MeshInstance3D" parent="Board"]
+gi_mode = 2
 mesh = SubResource("box_board")
 surface_material_override/0 = ExtResource("m_body")
 

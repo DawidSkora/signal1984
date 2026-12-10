@@ -13,7 +13,7 @@
 | M2 — Dialogic + 3D terminal + audio filters | ✅ done |
 | M3 — Full Day 1 loop | ✅ done |
 | M4 — Days 2–7 + 4 endings | ☐ |
-| M5 — Art, lighting, ambience, 72 FPS optimization | ☐ |
+| M5 — Art, lighting, ambience, 72 FPS optimization | 🔶 vertical-slice visuals pulled forward (before M4) |
 
 Rule shared by all milestones: **each one ends with a build running on Quest 2** (or at least in the editor with the XR Simulator when no headset is available) and an FPS check.
 
@@ -111,6 +111,15 @@ Tasks:
 ## M5 — Presentation and Quest 2 optimization
 **Goal:** the game looks and sounds like a finished product, stable 72 FPS.
 
+**Vertical slice (2026-12-10, pulled forward at the user's request; contract `docs/contracts/m5_visual_slice.md`):**
+- [x] Materials `assets/materials/mat_*` (tinted triplanar albedo from Quaternius CC0 `T_Trim_03`, 1024² VRAM), LED emission materials.
+- [x] WorldEnvironment: `#050a12` background, depth fog, glow (to be confirmed at 72 FPS on the headset), cold low ambient.
+- [x] Lights without shadows: Moonlight `#3a6ea5` (static bake), DeskLamp `#ff9d3b` range 2.5 (dynamic, dimmed by RoomPowerLights), lighthouse spot (realtime).
+- [ ] `LightmapGI` set up; **bake in the editor** (Room/LightmapGI → Bake Lightmaps) and commit the `.lmbake`.
+- [x] Window opening in the east wall, ocean plane (`ocean_waves.gdshader`), lighthouse beam sweeping every ~11 s (`LighthouseBeam.set_active` for GDD Day 5).
+- [x] Radio power/signal LEDs (`ConsoleLedController`), ambient soundscape (wind/waves through a low-pass "window" bus, 50 Hz hum and relay tick only with power), mechanical knob click.
+- [ ] Headset check: mood, readability, beam look, 72 FPS with glow.
+
 Tasks:
 - [ ] Low-poly models (`assets/models/`): budget ≤ 100k triangles for the whole room, shared materials, texture atlas ≤ 2048² ASTC.
 - [ ] Lighting: baked `LightmapGI`, all lights `Static`, no dynamic shadows; only lamp/indicator emission is dynamic, via materials.
@@ -138,3 +147,4 @@ Tasks:
 | 2026-12-08 | M3 | Full Day 1 loop: DayManager phases + DayPhaseGate, GameFlow (title board New Game/Continue), NightDirector (fade, 03:00 clock, night radio), FuseBox, Teletype, Bunk, WallClock, RoomPowerLights, logbook/mug/glasses props, Dispatcher + `day01_intro/report/night` timelines, `teletype_day01.tres`, clue:n01 / clue:logbook. Headset playtest fixes: project default Dialogic style (terminal unreadable), fuse labels and blown-fuse visuals driven by metadata (per-instance child overrides do not apply at runtime), spares tray rims + no-bounce fuses, RadioLock (station locks only after 1.5 s dwell), bunk button raised to 0.95 m, TELETYPE nameplate, powered day start tidies the fuse box, printout feeds up on the intro's `teletype_print` cue. Device probe proved the Quest hand grab area never registers a frozen loose pickable → printout held in a snap zone; hand grab points + CCD on the sheet. validate: static ✓, godot ✓, GUT 194/194 ✓; Quest: Day 1 → night → Day 2 and Continue verified, fps 71–72. Open: printout hold/drop retest |
 | 2026-12-09 | M3 | Printout fixes from headset retest: own inherited prefab (collision shape was lost in export → not grabbable, fell through surfaces), side grab points + hand-to-hand swap, desk DocumentTray snap zone, return-to-teletype on release elsewhere, MSDF text lifted off the paper. validate: static ✓, godot ✓, GUT 196/196 ✓; not deployed (headset disconnected) |
 | 2026-12-10 | M3 | Headset retests: printout palm-aligned grab points, sphere contacts for printout and tape reel, floor-only return, feed slot released after the hand takes the sheet; colliders for radio, tape deck, terminal and PTT microphone. Review: no blocking findings; fixed freed-node guard after await, stale line-call flag on day start, named callbacks, held fuses kept on tidy-up. Perf audit: within budget. validate: static ✓, godot ✓, GUT 197/197 ✓; Quest: full Day 1 playthrough → night → Day 2, Continue verified, fps 71–72 → **M3 closed** |
+| 2026-12-10 | M5 (slice) | Art direction slice by 4 specialist agents: textures + 10 materials, environment (fog, glow), moon/lamp/lighthouse lights without shadows, LightmapGI (bake pending), window opening, ocean shader, lighthouse beam, radio LEDs, ambient soundscape + placeholders. validate: static ✓, godot ✓, GUT 218/218 ✓; Quest first sample fps 72 |

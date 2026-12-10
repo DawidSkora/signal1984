@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" path="res://addons/godot-xr-tools/interactables/interactable_area_button.tscn" id="btn"]
 [ext_resource type="Script" path="res://src/interactables/bunk.gd" id="bunk_s"]
-[ext_resource type="Material" path="res://assets/materials/wood.tres" id="m_wood"]
+[ext_resource type="Material" path="res://assets/materials/mat_desk_wood.tres" id="m_wood"]
 [ext_resource type="Material" path="res://assets/materials/fabric.tres" id="m_fab"]
 
 [sub_resource type="StandardMaterial3D" id="m_red"]
@@ -35,6 +35,7 @@ size = Vector3(0.18, 0.02, 0.18)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
 
 [node name="Mesh" type="MeshInstance3D" parent="Frame"]
+gi_mode = 2
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
 mesh = SubResource("box_frame")
 surface_material_override/0 = ExtResource("m_wood")
@@ -43,16 +44,19 @@ surface_material_override/0 = ExtResource("m_wood")
 shape = SubResource("shape_frame")
 
 [node name="Mattress" type="MeshInstance3D" parent="."]
+gi_mode = 2
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36, 0)
 mesh = SubResource("box_mattress")
 surface_material_override/0 = ExtResource("m_fab")
 
 [node name="ButtonPost" type="MeshInstance3D" parent="."]
+gi_mode = 2
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.77, 0.46, 0)
 mesh = SubResource("box_post")
 surface_material_override/0 = ExtResource("m_wood")
 
 [node name="ButtonPlate" type="MeshInstance3D" parent="."]
+gi_mode = 2
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.77, 0.93, 0)
 mesh = SubResource("box_plate")
 surface_material_override/0 = ExtResource("m_wood")
@@ -62,6 +66,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.77, 0.94, -0.03)
 button = NodePath("Mesh")
 
 [node name="Mesh" type="MeshInstance3D" parent="LightsOutButton"]
+gi_mode = 2
 mesh = SubResource("box_btn")
 surface_material_override/0 = SubResource("m_red")
 

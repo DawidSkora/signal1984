@@ -1,0 +1,50 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://src/environment/lighthouse_beam.gd" id="1_s"]
+[ext_resource type="Material" path="res://assets/materials/mat_lighthouse_beam.tres" id="2_beam"]
+[ext_resource type="Material" path="res://assets/materials/mat_console_dark.tres" id="3_tower"]
+
+[sub_resource type="CylinderMesh" id="cone"]
+top_radius = 2.5
+bottom_radius = 0.05
+height = 21.0
+radial_segments = 12
+rings = 1
+cap_top = false
+
+[sub_resource type="CylinderMesh" id="tower"]
+top_radius = 2.0
+bottom_radius = 3.0
+height = 22.0
+radial_segments = 12
+rings = 1
+
+[node name="Lighthouse" type="Node3D"]
+
+[node name="Tower" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -11.5, 0)
+gi_mode = 0
+cast_shadow = 0
+mesh = SubResource("tower")
+surface_material_override/0 = ExtResource("3_tower")
+
+[node name="Pivot" type="Node3D" parent="." node_paths=PackedStringArray("beam", "spot")]
+script = ExtResource("1_s")
+beam = NodePath("Cone")
+spot = NodePath("Spot")
+
+[node name="Cone" type="MeshInstance3D" parent="Pivot"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, -10.5, 0, 0)
+gi_mode = 0
+cast_shadow = 0
+mesh = SubResource("cone")
+surface_material_override/0 = ExtResource("2_beam")
+
+[node name="Spot" type="SpotLight3D" parent="Pivot"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0, 0)
+light_color = Color(1, 0.92, 0.7, 1)
+light_energy = 3.0
+light_bake_mode = 0
+shadow_enabled = false
+spot_range = 45.0
+spot_angle = 10.0

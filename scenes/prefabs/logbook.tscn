@@ -12,6 +12,7 @@ size = Vector3(0.18, 0.024, 0.26)
 [node name="Logbook" type="Node3D"]
 
 [node name="Book" type="MeshInstance3D" parent="."]
+gi_mode = 2
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, 0)
 mesh = SubResource("box_book")
 surface_material_override/0 = ExtResource("m_cover")
