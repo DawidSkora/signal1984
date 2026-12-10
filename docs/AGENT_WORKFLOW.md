@@ -6,7 +6,7 @@ This repo is set up for **agent-driven game development** with Claude Code. The 
 |---|---|---|
 | **Context** | `CLAUDE.md`, `.cursorrules`, `docs/GAME_DESIGN_DOCUMENT.md`, `docs/ROADMAP.md` | Persistent project memory: rules, canon, progress. Loaded or injected every session. |
 | **Specialists** | `.claude/agents/*.md` | Narrow-role subagents with their own context, tools and model tier. |
-| **Workflows** | `.claude/skills/*/SKILL.md` | Repeatable procedures: `/milestone`, `/validate`, `/new-day`, `/new-interactable`, `/write-timeline`, `/session-end`. |
+| **Workflows** | `.claude/skills/*/SKILL.md` | Repeatable procedures: `/milestone`, `/validate`, `/new-day`, `/new-interactable`, `/write-timeline`, `/session-end`; headset and art lessons: `/quest-deploy`, `/render-check`, `/xr-pickable`, `/lighting-pass`. |
 | **Guardrails** | `.claude/settings.json` + `tools/hooks/` | Deterministic hooks: rules enforced by code, not by prompt. |
 | **Verification** | `tools/validate.sh`, `tools/checks/`, `tests/unit/` | One command answers "is it healthy?": static checks, Godot headless parse, GUT tests. |
 

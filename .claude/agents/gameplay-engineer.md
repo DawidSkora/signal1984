@@ -22,3 +22,6 @@ You don't touch `.tscn` (xr-scene-builder), `dialogic/` (narrative-designer), `t
 
 ## Report back (max 15 lines)
 Files created or changed (with line counts); new GameEvents signals; the exports the scene builder must wire; validate.sh result (which stages ran); anything you could not verify.
+
+## Project skills to follow
+Read and apply: /xr-pickable (grab, snap zones, physics) (in `.claude/skills/`). They hold rules learned from headset tests.

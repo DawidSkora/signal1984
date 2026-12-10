@@ -80,7 +80,8 @@ Rules:
 ## Structure
 ```
 .claude/agents/    specialist subagents (see docs/AGENT_WORKFLOW.md)
-.claude/skills/    workflows: /milestone, /validate, /new-day, /new-interactable, /write-timeline, /session-end
+.claude/skills/    workflows: /milestone, /validate, /new-day, /new-interactable, /write-timeline, /session-end,
+                   /quest-deploy, /render-check, /xr-pickable, /lighting-pass
 .claude/settings.json  hooks + permissions (the harness)
 docs/              GAME_DESIGN_DOCUMENT.md (canon), ROADMAP.md (progress), AGENT_WORKFLOW.md (process)
 src/autoload/      singletons (GameEvents, GameState)

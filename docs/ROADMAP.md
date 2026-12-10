@@ -118,7 +118,8 @@ Tasks:
 - [ ] `LightmapGI` set up; **bake in the editor** (Room/LightmapGI → Bake Lightmaps) and commit the `.lmbake`.
 - [x] Window opening in the east wall, ocean plane (`ocean_waves.gdshader`), lighthouse beam sweeping every ~11 s (`LighthouseBeam.set_active` for GDD Day 5).
 - [x] Radio power/signal LEDs (`ConsoleLedController`), ambient soundscape (wind/waves through a low-pass "window" bus, 50 Hz hum and relay tick only with power), mechanical knob click.
-- [ ] Headset check: mood, readability, beam look, 72 FPS with glow.
+- [x] Headset check: mood ok. Follow-ups done: glow off (black block in VR), very dark unpowered room + power-switched ceiling light, document tray removed.
+- [ ] Headset re-check: darkness level, black block gone, 72 FPS while worn.
 
 Tasks:
 - [ ] Low-poly models (`assets/models/`): budget ≤ 100k triangles for the whole room, shared materials, texture atlas ≤ 2048² ASTC.
@@ -148,3 +149,4 @@ Tasks:
 | 2026-12-09 | M3 | Printout fixes from headset retest: own inherited prefab (collision shape was lost in export → not grabbable, fell through surfaces), side grab points + hand-to-hand swap, desk DocumentTray snap zone, return-to-teletype on release elsewhere, MSDF text lifted off the paper. validate: static ✓, godot ✓, GUT 196/196 ✓; not deployed (headset disconnected) |
 | 2026-12-10 | M3 | Headset retests: printout palm-aligned grab points, sphere contacts for printout and tape reel, floor-only return, feed slot released after the hand takes the sheet; colliders for radio, tape deck, terminal and PTT microphone. Review: no blocking findings; fixed freed-node guard after await, stale line-call flag on day start, named callbacks, held fuses kept on tidy-up. Perf audit: within budget. validate: static ✓, godot ✓, GUT 197/197 ✓; Quest: full Day 1 playthrough → night → Day 2, Continue verified, fps 71–72 → **M3 closed** |
 | 2026-12-10 | M5 (slice) | Art direction slice by 4 specialist agents: textures + 10 materials, environment (fog, glow), moon/lamp/lighthouse lights without shadows, LightmapGI (bake pending), window opening, ocean shader, lighthouse beam, radio LEDs, ambient soundscape + placeholders. validate: static ✓, godot ✓, GUT 218/218 ✓; Quest first sample fps 72 |
+| 2026-12-10 | M5 (slice) | Headset feedback: power change invisible -> very dark unpowered room (ambient 0.06, window moon spot, lamp 0.15) + CeilingLight on power; glow off (black block through the ceiling); tray removed. New skills /quest-deploy, /render-check, /xr-pickable, /lighting-pass linked to agents. New packs (ships, watercraft, furniture) reviewed: cartoon models, none used. |

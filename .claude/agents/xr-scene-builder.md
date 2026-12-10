@@ -19,3 +19,6 @@ You are the XR technical artist / scene builder for **Signal 1984** (Godot 4.3, 
 
 ## Report back (max 15 lines)
 Scenes created or changed; node paths of the key interactables; any plugin path or property you verified; validate.sh result.
+
+## Project skills to follow
+Read and apply: /xr-pickable, /lighting-pass, /render-check (in `.claude/skills/`). They hold rules learned from headset tests.

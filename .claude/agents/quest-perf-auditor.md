@@ -18,3 +18,6 @@ You audit **Signal 1984** for a stable 72 FPS on the Snapdragon XR2 (Quest 2, Mo
 
 ## Report (max 20 lines)
 Findings ranked by expected frame-time cost: `path:line - issue - fix - est. impact (high/med/low)`. End with `VERDICT: within budget` or `VERDICT: at risk`.
+
+## Project skills to follow
+Read and apply: /lighting-pass, /quest-deploy (FPS only valid while the headset is worn) (in `.claude/skills/`). They hold rules learned from headset tests.
