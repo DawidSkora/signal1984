@@ -1,9 +1,13 @@
-[gd_scene load_steps=12 format=3]
+[gd_scene load_steps=15 format=3]
 
 [ext_resource type="PackedScene" path="res://addons/godot-xr-tools/objects/viewport_2d_in_3d.tscn" id="vp"]
 [ext_resource type="PackedScene" path="res://scenes/ui/terminal_content.tscn" id="content"]
 [ext_resource type="Material" path="res://assets/materials/mat_console_dark.tres" id="m_housing"]
 [ext_resource type="Script" path="res://src/ui/terminal_refresh.gd" id="refresh"]
+
+[ext_resource type="Script" path="res://src/environment/phosphor_flicker.gd" id="pf_s"]
+
+[ext_resource type="Material" path="res://assets/materials/mat_phosphor_glow.tres" id="pf_m"]
 
 [sub_resource type="BoxMesh" id="box_housing"]
 size = Vector3(0.45, 0.35, 0.1)
@@ -25,6 +29,9 @@ size = Vector3(0.45, 0.35, 0.1)
 
 [sub_resource type="BoxShape3D" id="col_2"]
 size = Vector3(0.05, 0.06, 0.05)
+
+[sub_resource type="QuadMesh" id="glow_quad"]
+size = Vector2(0.41, 0.31)
 
 [node name="TerminalScreen" type="Node3D"]
 
@@ -74,3 +81,14 @@ surface_material_override/0 = ExtResource("m_housing")
 [node name="TerminalRefresh" type="Node" parent="." node_paths=PackedStringArray("screen")]
 script = ExtResource("refresh")
 screen = NodePath("../Screen")
+
+[node name="PhosphorGlow" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.24, 0.004)
+gi_mode = 0
+cast_shadow = 0
+mesh = SubResource("glow_quad")
+material_override = ExtResource("pf_m")
+
+[node name="PhosphorFlicker" type="Node" parent="." node_paths=PackedStringArray("target")]
+script = ExtResource("pf_s")
+target = NodePath("../PhosphorGlow")

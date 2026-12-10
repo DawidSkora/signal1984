@@ -10,7 +10,9 @@ description: Lighting, materials, textures and environment for Signal 1984 on Qu
 - Cold moon `#3a6ea5` through the window, warm lamp `#ff9d3b` over the console, background `#050a12`.
 
 ## Power-driven lights
-- `RoomPowerLights` (src/interactables) sets `light_energy` on `power_changed`. One node per energy pair: `Room/RoomPowerLights` → DeskLamp (1.6 / 0.15), `Room/CeilingPowerLights` → CeilingLight (1.6 / 0.0).
+- `RoomPowerLights` (src/interactables) sets `light_energy` and its `bulbs` emission on `power_changed`. One node per energy pair: `Room/RoomPowerLights` → DeskLamp, a warm downward SpotLight under `PendantLamp` (4.0 / 0.12); `Room/CeilingPowerLights` → CeilingLight, a cold omni under `BulkheadLamp` (1.0 / 0.0).
+- Art direction (user brief, The Lighthouse + Alien: Isolation + Solaris): the only safe place is the warm pool of light over the console; corners, ceiling and the window stay blue-black; the eye goes to LEDs, the CRT and the lighthouse beam sweeping the room. No global directional light; it flattens the room.
+- Living devices: `IrregularBlinker` (status lamps), `NeedleJitter` (meter needles), `PhosphorFlicker` (additive quad over CRTs), all timer-driven and powered-only where it makes sense.
 - Power-switched lights use `light_bake_mode = 2` (Dynamic); baking them would freeze the lit state. Moon lights are Static (1), the lighthouse spot Disabled (0).
 - Darkness comes from low `ambient_light_energy` (~0.06) and a weak global moon; a local `WindowMoonlight` spot lights the window area.
 

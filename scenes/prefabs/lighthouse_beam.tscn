@@ -42,9 +42,10 @@ surface_material_override/0 = ExtResource("2_beam")
 
 [node name="Spot" type="SpotLight3D" parent="Pivot"]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0, 0)
-light_color = Color(1, 0.92, 0.7, 1)
-light_energy = 3.0
+light_color = Color(1, 0.94, 0.78, 1)
+light_energy = 7.0
 light_bake_mode = 0
 shadow_enabled = false
 spot_range = 45.0
-spot_angle = 10.0
+spot_angle = 6.0
+spot_angle_attenuation = 2.0

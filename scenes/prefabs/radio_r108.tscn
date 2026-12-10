@@ -10,8 +10,9 @@
 [ext_resource type="Material" path="res://assets/materials/mat_led_amber.tres" id="led_amber"]
 [ext_resource type="Material" path="res://assets/materials/mat_led_green.tres" id="led_green"]
 
-[sub_resource type="StandardMaterial3D" id="m_body"]
-albedo_color = Color(0.32, 0.34, 0.33, 1)
+[ext_resource type="Script" path="res://src/environment/needle_jitter.gd" id="nj_s"]
+
+[ext_resource type="Material" path="res://assets/materials/mat_device_steel.tres" id="m_dev"]
 
 [sub_resource type="StandardMaterial3D" id="m_dark"]
 albedo_color = Color(0.06, 0.06, 0.07, 1)
@@ -59,7 +60,7 @@ shape = SubResource("col_0")
 gi_mode = 2
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.125, 0)
 mesh = SubResource("box_body")
-surface_material_override/0 = SubResource("m_body")
+surface_material_override/0 = ExtResource("m_dev")
 
 [node name="Dial" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.19, 0.125)
@@ -190,3 +191,9 @@ material_override = ExtResource("led_green")
 script = ExtResource("led_s")
 power_led = NodePath("../PowerLed")
 signal_led = NodePath("../SignalLed")
+
+[node name="NeedleJitter" type="Node" parent="." node_paths=PackedStringArray("target")]
+script = ExtResource("nj_s")
+target = NodePath("../Dial/Pointer")
+
+

@@ -1,0 +1,50 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Material" path="res://assets/materials/mat_lamp_enamel.tres" id="1_enamel"]
+[ext_resource type="Material" path="res://assets/materials/mat_bulb_cold.tres" id="2_bulb"]
+
+[sub_resource type="CylinderMesh" id="base"]
+top_radius = 0.13
+bottom_radius = 0.13
+height = 0.03
+radial_segments = 12
+rings = 1
+
+[sub_resource type="SphereMesh" id="dome"]
+radius = 0.09
+height = 0.09
+radial_segments = 12
+rings = 4
+is_hemisphere = true
+
+[sub_resource type="BoxMesh" id="bar"]
+size = Vector3(0.2, 0.012, 0.012)
+
+[node name="BulkheadLamp" type="Node3D"]
+
+[node name="Base" type="MeshInstance3D" parent="."]
+gi_mode = 2
+cast_shadow = 0
+mesh = SubResource("base")
+surface_material_override/0 = ExtResource("1_enamel")
+
+[node name="Dome" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -1, 0, 0, 0, -1, 0, -0.012, 0)
+gi_mode = 2
+cast_shadow = 0
+mesh = SubResource("dome")
+material_override = ExtResource("2_bulb")
+
+[node name="CageA" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.06, 0)
+gi_mode = 2
+cast_shadow = 0
+mesh = SubResource("bar")
+surface_material_override/0 = ExtResource("1_enamel")
+
+[node name="CageB" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0, -0.06, 0)
+gi_mode = 2
+cast_shadow = 0
+mesh = SubResource("bar")
+surface_material_override/0 = ExtResource("1_enamel")

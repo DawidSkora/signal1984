@@ -1,10 +1,14 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene load_steps=13 format=3]
 
 [ext_resource type="PackedScene" path="res://addons/godot-xr-tools/objects/snap_zone.tscn" id="snap"]
 [ext_resource type="PackedScene" path="res://scenes/prefabs/printout.tscn" id="printout"]
 [ext_resource type="Script" path="res://src/interactables/teletype.gd" id="tt_s"]
 [ext_resource type="Material" path="res://assets/materials/mat_console_dark.tres" id="m_body"]
 [ext_resource type="AudioStream" path="res://assets/audio/placeholder/sfx_teletype_print.wav" id="snd"]
+
+[ext_resource type="Script" path="res://src/environment/irregular_blinker.gd" id="ib_s"]
+
+[ext_resource type="Material" path="res://assets/materials/mat_led_amber.tres" id="led_amber"]
 
 [sub_resource type="BoxMesh" id="box_stand"]
 size = Vector3(0.5, 0.8, 0.4)
@@ -17,6 +21,9 @@ size = Vector3(0.5, 0.2, 0.4)
 
 [sub_resource type="BoxMesh" id="box_slot"]
 size = Vector3(0.24, 0.006, 0.03)
+
+[sub_resource type="BoxMesh" id="box_led"]
+size = Vector3(0.012, 0.012, 0.004)
 
 [node name="Teletype" type="Node3D"]
 
@@ -82,3 +89,17 @@ printout = NodePath("../Printout")
 holder = NodePath("../PrintoutHolder")
 printout_label = NodePath("../Printout/Label")
 print_player = NodePath("../PrintSound")
+
+[node name="LineLamp" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.94, 0.201)
+gi_mode = 2
+mesh = SubResource("box_led")
+material_override = ExtResource("led_amber")
+
+[node name="LineBlinker" type="Node" parent="." node_paths=PackedStringArray("target")]
+script = ExtResource("ib_s")
+target = NodePath("../LineLamp")
+on_min_s = 0.3
+on_max_s = 2.5
+off_min_s = 0.08
+off_max_s = 0.5

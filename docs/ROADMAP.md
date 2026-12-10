@@ -120,6 +120,10 @@ Tasks:
 - [x] Radio power/signal LEDs (`ConsoleLedController`), ambient soundscape (wind/waves through a low-pass "window" bus, 50 Hz hum and relay tick only with power), mechanical knob click.
 - [x] Headset check: mood ok. Follow-ups done: very dark unpowered room + power-switched ceiling light, document tray removed.
 - [ ] Headset re-check: darkness level, black block, power change. 72 FPS while worn confirmed (GPU ~93%).
+- [x] Art-direction pass (user brief): warm pendant-lamp island vs cold dark room, no directional fill, ship-steel/wet-concrete/bakelite/olive-steel materials, dirty glass, black storm sea, living devices (needle jitter, irregular status lamps, CRT phosphor flicker), wind gusts behind a 420 Hz low-pass, hum close to the console. Quest: 72 FPS, GPU ~92%.
+- [ ] Per-day weather outside the window (GDD pillar 4: Day 5 storm with rain and flickering light, Day 6 fog): data-driven, in M4/M5.
+- [ ] GPU headroom (91-93% at 72 FPS): bake LightmapGI; consider UV mapping instead of world triplanar on small devices; keep at most 3 dynamic lights in view (perf audit 2026-12-10).
+- [ ] Debanding (light falloff rings on walls) needs a `project.godot` setting: ask the user first.
 
 Tasks:
 - [ ] Low-poly models (`assets/models/`): budget ≤ 100k triangles for the whole room, shared materials, texture atlas ≤ 2048² ASTC.
@@ -151,3 +155,4 @@ Tasks:
 | 2026-12-10 | M5 (slice) | Art direction slice by 4 specialist agents: textures + 10 materials, environment (fog, glow), moon/lamp/lighthouse lights without shadows, LightmapGI (bake pending), window opening, ocean shader, lighthouse beam, radio LEDs, ambient soundscape + placeholders. validate: static ✓, godot ✓, GUT 218/218 ✓; Quest first sample fps 72 |
 | 2026-12-10 | M5 (slice) | Headset feedback: power change invisible -> very dark unpowered room (ambient 0.06, window moon spot, lamp 0.15) + CeilingLight on power; glow off (black block through the ceiling); tray removed. New skills /quest-deploy, /render-check, /xr-pickable, /lighting-pass linked to agents. New packs (ships, watercraft, furniture) reviewed: cartoon models, none used. |
 | 2026-12-10 | M5 (slice) | Glow-off build broke the Quest image (one flat colour per frame after ~1 s at 72 FPS); bisected with headset screenshots: glow on renders correctly, so glow is back on. Black block in VR still unexplained. |
+| 2026-12-10 | M5 (slice) | Art-direction pass: PendantLamp spot island + BulkheadLamp, directional moon removed, retuned materials + mat_device_steel, ocean/fog darker, IrregularBlinker/NeedleJitter/PhosphorFlicker, RoomPowerLights bulbs, wind gusts. validate: static ✓, godot ✓, GUT 224/224 ✓; Quest 72/72 FPS, GPU 91-93%. |

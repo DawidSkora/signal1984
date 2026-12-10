@@ -3,10 +3,11 @@
 [ext_resource type="Texture2D" path="res://assets/textures/T_Trim_03_Dark.png" id="1"]
 
 [resource]
-albedo_color = Color(0.45, 0.47, 0.5, 1)
+albedo_color = Color(0.16, 0.15, 0.135, 1)
 albedo_texture = ExtResource("1")
-roughness = 0.6
+roughness = 0.5
 metallic = 0.0
 uv1_scale = Vector3(0.8, 0.8, 0.8)
 uv1_triplanar = true
 uv1_world_triplanar = true
+metallic_specular = 0.45
